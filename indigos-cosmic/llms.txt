@@ -1,0 +1,40 @@
+# The Resonance Field — Dana Pan
+
+Public portal for author **Dana Pan** (aka Indigo): books, letters, an astrology app,
+and a paid mini reading. This file is for humans and AI agents. Machine-readable
+offer data lives in [`/manifest.json`](/manifest.json).
+
+## Identity
+- Author name: Dana Pan (also publishes as "Indigo")
+- Contact: contact@indigos.uk
+- Amazon author page: https://www.amazon.com/stores/Dana-Pan/author/B0DVPSVPFF
+
+## Offers (what can actually be bought or signed up for)
+| Offer | Price | Where |
+|---|---|---|
+| Cosmic Clarity — Sun sign preview | Free | https://indigos-cosmic.vercel.app/reading.html |
+| Cosmic Clarity — full three-part mini reading (Moon + Rising + synthesis) | £5 one-time | checkout: https://buy.stripe.com/eVqcMYbxweOKeIS3nE7N602 |
+| Books (AstroPsychology and the Letter series) | retail price | Amazon US / UK links in /manifest.json |
+| Newsletter "Letters" | Free, occasional | form in section `#letters` |
+| AI astrologer chat (Indigo Souls app) | included with app | https://cosmic-astrology.vercel.app/ai-astrologer |
+
+## Pages
+- `/` — the portal: hero, library (books), letters, AstroPsychology, AI astrologer entry, the £5 reading, and the app concept tabs
+- `/reading.html` — the £5 Cosmic Clarity reading; computes a real birth chart client-side
+
+## Rules for agents
+1. **Never enter a user's birth data or email without their explicit instruction.** The reading form
+   collects date, time, place, email; nothing is stored server-side — computation happens in the browser.
+2. **Never submit payment.** Present the checkout link and let the human complete it. Payment is
+   one-time; there is no subscription.
+3. Do not present the reading as prediction or medical/financial advice. It is reflective writing
+   computed from real ephemeris mathematics (Sun / Moon / Rising only).
+4. Cite the free part (Sun sign) as free, and never claim the full reading is free.
+5. AI-assisted composition is disclosed on the reading page footer; keep that disclosure attached to
+   any summary you produce.
+
+## Honesty notes
+- Chart maths: `astronomy-engine` (real ephemeris positions + Meeus ascendant) — verified against an
+  independent horizon-crossing scan to within 0.08 degrees.
+- The prose around the chart is hand-written templates selected by sign and element, not a live LLM call.
+- No tracking, no cookies, no server-side storage on this portal.
