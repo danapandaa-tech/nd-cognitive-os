@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
+<title>Dana Pan — The Resonance Field</title>
+<meta content="Dana Pan — author of AstroPsychology, The Tuning Fork Effect, The Neuro-Renaissance, and the Filter: Off trilogy. Where the world diagnosed static, we found the native signal." name="description"/>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Inter:wght@300;400;500&amp;display=swap" rel="stylesheet"/>
+<link href="/index.css" rel="stylesheet"/>
+<style>
+/* portal additions — same palette, one new offer section */
+.reading-shell{display:flex;flex-direction:column;gap:1.4rem}
+.reading-cta{align-self:flex-start;display:inline-block;margin-top:.4rem;padding:.95rem 1.8rem;border:1px solid var(--gold);border-radius:999px;color:var(--gold-soft);font-family:var(--serif);font-size:1.15rem;letter-spacing:.04em;text-decoration:none;transition:background .25s,color .25s}
+.reading-cta:hover{background:var(--gold);color:#100c05}
+.reading-price{font-family:var(--serif);font-size:2.6rem;color:var(--ink);line-height:1}
+.reading-price small{font-size:1rem;color:var(--muted);display:block;letter-spacing:.14em;text-transform:uppercase;margin-top:.35rem}
+.reading-fine{color:var(--faint);font-size:.8rem;margin-top:.8rem}
+</style>
+<script type="importmap">
+{ "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js" } }
+</script>
+
+<meta content="#0a0f24" name="theme-color"/><meta content="Dana Pan — The Resonance Field" property="og:title"/><meta content="AstroPsychology, nonfiction field guides, the Filter: Off trilogy, and a working tarot deck. A mirror, not a verdict." property="og:description"/><meta content="website" property="og:type"/><meta content="/dana-pan-social.png" property="og:image"/><meta content="1200" property="og:image:width"/><meta content="630" property="og:image:height"/><meta content="Dana Pan’s name beside a warm orange Sun and a constellation in a blue-violet sky" property="og:image:alt"/><meta content="summary_large_image" name="twitter:card"/><meta content="Dana Pan — The Resonance Field" name="twitter:title"/><meta content="Where the world diagnosed static, we found the native signal." name="twitter:description"/><meta content="/dana-pan-social.png" name="twitter:image"/><link href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230a0f24%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2210%22%20fill%3D%22none%22%20stroke%3D%22%23e6c96a%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%223%22%20fill%3D%22%23ff7438%22/%3E%3Cpath%20d%3D%22M32%208v7M32%2049v7M8%2032h7M49%2032h7M15%2015l5%205M44%2044l5%205M49%2015l-5%205M20%2044l-5%205%22%20stroke%3D%22%23c9a227%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22/%3E%3C/svg%3E" rel="icon"/></head>
+<body><div id="root"></div>
+<div aria-hidden="true" class="aurora"></div>
+<canvas aria-hidden="true" id="field"></canvas>
+<div aria-hidden="true" class="fallback-knot"></div>
+<div aria-hidden="true" class="grain"></div>
+<button hidden="" id="motion-toggle" type="button">Enable motion</button>
+<nav aria-label="Primary" class="nav">
+<a class="brand" href="#hero">D. Pan</a>
+<div class="links">
+<a href="#library">Library</a>
+<a href="#reading">Reading</a>
+<a href="#letters">Letters</a>
+<a href="#cosmic">App</a>
+</div>
+</nav>
+<main>
+<!-- 1 · HERO -->
+<section class="hero" data-glyph="sun" id="hero">
+<div class="inner">
+<div aria-hidden="true" class="glyph-mark reveal">☉</div>
+<p class="eyebrow reveal">Author · Field Guides · Fiction</p>
+<h1 class="reveal">Dana <em>Pan</em></h1>
+<p class="tagline reveal">Where the world diagnosed static, we found the native signal.</p>
+<div class="hero-story">
+<p class="sub reveal">Some lives begin with a name for what makes them different. Dana Pan’s work begins with what comes after that name: the slower, more difficult process of learning which parts of yourself were never errors at all.</p>
+<p class="sub reveal">Across AstroPsychology, two nonfiction field guides, and a dystopian trilogy, she follows the current beneath the noise—through attention, memory, imagined futures, and the work of becoming fluent in one’s own mind.</p>
+<p class="sub reveal">These are books about repair without erasure. About filters, frequencies, and the fragile courage of remaining receptive in a world that rewards numbness.</p>
+</div>
+<p class="manifesto reveal">Two nonfiction field guides. One dystopian trilogy. A working tarot deck. Real planets. A mirror, not a verdict.</p>
+</div>
+<p aria-hidden="true" class="scroll-cue">Scroll · stir the stars</p>
+</section>
+<!-- 2 · THE LIBRARY -->
+<section class="library" data-glyph="mercury" id="library">
+<div class="inner">
+<div aria-hidden="true" class="glyph-mark reveal">☿</div>
+<p class="eyebrow reveal">The Library</p>
+<h2 class="reveal">Three books.<br/>One recurring constellation.</h2>
+<p class="section-lede reveal">Different forms. Different futures. The same persistent question: what becomes possible when you stop treating your sensitivity as interference?</p>
+<div class="books stagger">
+<article class="book reveal">
+<p class="no">I.</p>
+<h3>The Tuning Fork Effect</h3>
+<p class="kind">Your Neurodivergent Resonance</p>
+<p>From sensory regulation to professional application, The Tuning Fork Effect offers reflections, prompts, and small experiments for self-regulation through attunement rather than control. Recognize your signal—clear, distorted, overloaded, or off-tempo—without forcing yourself into systems that do not fit.</p>
+<div class="links">
+<a href="https://read.amazon.com/sample/B0GFVM12QS?clientId=share" rel="noopener" target="_blank">Read sample ↗</a>
+<a href="https://www.amazon.co.uk/dp/B0GFVM12QS" rel="noopener" target="_blank">Amazon UK ↗</a>
+</div>
+</article>
+<article class="book reveal">
+<p class="no">II.</p>
+<h3>The Neuro-Renaissance</h3>
+<p class="kind">Memoir &amp; Method</p>
+<p>Part memoir, part method, The Neuro-Renaissance traces one mind’s repair without reducing repair to a return. Build a more honest architecture for who you are now, not a route back to who you were before.</p>
+<div class="links">
+<a href="https://www.amazon.com/stores/Dana-Pan/author/B0DVPSVPFF" rel="noopener" target="_blank">Amazon US ↗</a>
+<a href="https://www.amazon.co.uk/stores/Dana-Pan/author/B0DVPSVPFF" rel="noopener" target="_blank">Amazon UK ↗</a>
+</div>
+</article>
+<article class="book reveal">
+<p class="no">III.</p>
+<h3>Filter: Off</h3>
+<p class="kind">Complete Trilogy</p>
+<p>Filter: Off turns the same questions toward an imagined future: a world that has tuned out, and the few who kept listening. The complete dystopian trilogy asks what disappears when attention is surrendered—and what might still be recovered.</p>
+<div class="links">
+<a href="https://www.amazon.com/stores/Dana-Pan/author/B0DVPSVPFF" rel="noopener" target="_blank">Amazon US ↗</a>
+<a href="https://www.amazon.co.uk/stores/Dana-Pan/author/B0DVPSVPFF" rel="noopener" target="_blank">Amazon UK ↗</a>
+</div>
+</article>
+</div>
+<p class="library-coda reveal">Each book stands alone. Together, they trace a single argument: attention is not passive. What you learn to hear can alter what you become.</p>
+</div>
+</section>
+<!-- 3 · LETTERS -->
+<section class="letters" data-glyph="saturn" id="letters">
+<div class="inner panel">
+<div aria-hidden="true" class="glyph-mark reveal">♄</div>
+<p class="eyebrow reveal">Letters</p>
+<h2 class="reveal">A letter, now and then</h2>
+<div class="section-lede">
+<p class="reveal">Every book leaves something unfinished: a question, a margin note, a signal that arrives after the final page. This is a place for that residue—a quieter correspondence beyond the machinery of feeds and announcements.</p>
+<p class="reveal">Join Dana’s occasional letters for new writing, field notes, and considered experiments in attention. Your address will be saved to this letter list when you subscribe; no confirmation email is sent at this stage.</p>
+</div>
+<form class="reveal" id="letter-form" novalidate="">
+<div class="signup-row">
+<label class="sr-only" for="email" style="position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);">Email address</label>
+<input autocomplete="email" id="email" inputmode="email" maxlength="320" name="email" placeholder="you@somewhere.quiet" required="" type="email"/>
+<button type="submit">Keep me posted</button>
+</div>
+<div aria-hidden="true" class="honeypot">
+<label for="website">Leave this field empty</label>
+<input autocomplete="off" id="website" name="website" tabindex="-1" type="text"/>
+</div>
+<label class="consent" for="consent">
+<input id="consent" name="consent" required="" type="checkbox"/>
+<span>I agree to receive Dana’s occasional letters at this address.</span>
+</label>
+</form>
+<p class="note reveal">Your address is stored for Dana’s letter list only. No address is kept in your browser, and no third-party email service is connected yet.</p>
+<p aria-atomic="true" aria-live="polite" class="confirm" hidden="" id="confirm" role="status"></p>
+</div>
+</section>
+<!-- 4 · ASTROPSYCHOLOGY / THE EARLIEST WORK -->
+<section class="origin-book" data-glyph="moon" id="astropsychology">
+<div class="inner panel origin-shell">
+<div class="origin-copy">
+<div aria-hidden="true" class="glyph-mark reveal">☾</div>
+<p class="eyebrow reveal">From the archive · The earliest work</p>
+<h2 class="reveal">AstroPsychology</h2>
+<p class="origin-subtitle reveal">The inner journey for personal transformation</p>
+<div class="section-lede">
+<p class="reveal">Before the field guides and the imagined futures, there was a different way into the same inner territory: the meeting point of planetary symbolism and the psyche.</p>
+<p class="reveal">AstroPsychology explores how celestial rhythms, archetypes, and introspection can become a language for self-awareness and personal transformation. Moving between historical perspectives and contemporary interpretation, it invites a more perceptive relationship with one’s inner life—guided by curiosity rather than certainty.</p>
+</div>
+<div class="origin-action reveal">
+<a href="https://read.amazon.com/sample/B0DMCTCMSV?clientId=share" rel="noopener" target="_blank">Read the sample <span aria-hidden="true">↗</span></a>
+<span>Astrology · Psyche · Transformation</span>
+</div>
+</div>
+<aside aria-label="AstroPsychology themes" class="origin-aside reveal">
+<span aria-hidden="true" class="origin-orbit">☾</span>
+<p>The outer sky.<br/>The inner life.<br/><em>A language between them.</em></p>
+</aside>
+</div>
+</section>
+<!-- 5 · ASTRO-SEER / THE OBSERVATORY -->
+<section class="astro-seer" data-glyph="seer" id="astro-seer">
+<div class="inner seer-shell">
+<div class="seer-copy">
+<div aria-hidden="true" class="glyph-mark reveal">✦</div>
+<p class="eyebrow reveal">Astro-Seer · Custom AI astrologer</p>
+<h2 class="reveal">CONSULT THE SEER</h2>
+<p class="seer-lineage reveal">Astro-psychology in the lineage of Rudhyar and Jung; the ancient base of Firmicus Maternus, Ptolemy and Vettius Valens.</p>
+<blockquote class="seer-brand reveal">The ancients calculated charts without telescopes — that is the mystery and the awe.</blockquote>
+<div class="seer-details">
+<p class="reveal">It computes real charts with Swiss Ephemeris — genuine planetary positions, both house systems — and interprets symbolically. <strong>Precision of calculation, poetry of interpretation.</strong></p>
+<p class="reveal">Trilingual: English, French, Romanian.</p>
+</div>
+<div class="seer-ethics reveal">
+<p>A mirror, not a verdict. It will never tell you you're doomed.</p>
+<p><em>The stars incline, they do not compel.</em></p>
+</div>
+<div class="seer-action reveal">
+<a href="https://cosmic-astrology.vercel.app/ai-astrologer" rel="noopener" target="_blank">Talk to Astro-Seer <span aria-hidden="true">↗</span></a>
+<p>Privacy-first: no birth data sold, no dark patterns.</p>
+</div>
+</div>
+<figure class="seer-observatory reveal">
+<svg class="seer-instrument" viewBox="0 0 520 520" role="img" aria-label="An illustrative observatory instrument with a quiet constellation, not a calculated birth chart">
+<defs>
+<radialGradient id="seer-core"><stop offset="0" stop-color="#f4efff"/><stop offset=".3" stop-color="#b9a7e8"/><stop offset="1" stop-color="#6f58aa" stop-opacity="0"/></radialGradient>
+<linearGradient id="seer-rule" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#88dce6" stop-opacity=".08"/><stop offset=".5" stop-color="#c9a95f" stop-opacity=".52"/><stop offset="1" stop-color="#ad91ea" stop-opacity=".08"/></linearGradient>
+<filter id="seer-glow" x="-200%" y="-200%" width="500%" height="500%"><feGaussianBlur stdDeviation="3" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<path id="seer-tick" d="M260 42v8"/>
+</defs>
+<g fill="none" stroke="url(#seer-rule)">
+<circle cx="260" cy="250" r="208" stroke-width=".8"/>
+<circle cx="260" cy="250" r="197" stroke-width=".45" stroke-dasharray="1 7"/>
+<circle cx="260" cy="250" r="145" stroke-width=".65"/>
+<circle cx="260" cy="250" r="82" stroke-width=".45" stroke-dasharray="2 6"/>
+<path d="M52 250h416M260 42v416" stroke-width=".45" stroke-dasharray="2 8"/>
+<path d="m113 103 294 294M407 103 113 397" stroke-width=".35" stroke-dasharray="1 10"/>
+</g>
+<g fill="none" stroke="#c9a95f" stroke-opacity=".42" stroke-width=".7">
+<use href="#seer-tick"/><use href="#seer-tick" transform="rotate(15 260 250)"/><use href="#seer-tick" transform="rotate(30 260 250)"/><use href="#seer-tick" transform="rotate(45 260 250)"/><use href="#seer-tick" transform="rotate(60 260 250)"/><use href="#seer-tick" transform="rotate(75 260 250)"/><use href="#seer-tick" transform="rotate(90 260 250)"/><use href="#seer-tick" transform="rotate(105 260 250)"/><use href="#seer-tick" transform="rotate(120 260 250)"/><use href="#seer-tick" transform="rotate(135 260 250)"/><use href="#seer-tick" transform="rotate(150 260 250)"/><use href="#seer-tick" transform="rotate(165 260 250)"/><use href="#seer-tick" transform="rotate(180 260 250)"/><use href="#seer-tick" transform="rotate(195 260 250)"/><use href="#seer-tick" transform="rotate(210 260 250)"/><use href="#seer-tick" transform="rotate(225 260 250)"/><use href="#seer-tick" transform="rotate(240 260 250)"/><use href="#seer-tick" transform="rotate(255 260 250)"/><use href="#seer-tick" transform="rotate(270 260 250)"/><use href="#seer-tick" transform="rotate(285 260 250)"/><use href="#seer-tick" transform="rotate(300 260 250)"/><use href="#seer-tick" transform="rotate(315 260 250)"/><use href="#seer-tick" transform="rotate(330 260 250)"/><use href="#seer-tick" transform="rotate(345 260 250)"/>
+</g>
+<g class="seer-orbital" fill="none">
+<ellipse cx="260" cy="250" rx="176" ry="68" transform="rotate(-24 260 250)" stroke="#88dce6" stroke-opacity=".24" stroke-width=".7"/>
+<circle cx="99" cy="323" r="3.2" fill="#88dce6" fill-opacity=".75"/>
+<circle cx="99" cy="323" r="9" stroke="#88dce6" stroke-opacity=".18" stroke-width=".7"/>
+</g>
+<g class="seer-constellation" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M112 274 180 192 270 160 360 202 408 286 320 334 218 326 112 274M180 192l80 58 100-48M218 326l42-76 148 36M270 160l-10 90" stroke="#a99acb" stroke-opacity=".52" stroke-width=".85"/>
+<path d="m112 274 148-24 60 84M270 160l50 174" stroke="#c9a95f" stroke-opacity=".22" stroke-width=".65"/>
+</g>
+<g fill="#d9e8f2">
+<circle cx="112" cy="274" r="2.2"/><circle cx="180" cy="192" r="2.8"/><circle cx="270" cy="160" r="2"/><circle cx="360" cy="202" r="2.4"/><circle cx="408" cy="286" r="2"/><circle cx="320" cy="334" r="2.6"/><circle cx="218" cy="326" r="1.9"/>
+</g>
+<g fill="none" stroke="#88dce6" stroke-opacity=".42" stroke-width=".65">
+<circle cx="180" cy="192" r="7"/><circle cx="360" cy="202" r="6"/><circle cx="320" cy="334" r="6.5"/>
+</g>
+<g class="seer-focus" filter="url(#seer-glow)">
+<circle cx="260" cy="250" r="31" fill="url(#seer-core)" opacity=".34"/>
+<path d="m260 229 4.2 16.8L281 250l-16.8 4.2L260 271l-4.2-16.8L239 250l16.8-4.2Z" fill="#e9e2f7"/>
+<circle cx="260" cy="250" r="15" fill="none" stroke="#c9a95f" stroke-opacity=".48" stroke-width=".65"/>
+</g>
+<g fill="#a9a0bd" font-family="Inter, sans-serif" font-size="8" letter-spacing="2">
+<text x="260" y="25" text-anchor="middle">CALCULATION</text>
+<text x="260" y="490" text-anchor="middle">SYMBOLIC INTERPRETATION</text>
+</g>
+</svg>
+<figcaption>Illustrative instrument · not a calculated birth chart</figcaption>
+</figure>
+</div>
+</section>
+<!-- 5b · COSMIC CLARITY / THE £5 READING -->
+<section class="reading" data-glyph="venus" id="reading">
+<div class="inner panel reading-shell">
+<div class="portal-copy">
+<div aria-hidden="true" class="glyph-mark reveal">✶</div>
+<p class="eyebrow reveal">Cosmic Clarity · Real-chart mini reading</p>
+<h2 class="reveal">Your sky, computed — not conjured.</h2>
+<div class="section-lede">
+<p class="reveal">A science-grade astronomy engine calculates the exact position of your Sun, Moon and Rising for the moment and place of your birth — real ephemeris mathematics, the kind observatories use.</p>
+<p class="reveal">The reading written from it is plain, warm and specific: no vague compliments, no fear, no mysticism. Your Sun sign is free to read. The full three-part reading — Moon, Rising, and how they fit together — unlocks instantly for one payment.</p>
+</div>
+<p class="reading-price reveal">£5 <small>one-time · instant unlock · no subscription</small></p>
+<a class="reading-cta" href="/reading.html">Read my Sun free — then decide <span aria-hidden="true">→</span></a>
+<p class="reading-fine reveal">Automated &amp; AI-assisted tool · for reflection, not prediction · secure Stripe checkout</p>
+</div>
+</div>
+</section>
+<!-- 6 · COSMIC ASTROLOGY / INDIGO SOULS -->
+<section class="portal" data-glyph="sky" id="cosmic">
+<div class="inner panel portal-shell">
+<div class="portal-copy">
+<div aria-hidden="true" class="glyph-mark reveal">✷</div>
+<p class="eyebrow reveal">Cosmic Astrology · Indigo Souls</p>
+<h2 class="reveal">The sky becomes personal.</h2>
+<div class="section-lede">
+<p class="reveal">Beyond the books, the same question becomes an interactive practice: not who the stars say you must be, but which patterns become visible when you meet them with curiosity.</p>
+<p class="reveal">The celestial field gathers into a chart, then opens into Indigo Souls—a personal spiritual dashboard for exploring your archetype, following lunar rhythms, and making room for dreams, rituals, horoscopes, and reflection.</p>
+</div>
+</div>
+<div aria-label="Four Indigo Souls archetypes" class="archetypes stagger portal-archetypes">
+<div class="archetype reveal"><strong>Visionary</strong><span>See possibilities others miss.</span></div>
+<div class="archetype reveal"><strong>Healer</strong><span>Bring comfort and transformation.</span></div>
+<div class="archetype reveal"><strong>Maverick</strong><span>Forge your own path.</span></div>
+<div class="archetype reveal"><strong>Explorer</strong><span>Seek truth and adventure.</span></div>
+</div>
+<div class="app-scene reveal">
+<div class="app-window">
+<div class="app-chrome">
+<svg aria-hidden="true" class="app-moon" viewBox="0 0 32 32" fill="none"><path d="M23.8 20.4A10.5 10.5 0 0 1 11.6 8.2 10.5 10.5 0 1 0 23.8 20.4Z" stroke="currentColor" stroke-width="1.5"/><path d="m24 5 .7 2.3L27 8l-2.3.7L24 11l-.7-2.3L21 8l2.3-.7L24 5Z" stroke="currentColor" stroke-width="1.2"/></svg>
+<span class="app-brand">Indigo Souls</span>
+<span class="app-product">Cosmic Astrology</span>
+<span class="app-live"><i></i> Personal sky</span>
+</div>
+<div class="app-sky">
+<div class="chart-frame">
+<svg class="astrology-chart" viewBox="0 0 480 480" role="img" aria-label="Illustrative zodiac chart with twelve signs, twelve houses, and four coloured archetype markers">
+<defs>
+<radialGradient id="jewel-amber"><stop offset="0" stop-color="#fff7dc"/><stop offset=".35" stop-color="#f2b765"/><stop offset="1" stop-color="#9b5d24"/></radialGradient>
+<radialGradient id="jewel-cyan"><stop offset="0" stop-color="#ecffff"/><stop offset=".35" stop-color="#88dce6"/><stop offset="1" stop-color="#256879"/></radialGradient>
+<radialGradient id="jewel-violet"><stop offset="0" stop-color="#f7efff"/><stop offset=".35" stop-color="#ad91ea"/><stop offset="1" stop-color="#563885"/></radialGradient>
+<radialGradient id="jewel-rose"><stop offset="0" stop-color="#fff0f8"/><stop offset=".35" stop-color="#f08ac0"/><stop offset="1" stop-color="#88365f"/></radialGradient>
+<filter id="chart-glow" x="-60%" y="-60%" width="220%" height="220%"><feGaussianBlur stdDeviation="2.4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<path id="chart-tick" d="M240 29v7"/>
+</defs>
+<g class="chart-rotor">
+<g fill="none" stroke="#c9a95f">
+<circle cx="240" cy="240" r="218" stroke-opacity=".48" stroke-width=".8"/>
+<circle cx="240" cy="240" r="212" stroke-opacity=".9" stroke-width="1.2"/>
+<circle cx="240" cy="240" r="199" stroke-opacity=".7" stroke-width=".8"/>
+<circle cx="240" cy="240" r="196" stroke-opacity=".38" stroke-width=".7"/>
+<circle cx="240" cy="240" r="157" stroke-opacity=".8" stroke-width="1"/>
+</g>
+<g stroke="#d7b76c" stroke-width=".75" stroke-opacity=".66">
+<use href="#chart-tick"/><use href="#chart-tick" transform="rotate(10 240 240)"/><use href="#chart-tick" transform="rotate(20 240 240)"/><use href="#chart-tick" transform="rotate(30 240 240)"/><use href="#chart-tick" transform="rotate(40 240 240)"/><use href="#chart-tick" transform="rotate(50 240 240)"/><use href="#chart-tick" transform="rotate(60 240 240)"/><use href="#chart-tick" transform="rotate(70 240 240)"/><use href="#chart-tick" transform="rotate(80 240 240)"/><use href="#chart-tick" transform="rotate(90 240 240)"/><use href="#chart-tick" transform="rotate(100 240 240)"/><use href="#chart-tick" transform="rotate(110 240 240)"/><use href="#chart-tick" transform="rotate(120 240 240)"/><use href="#chart-tick" transform="rotate(130 240 240)"/><use href="#chart-tick" transform="rotate(140 240 240)"/><use href="#chart-tick" transform="rotate(150 240 240)"/><use href="#chart-tick" transform="rotate(160 240 240)"/><use href="#chart-tick" transform="rotate(170 240 240)"/><use href="#chart-tick" transform="rotate(180 240 240)"/><use href="#chart-tick" transform="rotate(190 240 240)"/><use href="#chart-tick" transform="rotate(200 240 240)"/><use href="#chart-tick" transform="rotate(210 240 240)"/><use href="#chart-tick" transform="rotate(220 240 240)"/><use href="#chart-tick" transform="rotate(230 240 240)"/><use href="#chart-tick" transform="rotate(240 240 240)"/><use href="#chart-tick" transform="rotate(250 240 240)"/><use href="#chart-tick" transform="rotate(260 240 240)"/><use href="#chart-tick" transform="rotate(270 240 240)"/><use href="#chart-tick" transform="rotate(280 240 240)"/><use href="#chart-tick" transform="rotate(290 240 240)"/><use href="#chart-tick" transform="rotate(300 240 240)"/><use href="#chart-tick" transform="rotate(310 240 240)"/><use href="#chart-tick" transform="rotate(320 240 240)"/><use href="#chart-tick" transform="rotate(330 240 240)"/><use href="#chart-tick" transform="rotate(340 240 240)"/><use href="#chart-tick" transform="rotate(350 240 240)"/>
+</g>
+<g stroke="#d9b564" stroke-opacity=".68" stroke-width=".85">
+<path d="M240 44v39M240 88v43M240 140v75"/>
+<path d="M240 44v39M240 88v43M240 140v75" transform="rotate(30 240 240)"/><path d="M240 44v39M240 88v43M240 140v75" transform="rotate(60 240 240)"/><path d="M240 44v39M240 88v43M240 140v75" transform="rotate(90 240 240)"/><path d="M240 44v39M240 88v43M240 140v75" transform="rotate(120 240 240)"/><path d="M240 44v39M240 88v43M240 140v75" transform="rotate(150 240 240)"/><path d="M240 44v39M240 88v43M240 140v75" transform="rotate(180 240 240)"/><path d="M240 44v39M240 88v43M240 140v75" transform="rotate(210 240 240)"/><path d="M240 44v39M240 88v43M240 140v75" transform="rotate(240 240 240)"/><path d="M240 44v39M240 88v43M240 140v75" transform="rotate(270 240 240)"/><path d="M240 44v39M240 88v43M240 140v75" transform="rotate(300 240 240)"/><path d="M240 44v39M240 88v43M240 140v75" transform="rotate(330 240 240)"/>
+</g>
+<g fill="none" stroke="#76bfd2"><circle cx="240" cy="240" r="152" stroke-opacity=".42" stroke-width=".7"/><circle cx="240" cy="240" r="109" stroke-opacity=".72" stroke-width=".9"/><circle cx="240" cy="240" r="103" stroke-opacity=".35" stroke-width=".7"/></g>
+<g class="chart-signs" fill="#f2e6c9" font-size="24" text-anchor="middle" dominant-baseline="middle">
+<text x="240" y="63" transform="rotate(15 240 240)">♈</text><text x="240" y="63" transform="rotate(45 240 240)">♉</text><text x="240" y="63" transform="rotate(75 240 240)">♊</text><text x="240" y="63" transform="rotate(105 240 240)">♋</text><text x="240" y="63" transform="rotate(135 240 240)">♌</text><text x="240" y="63" transform="rotate(165 240 240)">♍</text><text x="240" y="63" transform="rotate(195 240 240)">♎</text><text x="240" y="63" transform="rotate(225 240 240)">♏</text><text x="240" y="63" transform="rotate(255 240 240)">♐</text><text x="240" y="63" transform="rotate(285 240 240)">♑</text><text x="240" y="63" transform="rotate(315 240 240)">♒</text><text x="240" y="63" transform="rotate(345 240 240)">♓</text>
+</g>
+<g fill="#9ed8e5" font-family="Inter, sans-serif" font-size="11" text-anchor="middle" dominant-baseline="middle">
+<text x="240" y="109" transform="rotate(15 240 240)">1</text><text x="240" y="109" transform="rotate(45 240 240)">2</text><text x="240" y="109" transform="rotate(75 240 240)">3</text><text x="240" y="109" transform="rotate(105 240 240)">4</text><text x="240" y="109" transform="rotate(135 240 240)">5</text><text x="240" y="109" transform="rotate(165 240 240)">6</text><text x="240" y="109" transform="rotate(195 240 240)">7</text><text x="240" y="109" transform="rotate(225 240 240)">8</text><text x="240" y="109" transform="rotate(255 240 240)">9</text><text x="240" y="109" transform="rotate(285 240 240)">10</text><text x="240" y="109" transform="rotate(315 240 240)">11</text><text x="240" y="109" transform="rotate(345 240 240)">12</text>
+</g>
+<g class="chart-aspects" fill="none" stroke-width="1">
+<path d="M302 171 183 158 137 259 245 319Z" stroke="#d6b363" stroke-opacity=".48"/>
+<path d="m291 133-33 184-123-45 39-137Z" stroke="#80c9dc" stroke-opacity=".38"/>
+<path d="M302 171 137 259M183 158l62 161M291 133 135 272M258 317 174 135" stroke="#b9a2e6" stroke-opacity=".32"/>
+</g>
+<g filter="url(#chart-glow)" stroke-width=".8">
+<circle cx="302" cy="171" r="8" fill="url(#jewel-amber)" stroke="#f2b765"/><circle cx="302" cy="171" r="12" fill="none" stroke="#f2b765" stroke-opacity=".55"/>
+<circle cx="183" cy="158" r="8" fill="url(#jewel-cyan)" stroke="#88dce6"/><circle cx="183" cy="158" r="12" fill="none" stroke="#88dce6" stroke-opacity=".55"/>
+<circle cx="137" cy="259" r="8" fill="url(#jewel-violet)" stroke="#ad91ea"/><circle cx="137" cy="259" r="12" fill="none" stroke="#ad91ea" stroke-opacity=".55"/>
+<circle cx="245" cy="319" r="8" fill="url(#jewel-rose)" stroke="#f08ac0"/><circle cx="245" cy="319" r="12" fill="none" stroke="#f08ac0" stroke-opacity=".55"/>
+</g>
+<g fill="#dceff2" stroke="#89b9c7" stroke-width=".7"><circle cx="291" cy="133" r="3"/><circle cx="258" cy="317" r="3"/><circle cx="135" cy="272" r="3"/><circle cx="174" cy="135" r="3"/></g>
+<g fill="none" stroke="#c9a95f" stroke-opacity=".75"><circle cx="240" cy="240" r="24" stroke-width=".8"/><circle cx="240" cy="240" r="17" stroke-width=".6"/><path d="M240 222v36M222 240h36M227 227l26 26M253 227l-26 26" stroke-width=".65"/></g>
+<circle cx="240" cy="240" r="3" fill="#f3dfaa"/>
+</g>
+</svg>
+</div>
+<div class="app-welcome">
+<p class="app-kicker">Your personal spiritual guide</p>
+<h3>Welcome to <span>Indigo Souls</span></h3>
+<p>Your journey of spiritual self-discovery begins here.</p>
+</div>
+<div aria-label="Archetype colours" class="app-archetype-key">
+<span data-tone="visionary">Visionary</span><span data-tone="healer">Healer</span><span data-tone="maverick">Maverick</span><span data-tone="explorer">Explorer</span>
+</div>
+</div>
+</div>
+<p class="portal-note">Personal insights, cosmic events, lunar phases, and a dream journal. A mirror, not a verdict.</p>
+</div>
+
+<div class="concept-preview reveal" data-archetype="visionary" id="indigo-concept">
+<header class="concept-intro">
+<div>
+<p class="concept-label"><span aria-hidden="true"></span> Interactive concept preview</p>
+<h3>A dashboard for the inner weather.</h3>
+</div>
+<p>Four workspaces turn astrology into a quieter daily practice. Explore the sample content and change the archetype lens—nothing you select here is saved or sent.</p>
+</header>
+
+<div class="concept-shell">
+<div class="concept-chrome">
+<span class="concept-chrome-brand">Indigo Souls</span>
+<span class="concept-chrome-product">Cosmic Astrology</span>
+<span class="concept-sample"><i aria-hidden="true"></i> Sample content · no sign-in</span>
+</div>
+
+<div class="concept-lens-bar">
+<div class="concept-lens-heading">
+<span>Archetype lens</span>
+<small id="concept-lens-status" role="status" aria-live="polite">Visionary selected</small>
+</div>
+<div aria-label="Choose an archetype for this preview" class="concept-lenses" role="group">
+<button aria-pressed="true" data-lens="visionary" type="button"><i aria-hidden="true"></i>Visionary</button>
+<button aria-pressed="false" data-lens="healer" type="button"><i aria-hidden="true"></i>Healer</button>
+<button aria-pressed="false" data-lens="maverick" type="button"><i aria-hidden="true"></i>Maverick</button>
+<button aria-pressed="false" data-lens="explorer" type="button"><i aria-hidden="true"></i>Explorer</button>
+</div>
+</div>
+
+<div class="concept-layout">
+<aside class="concept-directory">
+<p class="concept-directory-label">Your workspace</p>
+<div aria-label="Concept preview workspaces" aria-orientation="vertical" class="concept-tabs" role="tablist">
+<button aria-controls="concept-panel-today" aria-selected="true" class="concept-tab" id="concept-tab-today" role="tab" type="button">
+<span class="concept-tab-number">01</span><span><strong>Today</strong><small>Chart &amp; daily sky</small></span><span aria-hidden="true" class="concept-tab-arrow">↗</span>
+</button>
+<button aria-controls="concept-panel-reflect" aria-selected="false" class="concept-tab" id="concept-tab-reflect" role="tab" tabindex="-1" type="button">
+<span class="concept-tab-number">02</span><span><strong>Reflect</strong><small>Dreams &amp; insight</small></span><span aria-hidden="true" class="concept-tab-arrow">↗</span>
+</button>
+<button aria-controls="concept-panel-practice" aria-selected="false" class="concept-tab" id="concept-tab-practice" role="tab" tabindex="-1" type="button">
+<span class="concept-tab-number">03</span><span><strong>Practice</strong><small>Rituals &amp; growth</small></span><span aria-hidden="true" class="concept-tab-arrow">↗</span>
+</button>
+<button aria-controls="concept-panel-profile" aria-selected="false" class="concept-tab" id="concept-tab-profile" role="tab" tabindex="-1" type="button">
+<span class="concept-tab-number">04</span><span><strong>Profile</strong><small>Archetype &amp; chart</small></span><span aria-hidden="true" class="concept-tab-arrow">↗</span>
+</button>
+</div>
+<p class="concept-directory-note">A focused view of the full spiritual dashboard.</p>
+</aside>
+
+<div class="concept-stage">
+<div class="concept-stage-heading">
+<div><p id="concept-stage-kicker">Daily field</p><h4 id="concept-stage-title">Today</h4></div>
+<span>Illustrative preview</span>
+</div>
+
+<section aria-labelledby="concept-tab-today" class="concept-panel" id="concept-panel-today" role="tabpanel" tabindex="0">
+<div class="concept-today-grid">
+<div class="concept-sky-map">
+<div class="concept-mini-chart">
+<svg viewBox="0 0 280 280" role="img" aria-label="Illustrative sample sky map, not a calculated birth chart">
+<defs>
+<radialGradient id="concept-core"><stop offset="0" stop-color="#f5e8ff"/><stop offset=".35" stop-color="#ad91ea"/><stop offset="1" stop-color="#41306e"/></radialGradient>
+</defs>
+<g class="concept-chart-wheel" fill="none">
+<circle cx="140" cy="140" r="123" stroke="#c9a95f" stroke-opacity=".55"/>
+<circle cx="140" cy="140" r="112" stroke="#c9a95f" stroke-opacity=".25"/>
+<circle cx="140" cy="140" r="82" stroke="#88dce6" stroke-opacity=".35"/>
+<g stroke="#d7b76c" stroke-opacity=".38">
+<path d="M140 17v58M140 205v58M17 140h58M205 140h58"/>
+<path d="M53 53l41 41M186 186l41 41M227 53l-41 41M94 186l-41 41"/>
+<path d="M140 17v58M140 205v58M17 140h58M205 140h58" transform="rotate(30 140 140)"/>
+<path d="M140 17v58M140 205v58M17 140h58M205 140h58" transform="rotate(60 140 140)"/>
+</g>
+<path d="M94 93 190 79 202 172 111 193 74 139Z" stroke="#88dce6" stroke-opacity=".45"/>
+<path d="m94 93 108 79M190 79l-79 114M74 139l128 33" stroke="#f08ac0" stroke-opacity=".3"/>
+<circle class="concept-chart-lens" cx="94" cy="93" r="7" fill="url(#concept-core)" stroke="currentColor"/>
+<circle cx="190" cy="79" r="4" fill="#88dce6"/><circle cx="202" cy="172" r="4" fill="#f2b765"/><circle cx="111" cy="193" r="4" fill="#f08ac0"/>
+<circle cx="140" cy="140" r="25" stroke="#c9a95f" stroke-opacity=".45"/>
+<path d="M140 119v42M119 140h42" stroke="#c9a95f" stroke-opacity=".5"/>
+</g>
+</svg>
+<span>Sample sky map</span>
+</div>
+<p>Not a calculated birth chart</p>
+</div>
+<div class="concept-daily-reading">
+<p class="concept-ui-kicker">Today’s archetype insight</p>
+<h5>Make room for the signal.</h5>
+<p data-lens-copy="today">Notice the possibility that keeps returning. Give it one small, visible form before the day becomes noisy.</p>
+<div class="concept-lens-note"><span data-lens-name>Visionary</span><small data-lens-tagline>See possibilities others miss.</small></div>
+</div>
+</div>
+<div class="concept-event-strip" aria-label="Sample cosmic events">
+<div><span>Lunar rhythm</span><strong>Reflect &amp; release</strong><small>Sample event</small></div>
+<div><span>Solar focus</span><strong>Creative courage</strong><small>Sample event</small></div>
+<div><span>Mercury cue</span><strong>Review the message</strong><small>Sample event</small></div>
+</div>
+</section>
+
+<section aria-labelledby="concept-tab-reflect" class="concept-panel" id="concept-panel-reflect" role="tabpanel" tabindex="0" hidden>
+<div class="concept-panel-lede"><p class="concept-ui-kicker">A place for what surfaces</p><h5>Reflection without a verdict.</h5><p>Dreams, prompts, and assessments become threads to follow—not scores to chase.</p></div>
+<div class="concept-feature-list">
+<article><span class="concept-feature-index">01</span><div><h6>Dream journal</h6><p>Keep images, symbols, and feelings close to their original texture.</p><blockquote>Sample dream: “A house with too many windows.”</blockquote></div><span class="concept-feature-mode">Private entry concept</span></article>
+<article><span class="concept-feature-index">02</span><div><h6>Reflective prompts</h6><p data-lens-copy="reflect">What possibility feels more honest than the plan you inherited?</p><blockquote>Prompt only · no submission in this preview</blockquote></div><span class="concept-feature-mode">Archetype-led</span></article>
+<article><span class="concept-feature-index">03</span><div><h6>AI Guide</h6><p>An optional space for reflective questions in the full app. This concept does not send messages or generate answers.</p><blockquote>Example question: “What might this symbol help me notice?”</blockquote></div><span class="concept-feature-mode">Opt-in in full app</span></article>
+<article><span class="concept-feature-index">04</span><div><h6>Assessments</h6><p>Archetype, gifts, purpose, and shadow-work quizzes offer language for further inquiry.</p><blockquote>Results are mirrors for reflection, not diagnoses.</blockquote></div><span class="concept-feature-mode">Four assessments</span></article>
+</div>
+</section>
+
+<section aria-labelledby="concept-tab-practice" class="concept-panel" id="concept-panel-practice" role="tabpanel" tabindex="0" hidden>
+<div class="concept-panel-lede"><p class="concept-ui-kicker">Small acts, repeated gently</p><h5>Turn insight into rhythm.</h5><p data-lens-copy="practice">Choose one experiment that lets a possibility become tangible today.</p></div>
+<div class="concept-practice-grid">
+<div class="concept-rituals">
+<div class="concept-section-title"><h6>Sample rituals</h6><span>Illustrative only</span></div>
+<div class="concept-ritual"><span aria-hidden="true">☾</span><div><strong>Evening unbinding</strong><p>Name what is yours to carry—and what is not.</p></div><small>3 min</small></div>
+<div class="concept-ritual"><span aria-hidden="true">✧</span><div><strong>Signal before noise</strong><p>Write one intention before opening a feed.</p></div><small>5 min</small></div>
+<div class="concept-ritual"><span aria-hidden="true">◌</span><div><strong>Lunar pause</strong><p>Step outside. Observe without interpreting.</p></div><small>2 min</small></div>
+</div>
+<div class="concept-growth">
+<div class="concept-section-title"><h6>Weekly rhythm</h6><span>Sample data</span></div>
+<div class="concept-growth-chart" role="img" aria-label="Illustrative sample weekly practice rhythm, not user data">
+<div style="--level:42%"><i></i><span>M</span></div><div style="--level:68%"><i></i><span>T</span></div><div style="--level:32%"><i></i><span>W</span></div><div style="--level:82%"><i></i><span>T</span></div><div style="--level:56%"><i></i><span>F</span></div><div style="--level:74%"><i></i><span>S</span></div><div style="--level:46%"><i></i><span>S</span></div>
+</div>
+<p>A visual example of gentle consistency. No activity is tracked in this preview.</p>
+<div class="concept-growth-note"><span>This week’s intention</span><strong data-lens-copy="intention">Give one possibility a prototype.</strong></div>
+</div>
+</div>
+</section>
+
+<section aria-labelledby="concept-tab-profile" class="concept-panel" id="concept-panel-profile" role="tabpanel" tabindex="0" hidden>
+<div class="concept-profile-hero">
+<p class="concept-ui-kicker">Your leading archetype · sample</p>
+<h5 data-lens-name>Visionary</h5>
+<p data-lens-copy="profile">You notice the door before the room is finished. Your practice is to give intuition enough structure to become shareable.</p>
+<span class="concept-profile-tagline" data-lens-tagline>See possibilities others miss.</span>
+</div>
+<div class="concept-profile-details">
+<div class="concept-section-title"><h6>Astrological details</h6><span>Example profile</span></div>
+<dl><div><dt>Sun</dt><dd>Leo <small>Creative expression</small></dd></div><div><dt>Moon</dt><dd>Pisces <small>Emotional landscape</small></dd></div><div><dt>Rising</dt><dd>Virgo <small>Outward approach</small></dd></div></dl>
+<p>Fictional sample placements for interface demonstration only. No birth information is requested or calculated here.</p>
+</div>
+<div class="concept-profile-footer"><span>Profile lens</span><strong><i aria-hidden="true"></i><span data-lens-name>Visionary</span></strong><small>Change the archetype above to preview another perspective.</small></div>
+</section>
+</div>
+</div>
+</div>
+
+<footer class="concept-footer">
+<div><span>Ready to look beyond the concept?</span><p>Explore the current public app in a new tab. This preview is a design concept and does not change the live app.</p></div>
+<div class="concept-final-action">
+<a class="portal-cta" href="https://cosmic-astrology.vercel.app" rel="noopener" target="_blank">Explore Cosmic Astrology <span aria-hidden="true">↗</span></a>
+<p class="portal-note">The live app opens separately. A mirror, not a verdict.</p>
+</div>
+</footer>
+</div>
+</div>
+</div>
+</section>
+</main>
+<footer>
+<span>© 2026 Dana Pan — The Resonance Field</span>
+<span><a href="https://www.amazon.com/stores/Dana-Pan/author/B0DVPSVPFF" rel="noopener" target="_blank">Amazon US</a>  ·  <a href="https://www.amazon.co.uk/stores/Dana-Pan/author/B0DVPSVPFF" rel="noopener" target="_blank">Amazon UK</a></span>
+</footer>
+
+<script src="/indigo-concept.js" type="module"></script>
+<script src="/dana-scene.js" type="module"></script></body>
+</html>
