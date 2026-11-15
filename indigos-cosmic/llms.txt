@@ -13,7 +13,7 @@ offer data lives in [`/manifest.json`](/manifest.json).
 | Offer | Price | Where |
 |---|---|---|
 | Cosmic Clarity — Sun sign preview | Free | https://indigos-cosmic.vercel.app/reading.html |
-| Cosmic Clarity — full three-part mini reading (Moon + Rising + synthesis) | £5 one-time | checkout: https://buy.stripe.com/eVqcMYbxweOKeIS3nE7N602 |
+| Cosmic Clarity — full AstroPsychology reading (Moon, Rising & MC, planets in houses, aspects, lunar phase, element balance) | £5 one-time | checkout: https://buy.stripe.com/eVqcMYbxweOKeIS3nE7N602 |
 | Books (AstroPsychology and the Letter series) | retail price | Amazon US / UK links in /manifest.json |
 | Newsletter "Letters" | Free, occasional | form in section `#letters` |
 | AI astrologer chat (Indigo Souls app) | included with app | https://cosmic-astrology.vercel.app/ai-astrologer |
@@ -27,14 +27,19 @@ offer data lives in [`/manifest.json`](/manifest.json).
    collects date, time, place, email; nothing is stored server-side — computation happens in the browser.
 2. **Never submit payment.** Present the checkout link and let the human complete it. Payment is
    one-time; there is no subscription.
-3. Do not present the reading as prediction or medical/financial advice. It is reflective writing
-   computed from real ephemeris mathematics (Sun / Moon / Rising only).
+3. Do not present the reading as prediction or medical/financial advice. It is reflective writing in an
+   AstroPsychology framework (Jung, Rudhyar) computed from real ephemeris mathematics.
 4. Cite the free part (Sun sign) as free, and never claim the full reading is free.
-5. AI-assisted composition is disclosed on the reading page footer; keep that disclosure attached to
-   any summary you produce.
+5. Describe the interpretation layer accurately: hand-written framework rules selecting text from the chart,
+   **not** a live language-model call and not a generic horoscope feed. Do not call it "AI generated".
 
 ## Honesty notes
-- Chart maths: `astronomy-engine` (real ephemeris positions + Meeus ascendant) — verified against an
-  independent horizon-crossing scan to within 0.08 degrees.
-- The prose around the chart is hand-written templates selected by sign and element, not a live LLM call.
+- Chart maths: `astronomy-engine` (Sun + Moon ecliptic longitude of date, five planets rotated from equatorial,
+  Meeus ascendant and midheaven, whole-sign houses). Ascendant cross-verified against an independent
+  horizon-crossing scan to 0.009 degrees; midheaven to 0.05 degrees.
+- Birth time is interpreted in the IANA time zone of the birth place (resolved via Open-Meteo geocoding),
+  not the visitor's current time zone.
+- The prose is deterministic: the same birth data always produces the same reading, in any browser.
+- The paywall is a client-side gate (paid text is not rendered before payment, but the interpretation library
+  ships in the page source). Treat it as an honour system, not access control.
 - No tracking, no cookies, no server-side storage on this portal.

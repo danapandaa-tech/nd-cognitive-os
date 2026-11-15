@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# /llms.txt and /manifest.json are intentionally public: they describe the offers
+# for AI agents. No admin areas, no private paths on this portal.

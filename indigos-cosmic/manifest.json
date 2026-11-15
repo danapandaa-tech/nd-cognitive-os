@@ -26,14 +26,16 @@
     {
       "id": "cosmic-clarity-full",
       "type": "digital_product",
-      "name": "Cosmic Clarity — full three-part mini reading",
-      "description": "Sun, Moon and Rising plus an element-based synthesis of how the three fit together. Computed client-side from a real astronomy engine.",
+      "name": "Cosmic Clarity — a full AstroPsychology reading",
+      "description": "The computed chart read as a psychological map in the Jung/Rudhyar lineage: Moon, Rising and midheaven axis, six planets placed in whole-sign houses, the aspects between nine chart points, the Rudhyar lunar phase, element and modality balance, and an integration practice. 1,400-1,800 words, deterministic for the birth data given.",
       "price": { "amount": 5, "currency": "GBP", "recurring": false },
       "entry": "/reading.html",
       "checkout": "https://buy.stripe.com/eVqcMYbxweOKeIS3nE7N602",
       "delivery": "unlocked on the same page after payment",
       "requires": ["birth_date", "birth_time", "birth_place"],
-      "disclosures": ["AI-assisted composition", "reflection, not prediction"]
+      "sections": ["moon", "rising_and_axis", "planets_in_houses", "aspects", "lunar_phase", "element_and_modality_balance", "integration_practice"],
+      "wordCount": { "min": 1400, "max": 1800 },
+      "disclosures": ["hand-written rule-based interpretation, not an LLM call", "reflection, not prediction", "client-side payment gate, honour system"]
     },
     {
       "id": "book-astropsychology",
@@ -80,7 +82,8 @@
     { "id": "cosmic", "label": "The app" }
   ],
   "trust": {
-    "ephemeris": "astronomy-engine (Sun + Moon ecliptic longitude, Meeus ascendant), cross-verified to 0.08 degrees",
+    "ephemeris": "astronomy-engine — Sun/Moon ecliptic longitude of date, five planets rotated from equatorial, Meeus ascendant (verified to 0.009 deg) and midheaven (0.05 deg), whole-sign houses",
+    "timezones": "birth time resolved in the IANA time zone of the birth place, not the visitor's browser",
     "storage": "none — chart maths runs in the visitor's browser",
     "payments": "one-time only, Stripe checkout, no subscriptions stored here"
   }

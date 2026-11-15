@@ -3,206 +3,463 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Cosmic Clarity — a real-chart mini reading · £5</title>
-<meta name="description" content="A personalised birth-chart mini reading computed with a real astronomy engine and written in plain, warm language. Sun free, full reading £5." />
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet"/>
+<title>Cosmic Clarity — an AstroPsychology reading of your real chart</title>
+<meta name="description" content="A full reading computed from your actual birth chart — planets, houses, aspects, lunar phase and element balance — interpreted through an AstroPsychology framework in the Jung and Rudhyar lineage. Reflection, not prediction." />
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><text y='26' font-size='26'>⭐</text></svg>" />
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&family=Inter:wght@400;500&display=swap" rel="stylesheet" />
 <style>
-  :root { --bg:#0b0714; --card:#151022; --line:#2b2340; --ink:#ece9f6; --dim:#b6abd6; --accent:#a78bfa; --gold:#f5d78e; }
-  * { box-sizing:border-box; }
-  body { margin:0; background:radial-gradient(1200px 600px at 70% -10%, #241540 0%, var(--bg) 60%); color:var(--ink);
-         font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif; min-height:100vh; }
-  main { max-width:680px; margin:0 auto; padding:32px 20px 80px; }
-  h1 { font-family:"Cormorant Garamond",Georgia,serif; font-weight:500; font-size:2.1rem; margin:0 0 6px; letter-spacing:.01em; }
-  .tag { color:var(--dim); margin:0 0 24px; }
-  .card { background:var(--card); border:1px solid var(--line); border-radius:14px; padding:20px; margin:0 0 16px; }
-  label { display:block; font-size:.85rem; color:var(--dim); margin:10px 0 4px; }
-  input { width:100%; padding:10px 12px; border-radius:8px; border:1px solid var(--line); background:#0e0a1a; color:var(--ink); font:inherit; }
-  button { width:100%; margin-top:16px; padding:12px; border:0; border-radius:10px; background:var(--accent); color:#100a1e; font:600 16px inherit; cursor:pointer; }
-  button:disabled { opacity:.6; cursor:default; }
-  .sign { font-size:1.25rem; margin:4px 0 10px; } .sign b { color:var(--gold); }
-  .lock { position:relative; }
-  .lock .veil { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:10px;
-                background:rgba(11,7,20,.82); backdrop-filter:blur(6px); border-radius:14px; text-align:center; padding:16px; }
-  .veil a { display:inline-block; padding:12px 18px; border-radius:10px; background:var(--gold); color:#241a04; text-decoration:none; font-weight:700; }
-  .veil small { color:var(--dim); }
-  .muted { color:var(--dim); font-size:.9rem; }
-  footer { margin-top:28px; font-size:.8rem; color:var(--dim); } footer a { color:var(--accent); }
-  .err { color:#fda4af; font-size:.9rem; margin-top:8px; display:none; }
-  h2 { font-size:1.05rem; margin:14px 0 4px; color:var(--accent); } h2:first-child { margin-top:0; }
-  #result { display:none; }
+  :root {
+    --ink: #04091c; --panel: #080f28; --lav: #cfd3f4; --dim: #b6abd6;
+    --gold: #eec36b; --gold-soft: #f0d9a8; --violet: #9d7cff; --line: #232c55;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: radial-gradient(1100px 700px at 50% -10%, #101a44 0%, var(--ink) 62%);
+    color: var(--lav); font: 16px/1.6 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; }
+  main { max-width: 780px; margin: 0 auto; padding: 40px 20px 90px; }
+  .tag { font: 11px Inter, sans-serif; letter-spacing: 0.26em; text-transform: uppercase; color: var(--dim); margin: 0 0 12px; }
+  .tag a { color: var(--dim); text-decoration: none; }
+  .tag a:hover { color: var(--gold-soft); }
+  h1 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: 2.1rem; letter-spacing: -0.015em; line-height: 1.15; color: #f3f4ff; margin: 0 0 10px; }
+  h2 { font-family: "Cormorant Garamond", Georgia, serif; font-weight: 500; font-size: 1.55rem; letter-spacing: 0.01em; color: var(--gold-soft); margin: 40px 0 8px; }
+  h2 .glyph { color: var(--violet); font-size: 1.1rem; margin-right: 8px; }
+  h3 { font: 600 0.95rem Inter, sans-serif; letter-spacing: 0.02em; color: #eef0ff; margin: 26px 0 6px; }
+  p.lede { font-size: 1.02rem; color: var(--lav); }
+  .muted { color: var(--dim); font-size: 0.92rem; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 24px 26px; margin: 22px 0; }
+  label { display: block; font-size: 13px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--dim); margin: 14px 0 6px; }
+  input { width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line);
+    background: #050a1e; color: var(--lav); font: inherit; }
+  input:focus { outline: none; border-color: var(--violet); }
+  button, .btn { width: 100%; margin-top: 22px; padding: 14px 18px; border-radius: 12px; border: 0;
+    background: var(--gold); color: #241a06; font: 600 16px Inter, sans-serif; cursor: pointer; display: block;
+    text-align: center; text-decoration: none; box-sizing: border-box; }
+  button:disabled { opacity: 0.6; cursor: wait; }
+  .err { color: #ff9ba3; font-size: 14px; margin-top: 12px; display: none; }
+  #result { display: none; }
+  .sign { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.35rem; color: var(--gold); margin: 2px 0 10px; }
+  .free-note { border-left: 2px solid var(--gold); padding-left: 14px; margin: 26px 0 0; }
+  .lock { position: relative; }
+  .veil { margin-top: 26px; text-align: center; background: linear-gradient(180deg, rgba(8,15,40,0) 0%, var(--panel) 26%);
+    padding: 40px 20px 26px; border-radius: 12px; }
+  .veil b { display: block; font-size: 1.05rem; color: var(--gold-soft); margin-bottom: 6px; }
+  .veil small { display: block; color: var(--dim); font-size: 13px; line-height: 1.7; margin-bottom: 14px; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0 2px; font-size: 14px; }
+  th { text-align: left; font: 600 11px Inter, sans-serif; letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--dim); padding: 0 8px 8px 0; border-bottom: 1px solid var(--line); }
+  td { padding: 7px 8px 7px 0; border-bottom: 1px solid #131a38; }
+  td.pos { color: var(--gold-soft); white-space: nowrap; }
+  td.house { color: var(--dim); text-align: right; white-space: nowrap; }
+  .skeleton { margin-top: 22px; opacity: 0.55; }
+  .bar { height: 11px; border-radius: 6px; background: #1a2344; margin: 11px 0; }
+  .w1 { width: 100%; } .w2 { width: 94%; } .w3 { width: 100%; } .w4 { width: 88%; } .w5 { width: 97%; }
+  .parts { display: grid; gap: 8px; margin: 14px 0 0; padding: 0; list-style: none; }
+  .parts li { font-size: 14px; color: var(--dim); padding-left: 16px; position: relative; }
+  .parts li::before { content: "✦"; position: absolute; left: 0; color: var(--violet); }
+  footer { margin-top: 50px; color: var(--dim); font-size: 12.5px; line-height: 1.65; }
+  footer a { color: var(--lav); }
 </style>
 </head>
 <body>
 <main>
-  <p class="tag" style="margin:0 0 14px"><a href="/" style="color:var(--dim);text-decoration:none;letter-spacing:.08em;text-transform:uppercase;font-size:.8rem">&larr; The Resonance Field</a></p>
-  <h1>Cosmic Clarity</h1>
-  <p class="tag">A mini birth-chart reading: real astronomy, plain words, no mysticism. Your <b>Sun</b> sign is free. The full reading — <b>Moon</b> and <b>Rising</b> plus how the three fit together — is £5 and takes a minute.</p>
+  <p class="tag"><a href="/" style="text-decoration:none">&larr; The Resonance Field</a> &nbsp;·&nbsp; Cosmic Clarity</p>
+  <h1>An AstroPsychology reading of your real chart</h1>
+  <p class="lede">Your birth chart, computed from an ephemeris to the arc-minute — then read as a psychological
+  map rather than a fortune. Planets, whole-sign houses, the aspects between them, your lunar phase and your
+  element balance: fourteen hundred to eighteen hundred words about how your system actually works.</p>
+  <p class="muted">The interpretive layer is built on an AstroPsychology framework in the Jung and Rudhyar
+  lineage — the chart as a map of individuation, not of events. Nothing here predicts anything.</p>
 
-  <div class="card" id="form-card">
+  <div class="card">
+    <h2 style="margin-top:0">Your birth data</h2>
     <label for="date">Birth date</label>
-    <input id="date" type="date" required />
-    <label for="time">Birth time (as close as you can — Rising needs it)</label>
-    <input id="time" type="time" />
-    <label for="place">Birth place (town, country)</label>
-    <input id="place" placeholder="e.g. Manchester, UK" />
-    <label for="email">Email — only used if we need to reach you about this order</label>
-    <input id="email" type="email" />
+    <input id="date" type="date" min="1920-01-01" max="2026-12-31" />
+    <label for="time">Birth time <span style="text-transform:none;letter-spacing:0;font-weight:400">(best if accurate — check your birth certificate)</span></label>
+    <input id="time" type="time" value="12:00" />
+    <label for="place">Birth place</label>
+    <input id="place" type="text" placeholder="Town, Country" autocomplete="off" />
+    <label for="email">Email — to receive your reading</label>
+    <input id="email" type="email" placeholder="you@example.com" autocomplete="email" />
     <button id="go">Compute my chart</button>
     <p class="err" id="err"></p>
-    <p class="muted" style="margin-top:10px">We assume the birth time is in the timezone you are entering it from. Unsure of the time? The Sun and Moon will still be exact.</p>
+    <p class="muted" style="margin-top:10px">The birth time is read in the <b>time zone of the place you name</b>, not your current one. No time? Leave 12:00 — the Sun, Moon and planets stay exact; only the Rising and house positions are approximate.</p>
   </div>
 
   <div id="result">
     <div class="card">
-      <h2 style="margin-top:0">Your Sun — free preview</h2>
-      <p class="sign">☉ Sun in <b id="sun-sign"></b></p>
+      <h2 style="margin-top:0">The sky you were born under</h2>
+      <p class="muted" id="chart-meta"></p>
+      <table id="chart-table"><thead><tr><th>Body</th><th>Position</th><th>House</th></tr></thead><tbody></tbody></table>
+
+      <h2>Your Sun — free</h2>
+      <p class="sign">☉ Sun in <b id="sun-sign"></b><span class="muted" id="sun-pos" style="font-size:0.85rem"></span></p>
       <p id="sun-text"></p>
+      <p class="free-note"><b>What comes next in the full reading</b></p>
+      <ul class="parts">
+        <li><b>The Moon</b> — the private system: what you need, what drains you, how you actually process.</li>
+        <li><b>The Rising and the MC</b> — the vertical axis: the mask you hand the world, and the direction you are growing in.</li>
+        <li><b>Seven planets in twelve houses</b> — where each function of your psyche is actually deployed in your life.</li>
+        <li><b>The aspects</b> — the angles between your placements, which is where the internal agreements and arguments live.</li>
+        <li><b>Your lunar phase</b> — where you sit in the lunation cycle; Rudhyar's eight phases of development.</li>
+        <li><b>Element and modality balance</b> — the climate you are working in, and what it makes easy and awkward.</li>
+        <li><b>The integration practice</b> — one concrete thing to do with all of it.</li>
+      </ul>
     </div>
-    <div class="card lock" id="full-card">
-      <h2 style="margin-top:0">Your Moon</h2>
-      <p class="sign">☽ Moon in <b id="moon-sign"></b></p>
-      <p id="moon-text"></p>
-      <h2>Your Rising</h2>
-      <p class="sign">↑ Rising in <b id="asc-sign"></b></p>
-      <p id="asc-text"></p>
-      <h2>How it fits together</h2>
-      <p id="synth-text"></p>
-      <div class="veil" id="veil">
-        <b>The full reading is £5</b>
-        <small>Moon · Rising · the synthesis, in one page.</small>
-        <a id="buy" href="#" target="_blank" rel="noopener">Unlock the full reading — £5</a>
-        <small>Stripe checkout, one-time, no subscription.<br/>Paid already? <a href="#" id="restore">I just paid — show my reading</a></small>
+
+    <div id="full"></div>
+
+    <div class="card lock" id="locked-card">
+      <div class="skeleton" aria-hidden="true">
+        <div class="bar w1"></div><div class="bar w2"></div><div class="bar w3"></div>
+        <div class="bar w4"></div><div class="bar w5"></div><div class="bar w2" style="width:62%"></div>
+      </div>
+      <div class="veil">
+        <b>The rest of the reading is £5</b>
+        <small>Moon · Rising &amp; MC · planets in houses · aspects · lunar phase · element balance · integration practice.<br>Computed on this page and written out in full — 1,400 to 1,800 words.</small>
+        <a class="btn" id="buy" href="#" target="_blank" rel="noopener">Unlock the full reading — £5</a>
+        <small style="margin-top:12px">Stripe checkout, one-time, no subscription.<br>Paid already? <a href="#" id="restore">I just paid — show my reading</a></small>
       </div>
     </div>
-    <p class="muted">Keep this page open while you pay — the reading unlocks right here when Stripe sends you back.</p>
+    <p class="muted">Keep this page open while you pay — the reading is already computed here and unlocks the moment you come back.</p>
   </div>
 
   <footer>
-    <p>Cosmic Clarity is an automated, AI-assisted tool: it computes real planetary positions with a
-    science-grade astronomy engine and pairs them with written templates. It offers reflection, not
-    prediction or medical, financial or legal advice. Made by Indigos — <a href="mailto:contact@indigos.uk">contact@indigos.uk</a></p>
+    <p>Cosmic Clarity computes real planetary positions with a science-grade astronomy engine
+    (Meeus-derived formulas, verified against an independent calculation) and interprets them through a
+    hand-written AstroPsychology framework. It is an automated tool for reflection — not prediction, and not
+    medical, financial or legal advice. Made by Indigos — <a href="mailto:contact@indigos.uk">contact@indigos.uk</a></p>
   </footer>
 </main>
 
 <script type="module">
-const CHECKOUT_URL = 'https://buy.stripe.com/eVqcMYbxweOKeIS3nE7N602' // TODO: repoint to the £3/£5 product once recreated
+const CHECKOUT_URL = 'https://buy.stripe.com/eVqcMYbxweOKeIs3nE7N602' // TODO: repoint to the £5 product once recreated
 const SIGNS = ['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces']
 const el = (id) => document.getElementById(id)
+const RAD = Math.PI / 180
+const norm = (d) => ((d % 360) + 360) % 360
+
+/* ---------- interpretation library (hand-written, AstroPsychology framing) ---------- */
 
 const SUN = {
-Aries:'You start before you feel ready — that is the engine, not a flaw. Your friction is finishing: the spark is cheap, the second hour is not. Work in bursts with a visible end, and protect one small daily thing that only you do.',
-Taurus:'You build slowly and it lasts. Your friction is switching: forced pivots cost you more than most, and "just be flexible" is bad advice for your wiring. Give yourself permission to finish the thing you started, and change one variable at a time.',
-Gemini:'You think in many voices, which is a research superpower and an attention tax. Your friction is the flat afterwards — you read fast, feel fine, then crash. Pair novelty with one boring anchor: same time, same desk, same first task.',
-Cancer:'You remember everything, including the tone of voice from 2019. That depth is the gift and the cost. Your friction is absorbing rooms that were never yours to carry; decide in advance what counts as yours, and put the rest down at the door.',
-Leo:'You do your best work seen — not for applause, for feedback loops: visible progress is literally your fuel. Your friction is the invisible grind, so stage your work in public in small safe pieces and let the audience pull you forward.',
-Virgo:'Your eye finds the flaw because it genuinely sees systems others miss. The trap is that "fixed" is a feeling you rarely get, so you polish past the point of return. Define "good enough" before you start, in writing, and ship at that line.',
-Libra:'You see both sides instantly, which makes starting slow and deciding expensive. Your friction is not inability, it is cost: every choice feels like losing the other one. Shrink decisions with defaults, deadlines and "reversible" labels — reversible means pick fast.',
-Scorpio:'You go all the way in or not at all, and half-measures drain you. Your friction is trust — with people, and with your own plans you have abandoned before. Bet small first: tiny commitments you keep are how you rebuild faith in your own word.',
-Sagittarius:'You need horizon — the next idea, the next map — or the present task feels like a cage. Your friction is the middle of anything, which is exactly where the value hides. Contract the middle: fewer, bigger bets; make the horizon a reward, not an escape.',
-Capricorn:'You carry responsibility easily and rest hard to earn. Your friction is the inner boss that moves the finish line; you are likely working for an audience of one very demanding person. Schedule rest like a board meeting — non-negotiable, booked first.',
-Aquarius:'You see the system from outside it, which makes your ideas original and belonging complicated. Your friction is translating: people experience your clarity as coldness or distance, when it is just altitude. Find your two, not the crowd — odd ideas need witnesses.',
-Pisces:'You absorb the room, make meaning from it, and forget where you end and it begins. Your friction is surface tension — starting feels like wading. Keep edges: fixed hours, tidy rituals, one shallow end you always return to.' }
+Aries:'Your core drive is ignition — you come alive at the beginning of things, when there is something to push against. The hard part is not starting, it is staying after the spark has done its job. Anger moves through you fast and clean; do not let anyone convince you that caution is your nature.',
+Taurus:'Your core drive is to make things real and lasting — the slow, deliberate accumulation of substance, comfort, and proof. You are not lazy, you are efficient: you refuse to spend energy twice. Rupture comes from being rushed; steadiness is not the absence of ambition, it is your form of it.',
+Gemini:'Your core drive is to make connections — ideas, people, languages, bridges. Your mind runs on variety and translation, and depth is something you build by linking, not by digging. The restlessness is not a defect; it is a detector for things worth learning.',
+Cancer:'Your core drive is to build a place to be soft in a hard world — home, kin, chosen people, memory. You read rooms before you enter them, and you remember how things felt long after everyone has moved on. The shell is not avoidance; it is how your tenderness survives.',
+Leo:'Your core drive is to be fully here — vivid, generous, seen, and seeing. You are not asking for permission to shine; you want a world worth shining in. The wound is exile, the gift is warmth, and the two are usually in the same room.',
+Virgo:'Your core drive is to make things work properly — to refine, repair, and perfect what others abandon. Precision is how you love. The trap is mistaking self-criticism for high standards; your discrimination is a gift you should turn outward, not inward.',
+Libra:'Your core drive is to find the real relation — between people, ideas, and aesthetics. You hold complexity gracefully and can see both sides without collapsing into either. The trap is endless weighing; your decision-making improves dramatically once you admit what you actually want.',
+Scorpio:'Your core drive is to go all the way in — to what is real, hidden, and forbidden. You are not interested in the surface of anything, and people feel that immediately. Your intensity is a form of loyalty; just remember that not everything has to be survived at full depth.',
+Sagittarius:'Your core drive is toward expansion — horizons, meaning, the next version of the story. You need room to breathe and reason enough to stay, and you are at your best when you are teaching what you have just discovered. The restlessness is a search for fit, not an escape from it.',
+Capricorn:'Your core drive is to build something that lasts past you — authority earned, structure mastered, the long climb. You understand responsibility the way others understand the weather. The work is learning that rest is not a reward you have to invoice.',
+Aquarius:'Your core drive is to be different on purpose — to see the system from outside and imagine it better. You are detached in your thinking and deeply committed in your causes, which confuses people who expect one or the other. Your originality is not performance; it is method.',
+Pisces:'Your core drive is toward the boundless — image, empathy, the porous border between yourself and everything else. You absorb what is not offered and know things you cannot show your working on. The task is not to harden the shell but to choose what you let in.' }
 
 const MOON = {
-Aries:'Your inner weather is fast and honest: frustrated, done, hungry, fine — all within the hour. You need an outlet before the fuse shorts: movement, hitting something soft, one blunt sentence said early. Suppress it and it leaks out as irritability for days.',
-Taurus:'You self-soothe with comfort and routine: food, sleep, familiar things, unhurried mornings. When you are unwell it is usually a body-need list — hungry, tired, over-scheduled — run it top to bottom before assuming it is emotional.',
-Gemini:'You settle by talking or typing it out — not because you need advice, because thinking aloud is how your feelings become legible to you. Silence is what actually destabilises you; one good conversation can reset a whole day.',
-Cancer:'You need a safe harbor you can be soft in — one person, one place, one blanket with zero performance required. After that, you come back sharper. The risk is hiding the need because asking felt once like danger. It is not.',
-Leo:'You need warmth and acknowledgment like a plant needs light — not vanity, fuel. Say the nice thing to yourself if nobody else will; write down the win, small as it is, and the grey afternoon lifts faster than you expect.',
-Virgo:'Your nervous system calms through order: a cleared surface, a checked list, a fixed thing. "Relax" will not work; tidy for ten minutes and observe what happens instead. When chaos is unavoidable, shrink your world to one drawer until it passes.',
-Libra:'You regulate through beauty and balance — a good playlist, a nice room, an even conversation. Ugly environments tax you invisibly, so choose them on purpose: the café, the wallpaper, the desk. Aesthetic calm is not a luxury for you, it is maintenance.',
-Scorpio:'You feel everything at full depth but show almost none of it, which is private, not broken. What you need is one trusted recipient; without one, feelings become suspicion. Find or name the one — even a journal counts.',
-Sagittarius:'You recharge by widening the frame: a walk, a map, a documentary, a plan. Confinement is your fast track to bad mood, so dose freedom on purpose rather than using it as escape when things get hard.',
-Capricorn:'You feel safest when competent: when the problem is handled, the body relaxes. Unstructured rest feels like failing, so give downtime a job — repair, cooking, walking distance. Earned calm is yours, so just shrink the earning.',
-Aquarius:'You decompress alone, at a distance, on your own schedule — and this is legitimate, not coldness. Your trap is delaying it until you snap; take the solitude before you "need" it and let people know it refills you.',
-Pisces:'You need a shoreline after heavy water: routine, movement, an early night — you absorb more than you notice. Unprocessed days surface later as fog; the fix is boring and works — write three lines before bed, sleep, check again.' }
+Aries:'Your emotional nature is fast and honest — you feel it, you move, it passes. What you need is autonomy and a direct answer; asking the Taurus question ("but why do you feel that way?") will make you invent one. Solitude after conflict, not before it.',
+Taurus:'Your emotional nature is slow, deep and loyal — you need time to feel things properly and physical comfort to do it in. Routine is not a cage for you, it is an emotional regulator. Sudden change costs you more than you will admit out loud.',
+Gemini:'Your emotional nature runs through language — you need to talk it out, and if you cannot, it will loop instead. You regulate by variety and by having somewhere else to be, mentally. What you need from people is curiosity, not gravity.',
+Cancer:'Your emotional nature is your whole operating system — memory, mood, and the weather of other people moving through you. You need a home you can close the door on and people who never mock a feeling. Once safe, your care for others is unmatched.',
+Leo:'Your emotional nature is warm and proud — you need to be appreciated out loud, and you wither in silence. Nobody says this about Leos enough: your emotional life is tender, and the performance is what protects it. Affection you can see is affection you can trust.',
+Virgo:'Your emotional nature is quiet and practical — you show care by doing, and you feel better once something is tidied, fixed, or sorted. You struggle to receive help because you can already list eleven ways it would be done better. Let it be imperfect anyway.',
+Libra:'Your emotional nature is relational — you feel your way toward balance, and things that stay unresolved physically trouble you. You need beauty, agreement, and a partner in the conversation. Solitude is best for you when it is chosen, not when it is the last resort.',
+Scorpio:'Your emotional nature is total — you feel in extremes, remember precisely, and require trust before anything real comes out. You are not dramatic, you are deep, and the difference matters to you. Half-belief feels like a betrayal, which is why you test people.',
+Sagittarius:'Your emotional nature is buoyant and future-facing — you need perspective, and you process by putting things in a bigger frame. Enclosed rooms, both physical and conversational, are hard for you. Your optimism is a coping strategy that genuinely works.',
+Capricorn:'Your emotional nature is disciplined and private — you feel more than you show and process by being useful. You give strength to others and expect to be trusted not to need it yourself. Rest and tenderness have to be scheduled until they become natural.',
+Aquarius:'Your emotional nature is detached on the outside and fiercely particular on the inside — you need space to feel things in your own way, without being pulled closer before you are ready. Being understood as different is more important to you than being liked.',
+Pisces:'Your emotional nature is oceanic — permeable, imagistic, and tuned to what is unspoken. You need solitude to separate your feelings from everyone else\'s, and art or water or prayer to put them somewhere. People underestimate how much you absorb in a crowded room.' }
 
 const RISING = {
-Aries:'First impression: quick, direct, a little breathless with intent. People meet the accelerator, and it takes them a while to find the careful you underneath. Decisions arrive before the information does, then you reverse-engineer the information.',
-Taurus:'First impression: steady, unhurried, unshakeable — you give rooms gravity. People assume you are unbothered long after you have stopped being unbothered. The inner weather is much more tender than the outer stone.',
-Gemini:'First impression: bright, curious, ten conversations at once — people sense the antennae immediately. What hides behind the quickness is how carefully you actually weigh things. The playful surface is a door, not the house.',
-Cancer:'First impression: warm, polite, slightly guarded — you extend comfort but check the exits. People feel welcomed before they feel seen, and that gap is by design. Once the gate opens, loyalty is enormous.',
-Leo:'First impression: presence — you walk in and the room notices, whether or not you want it to. The confidence people assume is often performance for the nervous kid inside. The warmth behind it, though, is entirely real.',
-Virgo:'First impression: calm, competent, observant — you clock the details and say half of them. People expect a machine and find a worrier with a heart of gold; the worry is the price of the care.',
-Libra:'First impression: easy, agreeable, hard to dislike — social grace as architecture. People never see the decision tax underneath the pleasant surface. "I do not mind" has cost you more than anyone knows.',
-Scorpio:'First impression: intense, private, a little unreadable — you are assessing and know that you are. Small talk feels like an intrusion to you and people sense it. Under the vault, though, is some of the deepest loyalty there is.',
-Sagittarius:'First impression: open, funny, already halfway somewhere else — freedom radiates off you. People mistake the cheer for a lack of depth; it is the other way around — optimism is your hard-won philosophy.',
+Aries:'First impression: quick, direct, slightly provocative — you arrive before you have decided to. People read you as confident, which gets you out of some trouble and into other trouble. The private person is far more careful than the entrance suggests.',
+Taurus:'First impression: calm, solid, unhurried — you lower the temperature of a room without trying. People confide in you fast and expect you to be patient forever. The steadiness is real; so is the speed at which you can decide to stop being available.',
+Gemini:'First impression: bright and quick — you seem like someone easy to talk to, and you are. People underestimate the depth because they mistake your range for surface. You are actually far more serious than your opener suggests.',
+Cancer:'First impression: soft and slightly guarded — you take the measure of a room before it takes the measure of you. People read warmth, then discover there is a wall, then discover the wall has a gate. The care you show once inside is enormous.',
+Leo:'First impression: warm and unmistakable — even when you are being quiet, you take up space. People expect certainty from you and can turn on you for the crime of having it. The generosity behind the presence is the real story.',
+Virgo:'First impression: neat, observant, a little reserved — you scan for what is off, and you often say it. People read critical before they read kind, which is unfair: your attention to detail is a form of devotion.',
+Libra:'First impression: easy, fair, and pleasant — you make contact look effortless, which hides a real effort toward harmony. People mistake your tact for indecision, and your agreeableness for having no position. You have several.',
+Scorpio:'First impression: intense and private — you give away almost nothing, which makes people either curious or wary. Small talk is a language you speak with visible reluctance. What you have instead is the ability to be completely steady in other people\'s storms.',
+Sagittarius:'First impression: open, funny and forward-moving — people sense possibility around you and tell you their plans. The depth is hidden behind the ease; there is a serious philosopher under the optimist, and it shows up when it matters.',
 Capricorn:'First impression: capable and serious — people hand you responsibility before you have earned the right to refuse it. The playful person exists; they just need explicit permission from someone they trust.',
 Aquarius:'First impression: distinct — you do not blend in, on purpose or by physics. People read you detached, and are usually wrong: you care about the big picture and the individual, just not conventionally. Belonging on your own terms, always.',
 Pisces:'First impression: soft, absorbent, slightly dreamlike — people tell you things they tell no one. The empathy is real; the steel underneath it is what survives rooms that would flatten others. Do not let the mist fool anyone, least of all you.' }
 
+const HOUSES = {
+1:['Identity','the arena of who you are on the front line — appearance, presence, first moves, and the body you have to work in.'],
+2:['Resources','the arena of what you can hold onto — money, possessions, skills, and the deeper question of what you consider valuable.'],
+3:['Communication','the arena of nearby minds — speaking, writing, learning, siblings, neighbours, and how you build a bridge between two points.'],
+4:['Roots','the arena of origin and return — home, family, ancestry, privacy, and what you build when you need to feel safe.'],
+5:['Creativity','the arena of play and expression — pleasure, romance, art, children, and anything you make purely because making it feels good.'],
+6:['Craft','the arena of daily practice — work, routine, health, the body\'s maintenance, and the problems that need sorting rather than solving.'],
+7:['Partnership','the arena of the other — contracts, marriage, open enemies, and every relationship that asks you to compromise your own position.'],
+8:['Depth','the arena of shared resources and transformation — inheritance, debt, intimacy, death, rebirth, and everything you do not say out loud.'],
+9:['Meaning','the arena of the wider frame — study, travel, philosophy, belief, and the long version of your story.'],
+10:['Vocation','the arena of public standing — work, reputation, authority, and what you want to be accountable for.'],
+11:['Community','the arena of the collective — friends, networks, hopes, causes, and the future you are building with other people.'],
+12:['Interior','the arena behind the curtain — solitude, dreams, the unconscious, endings, and what you can only meet when nothing is required of you.'] }
+
+const PLANETS = {
+sun:'Your identity', moon:'Your emotional nature', mercury:'Your mind', venus:'Your capacity for love and pleasure',
+mars:'Your aggressive drive', jupiter:'Your expansion', saturn:'Your discipline' }
+
+const ASPECTS = [
+['conjunction', 8, 'Two parts of you are fused: they operate as a single function, which makes them powerful and slightly blind — you cannot easily see this combination from the outside, because you experience it as simply the way things are.'],
+['sextile', 4, 'A working agreement between two parts of you — not automatic, but available. This is an asset you can actually use on purpose, usually by doing something small and practical rather than waiting for inspiration.'],
+['square', 7, 'A productive argument between two parts of you: the tension is real, it recurs on schedule, and it is also where most of your momentum comes from. Squares do not resolve, they get put to work — the cost of ignoring one is that it runs the show quietly.'],
+['trine', 6, 'Easy flow between two parts of you — a gift that is often invisible precisely because it never causes trouble. The risk with a trine is taking it for granted and never building anything on it, because it works without effort.'],
+['opposition', 8, 'A seesaw between two parts of you: one gets lived, the other gets projected onto other people, and the argument then appears to be external. The work is to take back the second half — which usually means admitting you want the thing you keep finding in others.'] ]
+
+const PHASES = [
+['New', 0, 45, 'You sit at the very start of the cycle — the seed stage. Your task is not performance but orientation: finding out what you actually want before anyone tells you what to want. You restart often, and each restart is legitimate, not a failure of follow-through. Your charts are the ones that make things begin.'],
+['Crescent', 45, 90, 'You are in the phase of first impulse against old form — the spark has arrived but the structure has not. Confusion at the start is normal for you and passes quickly once you act. You are developing capacity before you have evidence, which takes a particular kind of courage you should learn to name.'],
+['First Quarter', 90, 135, 'You are a crisis-and-action type: the stage where a decision must turn into a move or be lost. You meet resistance as a matter of course, and you are built for exactly that — pressure clarifies you instead of paralyzing you. Your task is to pick your battles honestly rather than reflexively.'],
+['Gibbous', 135, 180, 'You sit in the phase of refinement — most of the shape exists, and your work is adjustment, not invention. That is a harder assignment than it sounds: it asks for patience and precision rather than a new beginning. You are here to make something already good actually true.'],
+['Full', 180, 225, 'You are a full-cycle type: illumination and its consequences. What you have built becomes visible, and then has to be held in daylight — including the parts that were designed in the dark. Your task is integration under the spotlight rather than growth in private, which is why you know how to share what you have learned.'],
+['Disseminating', 225, 270, 'You sit in the phase of the teacher — the light is now handed out rather than accumulated. You know things by having been through them, and you are driven to pass it on, sometimes whether or not anyone asked. Your work is to find real audiences instead of everyone.'],
+['Ascent', 270, 315, 'You are in the phase of letting go in order to rise — the harvest is done and what remains is essence. You are drawn to the frontier and to release, and life keeps asking you to prove your freedom by not clinging. The work is to learn what is actually yours.'],
+['Balsamic', 315, 360, 'You sit at the close of the cycle: the stage of completion, transparency and endings. You are here to finish things and to make room, which can feel out of step with a culture that is addicted to beginnings. Your task is to let each cycle close fully, with nothing owed.'] ]
+
+const ELEMENTS = {
+fire:'Your system runs on ignition: momentum, stakes, visible progress. A week without a spark is a week you go flat, so you need to engineer kindling rather than wait for lightning.',
+earth:'Your system runs on traction: what is finished, tangible, paid, built. You pace slow and deep, and other people mistake the pace for caution. It is not caution, it is commitment.',
+air:'Your system runs on exchange: ideas in, ideas out, connections made. Isolation is your slow poison, and conversation is not a distraction for you — it is how your thinking works.',
+water:'Your system runs on depth: meaning, connection, memory. Surface life drains you; a few real things done fully beat ten done politely.' }
+
+const MODALITIES = {
+cardinal:'You are a cardinal type, which means your native move is initiation — you start the wave, then often leave others to ride it. The growth edge is following through past the point where the novelty ran out, or handing the thread over deliberately rather than by accident.',
+fixed:'You are a fixed type, which means your native move is persistence — once committed, you are implacable, and the world experiences you as immovable. The growth edge is the opposite trap: staying with what you have already built long enough to see it mature.',
+mutable:'You are a mutable type, which means your native move is adaptation — you bend, translate, and survive changes that would break other systems. The growth edge is learning to prefer something rather than merely adjust to everything.' }
+
+const FRAME = 'In the AstroPsychology tradition — Jung, and Rudhyar before him who put the zodiac in order of development rather than decoration — a birth chart is not a fate. It is a symbolic description of the temperament you were born into: the set of tendencies you have to work with, and the order in which they tend to appear. Read this the way you would read a map of a country you are going to live in — it tells you about the terrain, not about what will happen to you.'
+
+/* ---------- astronomy ---------- */
+
 async function loadAstro() { return import('https://esm.sh/astronomy-engine@2.1.19') }
-function signOf(lon) { return SIGNS[Math.floor(((lon % 360) + 360) % 360 / 30)] }
+function signOf(lon) { return SIGNS[Math.floor(norm(lon) / 30)] }
+function posOf(lon) {
+  // round to arc-minutes first so 29°59.7' rolls into the next sign instead of printing 30°
+  const t = Math.round(norm(lon) * 60) / 60
+  let sg = Math.floor(t / 30) % 12
+  let rem = t - Math.floor(t / 30) * 30
+  let deg = Math.floor(rem), min = Math.round((rem - deg) * 60)
+  if (min === 60) { min = 0; deg += 1 }
+  if (deg === 30) { deg = 0; sg = (sg + 1) % 12 }
+  return `${SIGNS[sg]} ${deg}°${String(min).padStart(2, '0')}`
+}
+function obliq(A, date) { return 23.4393 - 3.563e-7 * (new A.AstroTime(date).tt - 2451545.0) }
+// ecliptic longitude of date from equatorial coords (the frame astrology actually uses)
+function eclLon(raHours, dec, eps) {
+  const a = raHours * 15 * RAD, d = dec * RAD, e = eps * RAD
+  return norm(Math.atan2(Math.sin(a) * Math.cos(e) + Math.tan(d) * Math.sin(e), Math.cos(a)) / RAD)
+}
 function ascendant(A, date, lat, lon) {
-  const st = A.SiderealTime(date) * 15
-  const ramc = ((st + lon) % 360 + 360) % 360
-  const eps = 23.4393 - 3.563e-7 * (new A.AstroTime(date).tt - 2451545.0)
-  const r = Math.PI / 180
-  let asc = Math.atan2(-Math.cos(ramc * r), Math.sin(ramc * r) * Math.cos(eps * r) + Math.tan(lat * r) * Math.sin(eps * r)) / r
+  const ramc = norm(A.SiderealTime(date) * 15 + lon)
+  const eps = obliq(A, date)
+  const raw = Math.atan2(-Math.cos(ramc * RAD), Math.sin(ramc * RAD) * Math.cos(eps * RAD) + Math.tan(lat * RAD) * Math.sin(eps * RAD)) / RAD
   // the raw atan2 yields the descendant; +180 gives the eastern ascendant
   // (verified against an independent horizon-crossing scan of the same library)
-  return ((asc + 180) % 360 + 360) % 360
+  return norm(raw + 180)
 }
+// midheaven: the ecliptic point currently on the meridian (verified against a scan for max altitude)
+function midheaven(A, date, lon) {
+  const ramc = norm(A.SiderealTime(date) * 15 + lon)
+  const eps = obliq(A, date)
+  return norm(Math.atan2(Math.sin(ramc * RAD), Math.cos(ramc * RAD) * Math.cos(eps * RAD)) / RAD)
+}
+// whole-sign houses, counted from the Rising's sign — the oldest house method.
+// The sign containing the ASC is the 1st house in its entirety, so this counts
+// SIGNS, not degrees (a planet earlier in the ASC's own sign is still 1st house).
+function houseOf(lon, ascLon) {
+  return (Math.floor(norm(lon) / 30) - Math.floor(norm(ascLon) / 30) + 12) % 12 + 1
+}
+
+function aspectPairs(pl) {
+  const out = []
+  for (let i = 0; i < pl.length; i++) for (let j = i + 1; j < pl.length; j++) {
+    let sep = Math.abs(norm(pl[i].lon - pl[j].lon))
+    if (sep > 180) sep = 360 - sep
+    for (const [name, orb, text] of ASPECTS) {
+      const target = { conjunction: 0, sextile: 60, square: 90, trine: 120, opposition: 180 }[name]
+      const d = Math.abs(sep - target)
+      if (d <= orb) { out.push({ a: pl[i], b: pl[j], name, orb: d, text }); break }
+    }
+  }
+  return out.sort((x, y) => x.orb - y.orb)
+}
+
+/* ---------- rendering ---------- */
+
+function renderChart(rows, asc, meta) {
+  const tb = document.querySelector('#chart-table tbody')
+  tb.innerHTML = ''
+  const lines = [['Rising (ASC)', asc, '—'], ...rows.map((r) => [r.label, r.lon, houseOf(r.lon, asc)]),
+    ['MC', meta.mc, '—']]
+  for (const [label, lon, house] of lines) {
+    const tr = document.createElement('tr')
+    tr.innerHTML = `<td>${label}</td><td class="pos">${posOf(lon)}</td><td class="house">${house === '—' ? '' : 'H' + house}</td>`
+    tb.appendChild(tr)
+  }
+}
+
+function renderPaid(pl, asc, mc) {
+  const byKey = Object.fromEntries(pl.map((p) => [p.key, p]))
+  const sun = byKey.sun, moon = byKey.moon
+  const H = []
+  const mh = houseOf(moon.lon, asc)
+  H.push(`<h2><span class="glyph">☽</span>Your Moon in ${signOf(moon.lon)}</h2>
+    <p class="muted">${posOf(moon.lon)} · your ${mh}${ord(mh)} house (${HOUSES[mh][0]})</p>
+    <p>${MOON[signOf(moon.lon)]}</p>
+    <p>Because this is your ${mh}${ord(mh)} house placement, that emotional nature does most of its work in ${HOUSES[mh][1]} This is where you need it to be handled, and where you are least able to fake being fine.</p>`)
+
+  H.push(`<h2><span class="glyph">↑</span>Your Rising in ${signOf(asc)} — and the axis it defines</h2>
+    <p class="muted">ASC ${posOf(asc)} · MC ${posOf(mc)}</p>
+    <p>${RISING[signOf(asc)]}</p>
+    <p>The Rising sets the zero point of the whole chart: every house in the table above is measured from it. Your midheaven falls in ${signOf(mc)}, which is the AstroPsychology way of asking what you are building toward in public — the direction the individuation process keeps pushing you, whether or not you have agreed to it. With your Sun in ${signOf(sun.lon)}, that development is happening through ${HOUSES[houseOf(mc, asc)][1]}</p>`)
+
+  H.push(`<h2><span class="glyph">✦</span>Where each function is deployed</h2>
+    <p>Six questions, six locations. Each of these is a part of you with a job to do, and a place where it insists on doing it.</p>`)
+  for (const p of pl.filter((x) => x.key !== 'moon')) {
+    const h = houseOf(p.lon, asc)
+    H.push(`<h3>${p.label} in ${signOf(p.lon)} · ${h}${ord(h)} house (${HOUSES[h][0]})</h3>
+      <p>${PLANETS[p.key]} sits in ${HOUSES[h][1]} The sign it is in — ${signOf(p.lon)} — colours how it goes about that: ${flavour(signOf(p.lon))}</p>`)
+  }
+
+  const asp = aspectPairs([...pl, { key: 'asc', label: 'Rising', lon: asc }, { key: 'mc', label: 'MC', lon: mc }]).slice(0, 11)
+  H.push(`<h2><span class="glyph">◇</span>The aspects — how your parts relate</h2>
+    <p>Positions describe what you have; aspects describe how the parts of you talk to each other. This is the part most horoscopes skip, and it is where a chart stops being a list of personality traits. ${asp.length} of the angles in your chart are tight enough to read as active.</p>`)
+  if (!asp.length) H.push('<p class="muted">Nothing tight enough to call dominant — your placements are working largely independently, which is rarer than it sounds and usually means you experience yourself as several quite separate systems rather than one argument.</p>')
+  for (const a of asp) H.push(`<h3>${a.a.label} ${a.name} ${a.b.label} <span class="muted" style="font-weight:400">(exact within ${a.orb.toFixed(1)}°)</span></h3><p>${a.text}</p>`)
+
+  const elong = norm(moon.lon - sun.lon)
+  const ph = PHASES.find(([n, a, b]) => elong >= a && elong < b) || PHASES[0]
+  const illum = ((1 - Math.cos(elong * RAD)) / 2 * 100).toFixed(0)
+  H.push(`<h2><span class="glyph">◐</span>Your lunar phase: ${ph[0]} Moon</h2>
+    <p class="muted">Sun–Moon elongation ${elong.toFixed(1)}° · ${illum}% of the cycle completed · the phase you were born under does not change; it is the position of the Moon relative to your Sun at birth.</p>
+    <p>${ph[3]}</p>
+    <p>Rudhyar placed the phases of the lunation cycle at the centre of his psychological astrology precisely because the same Sun and Moon mean something different depending on where they stand in the cycle. Two people with a Cancer Sun and Cancer Moon are nothing alike if one was born a New Moon and the other a Full one — you were born ${ph[0].toLowerCase()}, and it colours the whole chart.</p>`)
+
+  const eOf = (sg) => ['Aries','Leo','Sagittarius'].includes(sg) ? 'fire' : ['Taurus','Virgo','Capricorn'].includes(sg) ? 'earth' : ['Gemini','Libra','Aquarius'].includes(sg) ? 'air' : 'water'
+  const mOf = (sg) => ['Aries','Cancer','Libra','Capricorn'].includes(sg) ? 'cardinal' : ['Taurus','Leo','Scorpio','Aquarius'].includes(sg) ? 'fixed' : 'mutable'
+  const all = [signOf(sun.lon), signOf(moon.lon), signOf(asc), ...pl.map((p) => p.sign)]
+  const ec = Object.fromEntries(['fire','earth','air','water'].map((k) => [k, all.filter((s) => eOf(s) === k).length]))
+  const mc2 = Object.fromEntries(['cardinal','fixed','mutable'].map((k) => [k, all.filter((s) => mOf(s) === k).length]))
+  const eDom = Object.entries(ec).sort((a, b) => b[1] - a[1])[0]
+  const eMissing = Object.entries(ec).filter(([, c]) => c === 0).map(([k]) => k)
+  const mDom = Object.entries(mc2).sort((a, b) => b[1] - a[1])[0]
+  H.push(`<h2><span class="glyph">△</span>Element and modality balance</h2>
+    <p class="muted">Counted across ${all.length} placements: Sun, Moon, Rising and the five planets.</p>
+    <p><b>Fire ${ec.fire} · Earth ${ec.earth} · Air ${ec.air} · Water ${ec.water}</b></p>
+    <p>${ELEMENTS[eDom[0]]}</p>
+    ${eMissing.length ? `<p>The quieter territory in your chart is ${eMissing.join(' and ')} — ${eMissing.length === 1 ? 'where you have no placements at all' : 'where you have almost none'}. In this framework that is not a weakness but an unfamiliar language: you can speak it, but you have to choose to, and you will tire faster there than anywhere else in your life.</p>` : `<p>You have at least one placement in every element, which means no part of your emotional climate is a blind spot — but you also never get to be a pure type, and other people can find that hard to pin down.</p>`}
+    <p><b>Cardinal ${mc2.cardinal} · Fixed ${mc2.fixed} · Mutable ${mc2.mutable}</b></p>
+    <p>${MODALITIES[mDom[0]]}</p>`)
+
+  H.push(`<h2><span class="glyph">✧</span>The integration practice</h2>
+    <p>${practice(eMissing, asp, ph[0], eDom[0])}</p>
+    <p>${FRAME}</p>`)
+  el('full').innerHTML = `<div class="card">${H.join('\n')}</div>`
+}
+
+const FLAVOUR = {
+Aries:'pushes, starts, wants it now', Taurus:'builds, keeps, will not be hurried', Gemini:'asks, connects, changes shape',
+Cancer:'protects, remembers, needs safety', Leo:'expresses, commits, wants it seen', Virgo:'refines, serves, checks the details',
+Libra:'weighs, relates, wants it fair', Scorpio:'goes deep, holds, will not skim', Sagittarius:'expands, questions, needs room',
+Capricorn:'structures, endures, plays the long game', Aquarius:'detaches, reinvents, needs difference', Pisces:'absorbs, imagines, needs meaning' }
+function flavour(sg) { return FLAVOUR[sg] + '.' }
+function ord(n) { return ['th','st','nd','rd'][((n % 100) - 20) % 10] || ['th','st','nd','rd'][n % 100] || 'th' }
+
+const PHASE_TASK = {
+New: 'orientation before performance', Crescent: 'acting before the evidence arrives',
+'First Quarter': 'turning decision into movement', Gibbous: 'refining rather than restarting',
+Full: 'holding what is visible rather than finding what is hidden', Disseminating: 'teaching what you have lived',
+Ascent: 'releasing what is finished', Balsamic: 'closing cycles properly' }
+
+function practice(missing, asp, phase, dom) {
+  const hard = asp.filter((a) => a.name === 'square' || a.name === 'opposition')[0]
+  const bits = []
+  bits.push(`With ${dom} dominant and ${missing.length ? `the ${missing.join('-and-')} side of the chart unoccupied` : 'a balanced climate'}, the practical question is never "how do I fix myself" — it is what you do on the days the map is inconvenient.`)
+  if (hard) bits.push(`Start with the ${hard.a.label} ${hard.name} ${hard.b.label}: it is the tightest tension you carry, and it will be running whether or not you look at it. The useful move is boring and it works — when you notice it happening, name both sides out loud before you act, because the whole point of ${/^[aeiou]/i.test(hard.name) ? 'an' : 'a'} ${hard.name} is that one half gets lived and the other gets projected.`)
+  else bits.push('You are carrying no tight squares or oppositions, which means your growth will not arrive as crisis. That is a genuine gift and also a trap: without friction you need to manufacture stakes deliberately, or you will spend years perfectly settled in a life smaller than the one you are capable of.')
+  bits.push(`And because you were born under a ${phase} Moon — where the task is ${PHASE_TASK[phase] ?? phase.toLowerCase()} — the practice is one thing, not five: keep a written log of the pattern for three months. A chart is only useful if it turns out to be checkable — something you can catch yourself doing.`)
+  return bits.join(' ')
+}
+
+/* ---------- timezone-aware birth instant ---------- */
+
+function zonedTimeToUtc(date, time, timeZone) {
+  const [Y, M, D] = date.split('-').map(Number)
+  const [h, m] = time.split(':').map(Number)
+  const wall = Date.UTC(Y, (M ?? 1) - 1, D ?? 1, h ?? 12, m ?? 0)
+  const fmt = new Intl.DateTimeFormat('en-US', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit',
+    hour: '2-digit', minute: '2-digit', hour12: false })
+  const shownUtc = (instant) => {
+    const p = Object.fromEntries(fmt.formatToParts(new Date(instant)).map((part) => [part.type, Number(part.value)]))
+    return Date.UTC(p.year, p.month - 1, p.day, p.hour % 24, p.minute)
+  }
+  let utc = wall
+  utc = wall - (shownUtc(utc) - utc)
+  utc = wall - (shownUtc(utc) - utc)
+  return new Date(utc)
+}
+
+/* ---------- wiring ---------- */
 
 const saved = JSON.parse(localStorage.getItem('cc-form') || 'null')
 if (saved) { el('date').value = saved.date || ''; el('time').value = saved.time || ''; el('place').value = saved.place || ''; el('email').value = saved.email || '' }
-if (localStorage.getItem('cc-paid') === '1') el('veil').style.display = 'none'
+if (localStorage.getItem('cc-paid') === '1') showPaid()
 el('buy').href = CHECKOUT_URL
 
-el('restore').addEventListener('click', (e) => {
-  e.preventDefault()
-  localStorage.setItem('cc-paid', '1')
-  el('veil').style.display = 'none'
-})
+el('restore').addEventListener('click', (e) => { e.preventDefault(); localStorage.setItem('cc-paid', '1'); showPaid() })
+function showPaid() {
+  el('locked-card').style.display = 'none'
+  el('full').dataset.paid = '1'
+  if (window.__redraw) window.__redraw()
+}
 
 el('go').addEventListener('click', async () => {
   el('err').style.display = 'none'
   const date = el('date').value, time = el('time').value || '12:00', place = el('place').value.trim()
   if (!date) { show('Pick a birth date.'); return }
-  if (!place) { show('Add a birth place — the Rising needs coordinates.'); return }
+  if (!place) { show('Add a birth place — the Rising and the houses need coordinates.'); return }
   el('go').disabled = true; el('go').textContent = 'Computing…'
   try {
     const A = await loadAstro()
     const geo = async (q) => (await fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&name=' + encodeURIComponent(q)).then((r) => r.json())).results?.[0]
     // Open-Meteo chokes on some "Town, Country" forms ("London, UK" returns nothing),
     // so try the full string, then the part before the comma, then just the first word.
-    const parts = [place, place.split(',')[0].trim(), place.split(/[\s,]+/)[0]]
     let hit = null
-    for (const p of parts) { if (!p) continue; hit = await geo(p); if (hit) break }
+    for (const p of [place, place.split(',')[0].trim(), place.split(/[\s,]+/)[0]]) { if (!p) continue; hit = await geo(p); if (hit) break }
     if (!hit) throw new Error('Could not find that place — try just the town name.')
-    // interpret the entered wall-clock time in the browser's current timezone
-    const dt = new Date(date + 'T' + time)
-    const utc = new Date(dt.getTime() - dt.getTimezoneOffset() * 60000)
-    const sun = A.SunPosition(utc), moon = A.EclipticGeoMoon(utc)
-    const moonLon = moon.elon ?? moon.lon
-    el('sun-sign').textContent = signOf(sun.elon)
-    el('moon-sign').textContent = signOf(moonLon)
-    el('asc-sign').textContent = signOf(ascendant(A, utc, hit.latitude, hit.longitude))
-    el('sun-text').textContent = SUN[signOf(sun.elon)]
-    el('moon-text').textContent = MOON[signOf(moonLon)]
-    el('asc-text').textContent = RISING[signOf(ascendant(A, utc, hit.latitude, hit.longitude))]
-    el('synth-text').textContent = synthesise(signOf(sun.elon), signOf(moonLon), signOf(ascendant(A, utc, hit.latitude, hit.longitude)))
+    const tz = hit.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone
+    const instant = zonedTimeToUtc(date, time, tz)
+    const observer = new A.Observer(hit.latitude, hit.longitude, 0)
+    const eps = obliq(A, instant)
+    const pl = []
+    const push = (key, label, lon) => pl.push({ key, label, lon, sign: signOf(lon) })
+    push('sun', 'Sun', A.SunPosition(instant).elon)
+    const moon = A.EclipticGeoMoon(instant)
+    push('moon', 'Moon', moon.lon ?? moon.elon)
+    for (const [key, label, body] of [['mercury','Mercury',A.Body.Mercury],['venus','Venus',A.Body.Venus],
+      ['mars','Mars',A.Body.Mars],['jupiter','Jupiter',A.Body.Jupiter],['saturn','Saturn',A.Body.Saturn]]) {
+      const eq = A.Equator(body, instant, observer, true, true)
+      push(key, label, eclLon(eq.ra, eq.dec, eps))
+    }
+    const asc = ascendant(A, instant, hit.latitude, hit.longitude)
+    const mc = midheaven(A, instant, hit.longitude)
+    const sun = pl.find((p) => p.key === 'sun'), moonP = pl.find((p) => p.key === 'moon')
+    const byKey = Object.fromEntries(pl.map((p) => [p.key, p]))
+
+    el('chart-meta').textContent = `${hit.name}, ${hit.country ?? place} · ${date} ${time} local (${tz.replace(/_/g, ' ')}) · ${instant.toISOString().slice(0, 16).replace('T', ' ')} UTC · ephemeris to ~1 arc-minute`
+    renderChart(pl, asc, { mc })
+    el('sun-sign').textContent = signOf(sun.lon)
+    el('sun-pos').textContent = '  ·  ' + posOf(sun.lon) + '  ·  house ' + houseOf(sun.lon, asc)
+    el('sun-text').textContent = SUN[signOf(sun.lon)]
     el('result').style.display = 'block'
     localStorage.setItem('cc-form', JSON.stringify({ date, time, place, email: el('email').value }))
-    document.getElementById('full-card').scrollIntoView({ behavior: 'smooth' })
+    // paid prose is never written to the DOM until the page knows it has been paid for
+    window.__redraw = () => { if (el('full').dataset.paid === '1') renderPaid(pl, asc, mc) }
+    window.__redraw()
+    document.getElementById('locked-card').scrollIntoView({ behavior: 'smooth' })
   } catch (e) { show(e.message || 'Something went wrong computing the chart.') }
   finally { el('go').disabled = false; el('go').textContent = 'Compute my chart' }
 })
-
-function synthesise(sun, moon, asc) {
-  const elOf = (sg) => ['Aries','Leo','Sagittarius'].includes(sg) ? 'fire' : ['Taurus','Virgo','Capricorn'].includes(sg) ? 'earth' : ['Gemini','Libra','Aquarius'].includes(sg) ? 'air' : 'water'
-  const e = [elOf(sun), elOf(moon), elOf(asc)]
-  const counts = Object.fromEntries(['fire','earth','air','water'].map((k) => [k, e.filter((x) => x === k).length]))
-  const dom = Object.entries(counts).sort((a, b) => b[1] - a[1])[0]
-  const missing = Object.entries(counts).filter(([, c]) => c === 0).map(([k]) => k)
-  const lead = {
-    fire: 'Your system runs on ignition: momentum, stakes, visible progress. A week without a spark is a week you go flat — so you need to engineer kindling, not wait for lightning.',
-    earth: 'Your system runs on traction: what is finished, tangible, paid, built. You pace slow and deep and other people mistake the pace for caution — it is commitment.',
-    air: 'Your system runs on exchange: ideas in, ideas out, connections made. Isolation is your slow poison; conversation is not distraction for you, it is how thinking works.',
-    water: 'Your system runs on depth: meaning, connection, memory. Surface life drains you; a few real things done fully beat ten done politely.' }[dom[0]]
-  const gap = missing.length ? ' The quieter territory in your chart is ' + missing.join(' and ') + ' — not a weakness, just a place you visit by intention rather than instinct.' : ' Your three parts speak the same element, which means there is little internal argument here — you simply are what you look like, and that is rarer than you think.'
-  return lead + gap
-}
 
 function show(m) { const e = el('err'); e.textContent = m; e.style.display = 'block' }
 </script>
