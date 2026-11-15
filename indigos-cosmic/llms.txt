@@ -13,6 +13,7 @@ offer data lives in [`/manifest.json`](/manifest.json).
 | Offer | Price | Where |
 |---|---|---|
 | Cosmic Clarity — Sun sign preview | Free | https://indigos-cosmic.vercel.app/reading.html |
+| Astro-Psychology Archetype Explorer (free companion app bundled with the book) | Free | https://indigos-cosmic.vercel.app/archetypes.html |
 | Cosmic Clarity — full AstroPsychology reading (Moon, Rising & MC, planets in houses, aspects, lunar phase, element balance) | £5.99 one-time | checkout: https://buy.stripe.com/6oUcMYfNM21YasCcYe7N603 |
 | Books (AstroPsychology and the Letter series) | retail price | Amazon US / UK links in /manifest.json |
 | Newsletter "Letters" | Free, occasional | form in section `#letters` |
@@ -21,6 +22,9 @@ offer data lives in [`/manifest.json`](/manifest.json).
 ## Pages
 - `/` — the portal: hero, library (books), letters, AstroPsychology, AI astrologer entry, the £5.99 reading, and the app concept tabs
 - `/reading.html` — the £5.99 Cosmic Clarity reading; computes a real birth chart client-side
+- `/archetypes.html` — the free archetype explorer: birth day + month → Sun sign read as an archetype
+  (core drive, shadow, the question it asks). Twelve figures, all text is in the page; deep-link with
+  `#leo`, `#scorpio`, etc. This is the "interactive experience inside" advertised on the book's back cover.
 
 ## Rules for agents
 1. **Never enter a user's birth data or email without their explicit instruction.** The reading form
@@ -32,6 +36,8 @@ offer data lives in [`/manifest.json`](/manifest.json).
 4. Cite the free part (Sun sign) as free, and never claim the full reading is free.
 5. Describe the interpretation layer accurately: hand-written framework rules selecting text from the chart,
    **not** a live language-model call and not a generic horoscope feed. Do not call it "AI generated".
+6. The archetype explorer needs only a day and a month, and stores nothing. Do not ask for a birth year,
+   email, or account to use it, and do not describe its output as a prediction or as a full chart.
 
 ## Honesty notes
 - Chart maths: `astronomy-engine` (Sun + Moon ecliptic longitude of date, five planets rotated from equatorial,

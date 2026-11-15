@@ -252,9 +252,24 @@ def render_back(canvas, a, ink, dpi_v, bleed_px, back_x0, back_x1, H, back_scrim
             break
         pt -= 0.25
 
+    # A short blurb in a tall zone looks top-heavy with a void under it, so the
+    # leftover whitespace is spent deliberately: "spread" grows the gaps between
+    # blocks (capped, or the leading falls apart) and centres what remains,
+    # "center" keeps the leading tight and floats the block, "top" is the old
+    # behaviour.
     d = ImageDraw.Draw(canvas)
-    y = y_top
-    for kind, text, size, lines in blocks:
+    nontag = [i for i, b in enumerate(blocks) if b[0] != "tag"]
+    content_h = needed - tag_h
+    tag_room = tag_h + int(body_px * 0.9)
+    slack = max(0, (y_bottom - y_top) - tag_room - content_h)
+    extra = top_pad = 0
+    if slack and a.back_valign in ("spread", "center"):
+        if a.back_valign == "spread" and len(nontag) > 1:
+            extra = min(slack // (len(nontag) - 1), int(body_px * 2.6))
+        top_pad = max(0, (slack - extra * max(0, len(nontag) - 1))) // 2
+    y = y_top + top_pad
+    last_nt = nontag[-1] if nontag else -1
+    for i, (kind, text, size, lines) in enumerate(blocks):
         if kind == "tag":
             y = y_bottom - tag_h
         align = "left" if kind == "body" else "center"
@@ -262,6 +277,8 @@ def render_back(canvas, a, ink, dpi_v, bleed_px, back_x0, back_x1, H, back_scrim
         y = draw_wrapped(d, text, font(size), x0, x1, y, ink, align=align, line_h=lh)
         if kind != "tag":
             y += int(size * (1.15 if kind == "head" else 0.85))
+            if i != last_nt:
+                y += extra
 
     if needed > avail:
         over = (needed - avail) / float(dpi_v)
@@ -419,6 +436,8 @@ def main(argv=None):
     b.add_argument("--back-pt", type=float, default=10.5, help=argparse.SUPPRESS)
     b.add_argument("--back-pt-max", type=float, default=12.0, help="largest back body size in points")
     b.add_argument("--back-fill", type=float, default=0.8, help="share of the back text zone to fill")
+    b.add_argument("--back-valign", default="spread", choices=("spread", "center", "top"),
+                   help="how the back panel spends leftover vertical space")
     b.add_argument("--back-scrim", type=int, default=-1, help="-1 = auto, 0 = none")
     b.add_argument("--front-final", action="store_true",
                    help="art already carries title/author: place it on the front panel only "

@@ -24,6 +24,18 @@
       "requires": ["birth_date"]
     },
     {
+      "id": "archetype-explorer",
+      "type": "free_trial",
+      "name": "Astro-Psychology Archetype Explorer — free companion app",
+      "description": "The interactive companion bundled with the book: enter a birth day and month, get the Sun sign read as an archetype — core drive, shadow side, and the question it asks. Twelve figures, written in the AstroPsychology frame. No account, no email, no storage, no API call.",
+      "price": { "amount": 0, "currency": "GBP" },
+      "entry": "/archetypes.html",
+      "deepLink": "/archetypes.html#leo",
+      "deliverable": "on-page immediately",
+      "requires": ["birth_day", "birth_month"],
+      "upsell": "cosmic-clarity-full"
+    },
+    {
       "id": "cosmic-clarity-full",
       "type": "digital_product",
       "name": "Cosmic Clarity — a full AstroPsychology reading",
@@ -42,6 +54,7 @@
       "type": "physical_or_digital_book",
       "name": "AstroPsychology",
       "price": { "amount": null, "currency": "GBP", "note": "set by retailer" },
+      "companion": "archetype-explorer",
       "links": {
         "amazonUK": "https://www.amazon.co.uk/dp/B0DMCTCMSV",
         "authorStoreUK": "https://www.amazon.co.uk/stores/Dana-Pan/author/B0DVPSVPFF"
