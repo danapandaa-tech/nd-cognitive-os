@@ -28,9 +28,9 @@
       "type": "digital_product",
       "name": "Cosmic Clarity — a full AstroPsychology reading",
       "description": "The computed chart read as a psychological map in the Jung/Rudhyar lineage: Moon, Rising and midheaven axis, six planets placed in whole-sign houses, the aspects between nine chart points, the Rudhyar lunar phase, element and modality balance, and an integration practice. 1,400-1,800 words, deterministic for the birth data given.",
-      "price": { "amount": 5, "currency": "GBP", "recurring": false },
+      "price": { "amount": 5.99, "currency": "GBP", "recurring": false },
       "entry": "/reading.html",
-      "checkout": "https://buy.stripe.com/eVqcMYbxweOKeIS3nE7N602",
+      "checkout": "https://buy.stripe.com/6oUcMYfNM21YasCcYe7N603",
       "delivery": "unlocked on the same page after payment",
       "requires": ["birth_date", "birth_time", "birth_place"],
       "sections": ["moon", "rising_and_axis", "planets_in_houses", "aspects", "lunar_phase", "element_and_modality_balance", "integration_practice"],
@@ -77,7 +77,7 @@
     { "id": "letters", "label": "Newsletter" },
     { "id": "astropsychology", "label": "AstroPsychology" },
     { "id": "astro-seer", "label": "AI astrologer" },
-    { "id": "reading", "label": "The £5 reading" },
+    { "id": "reading", "label": "The £5.99 reading" },
     { "id": "cosmic", "label": "The app" }
   ],
   "trust": {

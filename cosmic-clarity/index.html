@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Cosmic Clarity — a real-chart mini reading · £5</title>
-<meta name="description" content="A personalised birth-chart mini reading computed with a real astronomy engine and written in plain, warm language. Sun free, full reading £5." />
+<title>Cosmic Clarity — a real-chart mini reading · £5.99</title>
+<meta name="description" content="A personalised birth-chart mini reading computed with a real astronomy engine and written in plain, warm language. Sun free, full reading £5.99." />
 <style>
   :root { --bg:#0b0714; --card:#151022; --line:#2b2340; --ink:#ece9f6; --dim:#a89fc4; --accent:#a78bfa; --gold:#f5d78e; }
   * { box-sizing:border-box; }
@@ -34,7 +34,7 @@
 <body>
 <main>
   <h1>Cosmic Clarity</h1>
-  <p class="tag">A mini birth-chart reading: real astronomy, plain words, no mysticism. Your <b>Sun</b> sign is free. The full reading — <b>Moon</b> and <b>Rising</b> plus how the three fit together — is £5 and takes a minute.</p>
+  <p class="tag">A mini birth-chart reading: real astronomy, plain words, no mysticism. Your <b>Sun</b> sign is free. The full reading — <b>Moon</b> and <b>Rising</b> plus how the three fit together — is £5.99 and takes a minute.</p>
 
   <div class="card" id="form-card">
     <label for="date">Birth date</label>
@@ -66,9 +66,9 @@
       <h2>How it fits together</h2>
       <p id="synth-text"></p>
       <div class="veil" id="veil">
-        <b>The full reading is £5</b>
+        <b>The full reading is £5.99</b>
         <small>Moon · Rising · the synthesis, in one page.</small>
-        <a id="buy" href="#" target="_blank" rel="noopener">Unlock the full reading — £5</a>
+        <a id="buy" href="#" target="_blank" rel="noopener">Unlock the full reading — £5.99</a>
         <small>Stripe checkout, one-time, no subscription.<br/>Paid already? <a href="#" id="restore">I just paid — show my reading</a></small>
       </div>
     </div>
@@ -83,7 +83,7 @@
 </main>
 
 <script type="module">
-const CHECKOUT_URL = 'https://buy.stripe.com/eVqcMYbxweOKeIS3nE7N602' // TODO: repoint to the £3/£5 product once recreated
+const CHECKOUT_URL = 'https://buy.stripe.com/6oUcMYfNM21YasCcYe7N603' // the live one-time product ("Astro-Psychology report")
 const SIGNS = ['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces']
 const el = (id) => document.getElementById(id)
 

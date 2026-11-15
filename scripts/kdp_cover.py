@@ -17,6 +17,12 @@ Usage
                                --outdir OUT [--no-bleed] [--spine-text "TITLE -- AUTHOR"]
   python kdp_cover.py build ... --back-heading "A QUESTION." \
                                --back-text blurb.txt --back-tag "Astrology  Psyche"
+  python kdp_cover.py build --art front_with_title.jpg --front-final \
+                            --back-text blurb.txt --pages 222 --trim 6x9
+
+--front-final is for artwork that already has its own lettering: the art is
+placed on the front panel untouched, and the back and spine are graded from the
+colour at the seam so the wrap reads as one designed object.
 
 Back-cover copy is typeset here rather than left to a cover builder that turns
 long text into noise: --back-text takes a .txt file (paragraphs split on blank
@@ -154,6 +160,45 @@ def draw_wrapped(draw, text, fnt, x0, x1, y, fill, align="center", line_h=1.22):
     return y
 
 
+def place_front_art(canvas, art_path, front_x0, front_x1, bleed_px, H):
+    """Scale art to cover the FRONT PANEL ONLY and paste it there.
+
+    Use this when the artwork already carries its own title and author: the art
+    must not be re-typeset over, and it must not be stretched across the spread.
+    Returns the average colour at the top and bottom of the seam edge, which is
+    what the back panel is graded from.
+    """
+    with Image.open(art_path) as im:
+        im = im.convert("RGB")
+        nw, nh = im.size
+        pw, ph = front_x1 - front_x0, H - 2 * bleed_px
+        scale = max(pw / nw, ph / nh)
+        if scale > 1.02:
+            print(f"WARNING: front art upscaled {scale:.2f}x to fill the panel - native "
+                  f"{nw}x{nh} px, the panel needs {pw}x{ph} px for a true 300 DPI. "
+                  f"Print will read soft; re-export the artwork larger.")
+        im = im.resize((round(nw * scale), round(nh * scale)), Image.LANCZOS)
+        left = (im.width - pw) // 2
+        top = (im.height - ph) // 2
+        canvas.paste(im.crop((left, top, left + pw, top + ph)), (front_x0, bleed_px))
+    seam = front_x0 + 3
+    band = max(1, int(0.06 * H))
+    def avg(y0, y1):
+        px = [canvas.getpixel((seam, y)) for y in range(y0, y1, 7)]
+        return tuple(round(sum(c[i] for c in px) / len(px)) for i in range(3))
+    return avg(bleed_px, bleed_px + band), avg(H - bleed_px - band, H - bleed_px), scale
+
+
+def grade_panels(canvas, x0, x1, top_rgb, bot_rgb):
+    """Paint a vertical gradient over [x0,x1) taken from the front art's edge."""
+    d = ImageDraw.Draw(canvas)
+    h = canvas.height
+    for y in range(h):
+        t = y / max(1, h - 1)
+        col = tuple(int(a + (b - a) * t) for a, b in zip(top_rgb, bot_rgb))
+        d.line([(x0, y), (x1, y)], fill=col)
+
+
 def render_back(canvas, a, ink, dpi_v, bleed_px, back_x0, back_x1, H, back_scrim):
     """Typeset the back panel: heading, paragraphs, tag line.
 
@@ -260,31 +305,39 @@ def cmd_build(a):
     base = a.out or os.path.join(outdir, f"cover_{tw:g}x{th:g}_{a.pages}p")
 
     canvas = Image.new("RGB", (W, H), (18, 18, 22))
-    if a.art:
+    if a.front_final and a.art:
+        top_rgb, bot_rgb, art_scale = place_front_art(canvas, a.art, front_x0, front_x1, bleed_px, H)
+        grade_panels(canvas, 0, spine_x1, top_rgb, bot_rgb)
+    elif a.art:
         fill_background(a.art, canvas, w_in, h_in, a.dpi)
-    canvas = scrim(canvas, front_x0, front_x1, a.scrim).convert("RGB")
-    if not a.no_bleed:
-        canvas = scrim(canvas, back_x0, back_x1, max(0, a.scrim - 20)).convert("RGB")
+    if not (a.front_final and a.art):
+        canvas = scrim(canvas, front_x0, front_x1, a.scrim).convert("RGB")
+        if not a.no_bleed:
+            canvas = scrim(canvas, back_x0, back_x1, max(0, a.scrim - 20)).convert("RGB")
     d = ImageDraw.Draw(canvas)
 
     # the scrim darkens the panel, so white type is the default
     ink = (20, 20, 24) if a.dark else (255, 255, 255)
     pad = int(round(TEXT_SAFE * a.dpi))
-    title_px = min(int(a.title_in * a.dpi), int(0.16 * H))
-    y = int(H * 0.16)
-    y = draw_wrapped(d, a.title.upper(), font(title_px), front_x0 + pad, front_x1 - pad, y, ink)
-    if a.subtitle:
-        y += int(0.012 * a.dpi)
-        y = draw_wrapped(d, a.subtitle, font(int(title_px * 0.42)),
-                         front_x0 + pad, front_x1 - pad, y, ink, line_h=1.3)
-    author_px = int(title_px * 0.46)
-    draw_wrapped(d, a.author.upper(), font(author_px), front_x0 + pad, front_x1 - pad,
-                 int(H * 0.80), ink)
+    if not a.front_final:
+        title_px = min(int(a.title_in * a.dpi), int(0.16 * H))
+        y = int(H * 0.16)
+        y = draw_wrapped(d, a.title.upper(), font(title_px), front_x0 + pad, front_x1 - pad, y, ink)
+        if a.subtitle:
+            y += int(0.012 * a.dpi)
+            y = draw_wrapped(d, a.subtitle, font(int(title_px * 0.42)),
+                             front_x0 + pad, front_x1 - pad, y, ink, line_h=1.3)
+        author_px = int(title_px * 0.46)
+        draw_wrapped(d, a.author.upper(), font(author_px), front_x0 + pad, front_x1 - pad,
+                     int(H * 0.80), ink)
 
     if a.back_text:
         bs = a.back_scrim
         if bs < 0:
-            bs = max(a.scrim, 110) if a.art else 0
+            if a.front_final and a.art:
+                bs = 0            # the graded panel is already the art's own dark
+            else:
+                bs = max(a.scrim, 110) if a.art else 0
         canvas = render_back(canvas, a, ink, a.dpi, bleed_px, back_x0, back_x1, H, bs)
         d = ImageDraw.Draw(canvas)
 
@@ -324,6 +377,9 @@ def cmd_build(a):
     eff = round(W / w_in), round(H / h_in)
     print(f"full wrap       : {png}")
     print(f"                  {W} x {H} px  =  {w_in:.3f} x {h_in:.3f} in")
+    if a.front_final and a.art:
+        print(f"                  canvas {eff[0]} DPI, but the front art is effectively "
+              f"{eff[0] / art_scale:.0f} DPI - the canvas passes, the detail does not")
     print(f"                  spine {spine:.3f} in ({a.pages} pages x {WHITE_PAPER_IN_PER_PAGE})")
     print(f"                  panels: back x{back_x0}-{back_x1}  spine x{spine_x0}-{spine_x1}  front x{front_x0}-{front_x1}")
     print(f"                  effective {eff[0]} x {eff[1]} DPI  ->  {'PASS' if min(eff) >= 300 else 'FAIL'}")
@@ -364,6 +420,9 @@ def main(argv=None):
     b.add_argument("--back-pt-max", type=float, default=12.0, help="largest back body size in points")
     b.add_argument("--back-fill", type=float, default=0.8, help="share of the back text zone to fill")
     b.add_argument("--back-scrim", type=int, default=-1, help="-1 = auto, 0 = none")
+    b.add_argument("--front-final", action="store_true",
+                   help="art already carries title/author: place it on the front panel only "
+                        "and grade the back and spine from its edge colours")
     b.add_argument("--guides", action="store_true", help="draw proof guides (do not upload)")
     b.add_argument("--no-bleed", action="store_true")
     b.add_argument("--ebook", action="store_true", help="also export a 1600x2560 jpg")

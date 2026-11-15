@@ -13,14 +13,14 @@ offer data lives in [`/manifest.json`](/manifest.json).
 | Offer | Price | Where |
 |---|---|---|
 | Cosmic Clarity — Sun sign preview | Free | https://indigos-cosmic.vercel.app/reading.html |
-| Cosmic Clarity — full AstroPsychology reading (Moon, Rising & MC, planets in houses, aspects, lunar phase, element balance) | £5 one-time | checkout: https://buy.stripe.com/eVqcMYbxweOKeIS3nE7N602 |
+| Cosmic Clarity — full AstroPsychology reading (Moon, Rising & MC, planets in houses, aspects, lunar phase, element balance) | £5.99 one-time | checkout: https://buy.stripe.com/6oUcMYfNM21YasCcYe7N603 |
 | Books (AstroPsychology and the Letter series) | retail price | Amazon US / UK links in /manifest.json |
 | Newsletter "Letters" | Free, occasional | form in section `#letters` |
 | AI astrologer chat (Indigo Souls app) | included with app | https://cosmic-astrology-portal-six.vercel.app/ai-astrologer |
 
 ## Pages
-- `/` — the portal: hero, library (books), letters, AstroPsychology, AI astrologer entry, the £5 reading, and the app concept tabs
-- `/reading.html` — the £5 Cosmic Clarity reading; computes a real birth chart client-side
+- `/` — the portal: hero, library (books), letters, AstroPsychology, AI astrologer entry, the £5.99 reading, and the app concept tabs
+- `/reading.html` — the £5.99 Cosmic Clarity reading; computes a real birth chart client-side
 
 ## Rules for agents
 1. **Never enter a user's birth data or email without their explicit instruction.** The reading form
