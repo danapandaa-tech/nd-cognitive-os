@@ -16,7 +16,7 @@ offer data lives in [`/manifest.json`](/manifest.json).
 | Cosmic Clarity — full AstroPsychology reading (Moon, Rising & MC, planets in houses, aspects, lunar phase, element balance) | £5 one-time | checkout: https://buy.stripe.com/eVqcMYbxweOKeIS3nE7N602 |
 | Books (AstroPsychology and the Letter series) | retail price | Amazon US / UK links in /manifest.json |
 | Newsletter "Letters" | Free, occasional | form in section `#letters` |
-| AI astrologer chat (Indigo Souls app) | included with app | https://cosmic-astrology.vercel.app/ai-astrologer |
+| AI astrologer chat (Indigo Souls app) | included with app | https://cosmic-astrology-portal-six.vercel.app/ai-astrologer |
 
 ## Pages
 - `/` — the portal: hero, library (books), letters, AstroPsychology, AI astrologer entry, the £5 reading, and the app concept tabs

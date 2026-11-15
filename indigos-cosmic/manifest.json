@@ -68,8 +68,8 @@
       "id": "indigo-souls-app",
       "type": "app_entry",
       "name": "Indigo Souls — cosmic astrology app",
-      "entry": "https://cosmic-astrology.vercel.app",
-      "deepLink": "https://cosmic-astrology.vercel.app/ai-astrologer"
+      "entry": "https://cosmic-astrology-portal-six.vercel.app",
+      "deepLink": "https://cosmic-astrology-portal-six.vercel.app/ai-astrologer"
     }
   ],
   "sections": [
