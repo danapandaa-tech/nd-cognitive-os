@@ -43,8 +43,8 @@
       "name": "AstroPsychology",
       "price": { "amount": null, "currency": "GBP", "note": "set by retailer" },
       "links": {
-        "freeSample": "https://read.amazon.com/sample/B0DMCTCMSV?clientId=share",
-        "amazonUK": "https://www.amazon.co.uk/dp/B0DMCTCMSV"
+        "amazonUK": "https://www.amazon.co.uk/dp/B0DMCTCMSV",
+        "authorStoreUK": "https://www.amazon.co.uk/stores/Dana-Pan/author/B0DVPSVPFF"
       }
     },
     {
@@ -52,7 +52,6 @@
       "type": "book_series",
       "name": "The Letters",
       "links": {
-        "freeSample": "https://read.amazon.com/sample/B0GFVM12QS?clientId=share",
         "amazonUK": "https://www.amazon.co.uk/dp/B0GFVM12QS",
         "authorStoreUS": "https://www.amazon.com/stores/Dana-Pan/author/B0DVPSVPFF"
       }
