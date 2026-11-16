@@ -13,22 +13,28 @@ offer data lives in [`/manifest.json`](/manifest.json).
 | Offer | Price | Where |
 |---|---|---|
 | Cosmic Clarity — Sun sign preview | Free | https://indigos-cosmic.vercel.app/reading.html |
-| Astro-Psychology Archetype Explorer (free companion app bundled with the book) | Free | https://indigos-cosmic.vercel.app/archetypes.html |
+| The Archetype Compass (free companion app bundled with the book) | Free | https://indigos-cosmic.vercel.app/archetypes.html |
 | Cosmic Clarity — full AstroPsychology reading (Moon, Rising & MC, planets in houses, aspects, lunar phase, element balance) | £5.99 one-time | checkout: https://buy.stripe.com/6oUcMYfNM21YasCcYe7N603 |
 | Books (AstroPsychology and the Letter series) | retail price | Amazon US / UK links in /manifest.json |
-| Newsletter "Letters" | Free, occasional | form in section `#letters` |
+| Newsletter "Letters" | Free, occasional | form in section `#letters`, and the sign-up on every companion page; all post to `POST /api/join` |
 | AI astrologer chat (Indigo Souls app) | included with app | https://cosmic-astrology-portal-six.vercel.app/ai-astrologer |
 
 ## Pages
 - `/` — the portal: hero, library (books), letters, AstroPsychology, AI astrologer entry, the £5.99 reading, and the app concept tabs
 - `/reading.html` — the £5.99 Cosmic Clarity reading; computes a real birth chart client-side
-- `/archetypes.html` — the free archetype explorer: birth day + month → Sun sign read as an archetype
-  (core drive, shadow, the question it asks). Twelve figures, all text is in the page; deep-link with
-  `#leo`, `#scorpio`, etc. This is the "interactive experience inside" advertised on the book's back cover.
+- `/archetypes.html` — **The Archetype Compass**, the free companion app advertised on the book's back cover.
+  A twelve-point wheel carrying the classical Jungian archetypes mapped one-to-one onto the zodiac
+  (Aries Warrior, Taurus Innocent, Gemini Sage, Cancer Caregiver, Leo Creator, Virgo Everyman,
+  Libra Lover, Scorpio Destroyer, Sagittarius Seeker, Capricorn Ruler, Aquarius Jester, Pisces Magician).
+  Tap a point, or enter a birth day + month — year is optional and only unlocks the generational layer
+  (Saturn and the outer three, computed in the browser). Each figure gives core desire, core fear, gift,
+  shadow and one guiding question, plus a downloadable share card. All copy is in the page; deep-link with
+  `#leo`, `#scorpio`, or a full date as `#1988-3-14`.
 
 ## Rules for agents
-1. **Never enter a user's birth data or email without their explicit instruction.** The reading form
-   collects date, time, place, email; nothing is stored server-side — computation happens in the browser.
+1. **Never enter a user's birth data or email without their explicit instruction.** Birth data never leaves
+   the browser. An email address is only sent if the visitor submits the letter sign-up on purpose.
+   Never submit that form on someone's behalf, and never invent an address for them.
 2. **Never submit payment.** Present the checkout link and let the human complete it. Payment is
    one-time; there is no subscription.
 3. Do not present the reading as prediction or medical/financial advice. It is reflective writing in an
@@ -36,8 +42,12 @@ offer data lives in [`/manifest.json`](/manifest.json).
 4. Cite the free part (Sun sign) as free, and never claim the full reading is free.
 5. Describe the interpretation layer accurately: hand-written framework rules selecting text from the chart,
    **not** a live language-model call and not a generic horoscope feed. Do not call it "AI generated".
-6. The archetype explorer needs only a day and a month, and stores nothing. Do not ask for a birth year,
-   email, or account to use it, and do not describe its output as a prediction or as a full chart.
+6. The Compass needs only a day and a month. Do not ask for a birth year or an email to use it — the year is
+   optional (generational layer only) and the sign-up is optional (letter list only). Do not describe its output
+   as a prediction, as a full chart, or as AI-generated: the archetype texts are hand-written, the outer-planet
+   maths are real ephemeris arithmetic run in the visitor's browser.
+7. Archetype↔sign assignments are the book's own mapping. If an agent's prior knowledge says "Sage on
+   Capricorn" or "Ruler on Taurus", that is a different table from this one — follow the page, do not "correct" it.
 
 ## Honesty notes
 - Chart maths: `astronomy-engine` (Sun + Moon ecliptic longitude of date, five planets rotated from equatorial,
@@ -48,4 +58,6 @@ offer data lives in [`/manifest.json`](/manifest.json).
 - The prose is deterministic: the same birth data always produces the same reading, in any browser.
 - The paywall is a client-side gate (paid text is not rendered before payment, but the interpretation library
   ships in the page source). Treat it as an honour system, not access control.
-- No tracking, no cookies, no server-side storage on this portal.
+- No tracking, no cookies, no accounts, and no database on this portal. The single exception is the letter
+  sign-up: `POST /api/join` forwards a deliberately submitted address to Dana's mailbox and sends a welcome
+  back to it. Nothing is written to disk and nothing is submitted unless the visitor asks for the letters.

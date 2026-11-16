@@ -24,15 +24,18 @@
       "requires": ["birth_date"]
     },
     {
-      "id": "archetype-explorer",
+      "id": "archetype-compass",
       "type": "free_trial",
-      "name": "Astro-Psychology Archetype Explorer — free companion app",
-      "description": "The interactive companion bundled with the book: enter a birth day and month, get the Sun sign read as an archetype — core drive, shadow side, and the question it asks. Twelve figures, written in the AstroPsychology frame. No account, no email, no storage, no API call.",
+      "name": "The Archetype Compass — free companion app",
+      "description": "The interactive companion bundled with the book: a twelve-point wheel of the classical Jungian archetypes, mapped one-to-one onto the zodiac. Tap a point or enter a birth day and month (year optional) and you get the figure's core desire, core fear, gift, shadow and the question it asks, plus a generational layer computed in the browser and a share card. No account needed; an email address is only sent if the visitor joins the letter list on purpose.",
       "price": { "amount": 0, "currency": "GBP" },
       "entry": "/archetypes.html",
       "deepLink": "/archetypes.html#leo",
+      "dateLink": "/archetypes.html#1988-3-14",
+      "qrTarget": "https://indigos-cosmic.vercel.app/archetypes.html",
       "deliverable": "on-page immediately",
       "requires": ["birth_day", "birth_month"],
+      "optional": ["birth_year", "email"],
       "upsell": "cosmic-clarity-full"
     },
     {
@@ -54,7 +57,7 @@
       "type": "physical_or_digital_book",
       "name": "AstroPsychology",
       "price": { "amount": null, "currency": "GBP", "note": "set by retailer" },
-      "companion": "archetype-explorer",
+      "companion": "archetype-compass",
       "links": {
         "amazonUK": "https://www.amazon.co.uk/dp/B0DMCTCMSV",
         "authorStoreUK": "https://www.amazon.co.uk/stores/Dana-Pan/author/B0DVPSVPFF"
@@ -74,7 +77,9 @@
       "type": "free_signup",
       "name": "A letter, now and then",
       "price": { "amount": 0, "currency": "GBP" },
-      "entry": "/#letters"
+      "entry": "/#letters",
+      "collection": "/api/join",
+      "note": "One collector for every surface (hub, compass, reading page). Address is mailed to Dana's letter mailbox and a welcome is sent back; opt out by replying stop."
     },
     {
       "id": "indigo-souls-app",
@@ -96,7 +101,7 @@
   "trust": {
     "ephemeris": "astronomy-engine — Sun/Moon ecliptic longitude of date, five planets rotated from equatorial, Meeus ascendant (verified to 0.009 deg) and midheaven (0.05 deg), whole-sign houses",
     "timezones": "birth time resolved in the IANA time zone of the birth place, not the visitor's browser",
-    "storage": "none — chart maths runs in the visitor's browser",
+    "storage": "no visitor data is written to a database and nothing is kept in the browser; chart and compass maths run client-side. An email address a visitor submits on purpose is forwarded to Dana's letter mailbox via /api/join, with a welcome sent back and a manual 'reply stop' removal.",
     "payments": "one-time only, Stripe checkout, no subscriptions stored here"
   }
 }

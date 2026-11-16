@@ -35,6 +35,10 @@
     text-align: center; text-decoration: none; box-sizing: border-box; }
   button:disabled { opacity: 0.6; cursor: wait; }
   .err { color: #ff9ba3; font-size: 14px; margin-top: 12px; display: none; }
+  label.keep { display: flex; gap: 10px; align-items: flex-start; text-transform: none; letter-spacing: 0;
+    font-size: 14px; color: var(--lav); margin: 14px 0 0; line-height: 1.5; }
+  label.keep input[type="checkbox"] { width: auto; flex: 0 0 auto; margin-top: 3px; accent-color: var(--gold); }
+  .sent { color: var(--gold-soft); font-size: 14px; margin-top: 8px; display: none; }
   #result { display: none; }
   .sign { font-family: "Cormorant Garamond", Georgia, serif; font-size: 1.35rem; color: var(--gold); margin: 2px 0 10px; }
   .free-note { border-left: 2px solid var(--gold); padding-left: 14px; margin: 26px 0 0; }
@@ -77,11 +81,14 @@
     <input id="time" type="time" value="12:00" />
     <label for="place">Birth place</label>
     <input id="place" type="text" placeholder="Town, Country" autocomplete="off" />
-    <label for="email">Email — to receive your reading</label>
+    <label for="email">Email <span style="text-transform:none;letter-spacing:0;font-weight:400">— optional. The reading is shown on this page, not emailed.</span></label>
     <input id="email" type="email" placeholder="you@example.com" autocomplete="email" />
+    <label class="keep" for="keep"><input id="keep" type="checkbox" /><span>Put this address on Dana’s letter list — occasional writing, no funnel, reply “stop” to any letter to come off.</span></label>
+    <p class="sent" id="sent"></p>
     <button id="go">Compute my chart</button>
     <p class="err" id="err"></p>
     <p class="muted" style="margin-top:10px">The birth time is read in the <b>time zone of the place you name</b>, not your current one. No time? Leave 12:00 — the Sun, Moon and planets stay exact; only the Rising and house positions are approximate.</p>
+    <p class="muted">What you type stays in this browser so you can come back on this device — nothing is sent anywhere unless you tick the letter box above. Bookmark this page once it is computed.</p>
   </div>
 
   <div id="result">
@@ -453,6 +460,7 @@ el('go').addEventListener('click', async () => {
     el('sun-text').textContent = SUN[signOf(sun.lon)]
     el('result').style.display = 'block'
     localStorage.setItem('cc-form', JSON.stringify({ date, time, place, email: el('email').value }))
+    maybeJoin()   // fires only if the letter box is ticked; cannot affect the chart
     // paid prose is never written to the DOM until the page knows it has been paid for
     window.__redraw = () => { if (el('full').dataset.paid === '1') renderPaid(pl, asc, mc) }
     window.__redraw()
@@ -462,6 +470,28 @@ el('go').addEventListener('click', async () => {
 })
 
 function show(m) { const e = el('err'); e.textContent = m; e.style.display = 'block' }
+
+// The address leaves this page only when the visitor ticks the letter box.
+// Deliberately not awaited: the chart must not depend on the mail endpoint.
+async function maybeJoin() {
+  const note = el('sent')
+  if (!el('keep').checked) { note.style.display = 'none'; return }
+  const email = el('email').value.trim().toLowerCase()
+  note.style.display = 'block'
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) {
+    note.textContent = 'The letter box is ticked, but there is no address above it.'; return
+  }
+  const down = 'The chart is fine — the letter list could not be reached, so nothing was sent.'
+  note.textContent = 'Adding your address to the letter list…'
+  try {
+    const r = await fetch('/api/join', { method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ email, source: 'reading-page', website: '' }) })
+    const j = await r.json().catch(() => ({}))
+    note.textContent = (r.ok && j.ok)
+      ? 'Done — the address is on the letter list and a welcome is on its way.'
+      : (j.error || down)
+  } catch { note.textContent = down }
+}
 </script>
 </body>
 </html>

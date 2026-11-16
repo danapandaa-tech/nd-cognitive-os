@@ -4,53 +4,84 @@
 <head>
 <meta charset="utf-8"/>
 <meta content="width=device-width, initial-scale=1.0, viewport-fit=cover" name="viewport"/>
-<title>Archetype Explorer — Astro-Psychology Interactive</title>
-<meta content="A free interactive companion to Astro-Psychology: enter your birth date and read your Sun sign as an archetype — core drive, shadow, and the question it keeps asking. Reflection, not prediction." name="description"/>
+<title>The Archetype Compass — Astro-Psychology Interactive Companion</title>
+<meta content="A free interactive companion to Astro-Psychology: twelve Jungian archetypes mapped to the zodiac. Enter your birth date and read your figure — core desire, core fear, gift, shadow, and the question it keeps asking. Includes your generational layer and a shareable card. Reflection, not prediction." name="description"/>
 <link href="/manifest.json" rel="alternate" type="application/json"/>
 <link href="https://fonts.googleapis.com" rel="preconnect"/>
 <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&amp;family=Inter:wght@300;400;500&amp;display=swap" rel="stylesheet"/>
 <link href="/index.css" rel="stylesheet"/>
 <meta content="#0a0f24" name="theme-color"/>
-<meta content="Archetype Explorer — Astro-Psychology" property="og:title"/>
-<meta content="Read your Sun sign as an archetype: drive, shadow, and the question it keeps asking. A mirror, not a verdict." property="og:description"/>
+<meta content="The Archetype Compass — Astro-Psychology" property="og:title"/>
+<meta content="Twelve Jungian archetypes, twelve figures of the chart. Tap the compass or enter your birth date: gift, shadow, and the question your figure keeps asking." property="og:description"/>
 <meta content="website" property="og:type"/>
-<link href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230a0f24%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2210%22%20fill%3D%22none%22%20stroke%3D%22%23e6c96a%22%20stroke-width%3D%223%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%223%22%20fill%3D%22%23ff7438%22/%3E%3C/svg%3E" rel="icon"/>
+<link href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2064%2064%22%3E%3Crect%20width%3D%2264%22%20height%3D%2264%22%20rx%3D%2214%22%20fill%3D%22%230a0f24%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2232%22%20r%3D%2222%22%20fill%3D%22none%22%20stroke%3D%22%23e6c96a%22%20stroke-width%3D%221.5%22/%3E%3Ccircle%20cx%3D%2232%22%20cy%3D%2210%22%20r%3D%223%22%20fill%3D%22%23ff7438%22/%3E%3C/svg%3E" rel="icon"/>
 <style>
-/* archetype explorer — same palette, one screen of interaction */
-.ax-main{min-height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(1.5rem,5vw,4rem) 1.25rem}
-.ax-shell{width:100%;max-width:44rem}
-.ax-eyebrow{font-family:var(--sans);font-size:.72rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin:0 0 .9rem}
-.ax-h1{font-family:var(--serif);font-size:clamp(2.1rem,6vw,3.4rem);line-height:1.05;color:var(--ink);margin:0 0 .6rem;font-weight:500}
+/* The Archetype Compass — same palette as the portal, one screen of interaction */
+.ax-main{min-height:100vh;display:flex;flex-direction:column;align-items:center;padding:clamp(1.4rem,4vw,3.5rem) 1.15rem}
+.ax-shell{width:100%;max-width:47rem}
+.ax-eyebrow{font-family:var(--sans);font-size:.7rem;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);margin:0 0 .85rem}
+.ax-h1{font-family:var(--serif);font-size:clamp(2.1rem,6.4vw,3.5rem);line-height:1.03;color:var(--ink);margin:0 0 .55rem;font-weight:500}
 .ax-h1 em{font-style:italic;color:var(--gold-soft)}
-.ax-lede{font-family:var(--serif);font-size:1.18rem;color:var(--muted);line-height:1.55;margin:0 0 2rem;max-width:34rem}
-.ax-card{border:1px solid var(--hairline);border-radius:1.1rem;padding:clamp(1.25rem,4vw,2rem);background:rgba(11,7,20,.55);backdrop-filter:blur(6px)}
-.ax-form{display:flex;flex-wrap:wrap;gap:.85rem;align-items:flex-end}
-.ax-field{display:flex;flex-direction:column;gap:.4rem;flex:1 1 7.5rem}
-.ax-field label{font-family:var(--sans);font-size:.68rem;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
-.ax-field input{font-family:var(--serif);font-size:1.15rem;padding:.6rem .75rem;border-radius:.55rem;border:1px solid var(--hairline);background:rgba(255,255,255,.04);color:var(--ink)}
+.ax-lede{font-family:var(--serif);font-size:1.16rem;color:var(--muted);line-height:1.55;margin:0 0 1.9rem;max-width:38rem}
+.ax-home{font-family:var(--sans);font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);text-decoration:none;display:inline-block;margin-bottom:1.5rem}
+.ax-home:hover{color:var(--gold-soft)}
+.ax-card{border:1px solid var(--hairline);border-radius:1.2rem;padding:clamp(1.15rem,3.6vw,1.9rem);background:rgba(11,7,20,.6);backdrop-filter:blur(6px)}
+
+/* the wheel */
+.ax-wheel{position:relative;width:min(100%,26rem);aspect-ratio:1;margin:0 auto 1.5rem}
+.ax-wheel svg{position:absolute;inset:0;width:100%;height:100%}
+.ax-node{position:absolute;transform:translate(-50%,-50%);width:2.6rem;height:2.6rem;border-radius:50%;border:1px solid var(--hairline);background:rgba(10,15,36,.85);color:var(--muted);font-family:var(--serif);font-size:1.15rem;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;transition:color .2s,border-color .2s,background .2s}
+.ax-node:hover,.ax-node:focus-visible{color:var(--gold-soft);border-color:var(--gold);outline:none}
+.ax-node[aria-pressed="true"]{color:#100c05;background:var(--gold);border-color:var(--gold-soft)}
+.ax-hub{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);text-align:center;width:60%}
+.ax-hub-glyph{font-family:var(--serif);font-size:2.3rem;color:var(--gold-soft);line-height:1}
+.ax-hub-name{font-family:var(--serif);font-size:1.28rem;color:var(--ink);margin-top:.2rem}
+.ax-hub-arch{font-family:var(--serif);font-style:italic;font-size:1.02rem;color:var(--muted)}
+
+/* entry */
+.ax-form{display:flex;flex-wrap:wrap;gap:.8rem;align-items:flex-end;margin:0 0 .4rem}
+.ax-field{display:flex;flex-direction:column;gap:.35rem;flex:1 1 6.2rem}
+.ax-field label{font-family:var(--sans);font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--faint)}
+.ax-field input{font-family:var(--serif);font-size:1.1rem;padding:.55rem .7rem;border-radius:.5rem;border:1px solid var(--hairline);background:rgba(255,255,255,.04);color:var(--ink);width:100%}
 .ax-field input:focus-visible{outline:2px solid var(--gold-soft);outline-offset:2px}
-.ax-go{font-family:var(--serif);font-size:1.15rem;padding:.7rem 1.7rem;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-soft);cursor:pointer;transition:background .25s,color .25s}
+.ax-go{font-family:var(--serif);font-size:1.1rem;padding:.62rem 1.5rem;border-radius:999px;border:1px solid var(--gold);background:transparent;color:var(--gold-soft);cursor:pointer;transition:background .25s,color .25s}
 .ax-go:hover{background:var(--gold);color:#100c05}
-.ax-err{font-family:var(--sans);font-size:.85rem;color:var(--ember);margin:.9rem 0 0;min-height:1.1em}
-.ax-glyph{font-family:var(--serif);font-size:2.6rem;color:var(--gold-soft);line-height:1}
-.ax-name{font-family:var(--serif);font-size:clamp(1.7rem,5vw,2.4rem);color:var(--ink);margin:.2rem 0 .1rem;font-weight:500}
-.ax-arch{font-family:var(--serif);font-style:italic;font-size:1.25rem;color:var(--gold-soft);margin:0 0 1.1rem}
-.ax-meta{font-family:var(--sans);font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin:0 0 1.4rem}
-.ax-block{margin:0 0 1.15rem}
-.ax-block h3{font-family:var(--sans);font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:0 0 .35rem;font-weight:500}
-.ax-block p{font-family:var(--serif);font-size:1.12rem;line-height:1.6;color:var(--ink);margin:0}
-.ax-q{border-left:2px solid var(--gold);padding-left:1rem}
-.ax-q p{font-style:italic;color:var(--gold-soft)}
-.ax-actions{display:flex;flex-wrap:wrap;gap:.7rem;margin-top:1.6rem}
-.ax-btn{font-family:var(--sans);font-size:.82rem;letter-spacing:.06em;padding:.6rem 1.15rem;border-radius:999px;border:1px solid var(--hairline);background:transparent;color:var(--muted);cursor:pointer;text-decoration:none;transition:color .2s,border-color .2s}
+.ax-err{font-family:var(--sans);font-size:.83rem;color:var(--ember);margin:.55rem 0 0;min-height:1.05em}
+
+/* reading */
+.ax-meta{font-family:var(--sans);font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--faint);margin:1.5rem 0 1.1rem}
+.ax-cast{font-family:var(--serif);font-size:1.14rem;line-height:1.6;color:var(--ink);margin:0 0 1.35rem;padding-left:1rem;border-left:2px solid var(--gold)}
+.ax-pair{display:grid;grid-template-columns:1fr;gap:1.05rem;margin:0 0 1.35rem}
+@media(min-width:38rem){.ax-pair{grid-template-columns:1fr 1fr}}
+.ax-block{margin:0}
+.ax-block h3{font-family:var(--sans);font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:0 0 .3rem;font-weight:500}
+.ax-block p{font-family:var(--serif);font-size:1.06rem;line-height:1.58;color:var(--ink);margin:0}
+.ax-shadow h3{color:var(--violet)}
+.ax-q{border-top:1px solid var(--hairline);padding-top:1.15rem;margin:0 0 1.35rem}
+.ax-q p{font-family:var(--serif);font-style:italic;font-size:1.16rem;color:var(--gold-soft);margin:0;line-height:1.55}
+.ax-gen{border-top:1px solid var(--hairline);padding-top:1.15rem;margin:0 0 1.35rem}
+.ax-gen h3{font-family:var(--sans);font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--cyan);margin:0 0 .45rem;font-weight:500}
+.ax-gen dl{display:grid;grid-template-columns:auto 1fr;gap:.3rem 1rem;margin:0;font-family:var(--sans);font-size:.86rem}
+.ax-gen dt{color:var(--faint);letter-spacing:.04em}
+.ax-gen dd{color:var(--ink);margin:0}
+.ax-gen p{font-family:var(--serif);font-size:1.02rem;color:var(--muted);line-height:1.55;margin:.7rem 0 0}
+.ax-actions{display:flex;flex-wrap:wrap;gap:.65rem;margin:1.5rem 0 0}
+.ax-btn{font-family:var(--sans);font-size:.8rem;letter-spacing:.05em;padding:.58rem 1.05rem;border-radius:999px;border:1px solid var(--hairline);background:transparent;color:var(--muted);cursor:pointer;text-decoration:none;transition:color .2s,border-color .2s}
 .ax-btn:hover{color:var(--gold-soft);border-color:var(--gold)}
 .ax-btn--primary{border-color:var(--gold);color:var(--gold-soft)}
-.ax-fine{font-family:var(--sans);font-size:.78rem;color:var(--faint);line-height:1.6;margin:1.6rem 0 0;max-width:34rem}
+
+/* capture */
+.ax-join{border-top:1px solid var(--hairline);margin-top:1.7rem;padding-top:1.4rem}
+.ax-join h3{font-family:var(--serif);font-size:1.24rem;color:var(--ink);margin:0 0 .35rem;font-weight:500}
+.ax-join p{font-family:var(--sans);font-size:.84rem;color:var(--muted);line-height:1.6;margin:0 0 .9rem}
+.ax-join form{display:flex;flex-wrap:wrap;gap:.7rem;align-items:flex-end}
+.ax-consent{display:flex;gap:.55rem;align-items:flex-start;font-family:var(--sans);font-size:.78rem;color:var(--faint);line-height:1.5;flex:1 1 100%;margin-top:.2rem}
+.ax-consent input{margin-top:.15rem;accent-color:var(--gold)}
+.ax-status{font-family:var(--sans);font-size:.83rem;margin:.85rem 0 0;min-height:1.1em;color:var(--gold-soft)}
+.ax-fine{font-family:var(--sans);font-size:.76rem;color:var(--faint);line-height:1.65;margin:1.7rem 0 0;max-width:38rem}
 .ax-fine a{color:var(--muted);text-decoration:none;border-bottom:1px solid var(--hairline)}
 .ax-fine a:hover{color:var(--gold-soft)}
-.ax-home{font-family:var(--sans);font-size:.75rem;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);text-decoration:none;margin:0 0 1.6rem;display:inline-block}
-.ax-home:hover{color:var(--gold-soft)}
 [hidden]{display:none!important}
 </style>
 </head>
@@ -59,195 +90,402 @@
 <div aria-hidden="true" class="grain"></div>
 <main class="ax-main">
 <div class="ax-shell">
-<a class="ax-home" href="/#reading">← Dana Pan — The Resonance Field</a>
+<a class="ax-home" href="/#astropsychology">← Dana Pan — The Resonance Field</a>
 <p class="ax-eyebrow">Astro-Psychology · Interactive Companion</p>
-<h1 class="ax-h1">Which archetype is <em>running the room?</em></h1>
-<p class="ax-lede">Your Sun sign is not a personality verdict. In Astro-Psychology it is a figure from the inner cast — a way of moving toward what you want. Enter your birth date and read the figure, its shadow, and the question it keeps asking you.</p>
+<h1 class="ax-h1">The <em>Archetype Compass</em></h1>
+<p class="ax-lede">Twelve figures, twelve ways the psyche moves toward what it wants. Astro-Psychology reads the zodiac as a cast rather than a fate: each sign is a classical archetype with a gift, a shadow, and a question it will not let you stop asking. Tap a point on the compass, or enter your birth date to find your figure.</p>
 
 <div class="ax-card">
+  <div aria-label="Twelve-point archetype compass" class="ax-wheel" id="ax-wheel">
+    <svg aria-hidden="true" viewBox="0 0 200 200">
+      <circle cx="100" cy="100" r="88" fill="none" stroke="rgba(201,162,39,.28)" stroke-width="1"/>
+      <circle cx="100" cy="100" r="70" fill="none" stroke="rgba(201,162,39,.16)" stroke-width="1"/>
+      <circle cx="100" cy="100" r="46" fill="none" stroke="rgba(201,162,39,.1)" stroke-width="1"/>
+      <g id="ax-spokes" stroke="rgba(201,162,39,.14)" stroke-width="1"></g>
+    </svg>
+    <div class="ax-hub">
+      <div aria-hidden="true" class="ax-hub-glyph" id="ax-hub-glyph">☉</div>
+      <div class="ax-hub-name" id="ax-hub-name">Choose a figure</div>
+      <div class="ax-hub-arch" id="ax-hub-arch">or enter a birth date</div>
+    </div>
+  </div>
+
   <form class="ax-form" id="ax-form" novalidate>
-    <div class="ax-field">
-      <label for="ax-day">Day</label>
-      <input id="ax-day" inputmode="numeric" autocomplete="bday-day" placeholder="14" maxlength="2" />
-    </div>
-    <div class="ax-field">
-      <label for="ax-month">Month</label>
-      <input id="ax-month" inputmode="numeric" autocomplete="bday-month" placeholder="3" maxlength="2" />
-    </div>
-    <button class="ax-go" type="submit">Reveal</button>
+    <div class="ax-field"><label for="ax-day">Day</label><input id="ax-day" inputmode="numeric" maxlength="2" placeholder="14" autocomplete="bday-day"/></div>
+    <div class="ax-field"><label for="ax-month">Month</label><input id="ax-month" inputmode="numeric" maxlength="2" placeholder="3" autocomplete="bday-month"/></div>
+    <div class="ax-field"><label for="ax-year">Year <span aria-hidden="true">(optional)</span></label><input id="ax-year" inputmode="numeric" maxlength="4" placeholder="1988" autocomplete="bday-year"/></div>
+    <button class="ax-go" type="submit">Find my figure</button>
   </form>
   <p class="ax-err" id="ax-err" role="status"></p>
 
-  <section hidden="" id="ax-out" aria-live="polite">
-    <div class="ax-glyph" id="ax-glyph" aria-hidden="true"></div>
-    <h2 class="ax-name" id="ax-name"></h2>
-    <p class="ax-arch" id="ax-arch"></p>
+  <section aria-live="polite" id="ax-out" hidden>
     <p class="ax-meta" id="ax-meta"></p>
-    <div class="ax-block"><h3>Core drive</h3><p id="ax-drive"></p></div>
-    <div class="ax-block"><h3>Shadow side</h3><p id="ax-shadow"></p></div>
-    <div class="ax-block ax-q"><h3>The question it asks</h3><p id="ax-q"></p></div>
+    <p class="ax-cast" id="ax-cast"></p>
+    <div class="ax-pair">
+      <div class="ax-block"><h3>Core desire</h3><p id="ax-desire"></p></div>
+      <div class="ax-block"><h3>Core fear</h3><p id="ax-fear"></p></div>
+    </div>
+    <div class="ax-pair">
+      <div class="ax-block"><h3>Gift</h3><p id="ax-gift"></p></div>
+      <div class="ax-block ax-shadow"><h3>Shadow</h3><p id="ax-shadow"></p></div>
+    </div>
+    <div class="ax-q"><h3 style="font-family:var(--sans);font-size:.66rem;letter-spacing:.22em;text-transform:uppercase;color:var(--gold);margin:0 0 .35rem;font-weight:500">The question it asks</h3><p id="ax-q"></p></div>
+    <div class="ax-gen" hidden id="ax-gen">
+      <h3>Your generation's layer</h3>
+      <dl id="ax-gen-dl"></dl>
+      <p id="ax-gen-note"></p>
+    </div>
     <div class="ax-actions">
-      <a class="ax-btn ax-btn--primary" href="https://buy.stripe.com/6oUcMYfNM21YasCcYe7N603">Full chart reading — £5.99</a>
+      <button class="ax-btn ax-btn--primary" id="ax-share" type="button">Download share card</button>
       <button class="ax-btn" id="ax-copy" type="button">Copy my result</button>
-      <button class="ax-btn" id="ax-another" type="button">Explore another sign</button>
+      <a class="ax-btn" href="https://buy.stripe.com/6oUcMYfNM21YasCcYe7N603">Full chart reading — £5.99</a>
     </div>
   </section>
+
+  <div class="ax-join">
+    <h3>The letter, now and then</h3>
+    <p>New writing, field notes, and the occasional experiment in attention. No schedule, no funnel. Leave this empty and the compass still works — nothing you enter is stored unless you join.</p>
+    <form id="join-form" novalidate>
+      <div class="ax-field" style="flex:2 1 14rem"><label for="join-email">Email</label><input id="join-email" type="email" inputmode="email" maxlength="320" autocomplete="email" placeholder="you@somewhere.quiet"/></div>
+      <button class="ax-go" type="submit">Keep me posted</button>
+      <label class="ax-consent"><input id="join-consent" type="checkbox"/><span>I agree to receive Dana’s occasional letters at this address. I can opt out by replying “stop” to any message.</span></label>
+      <div aria-hidden="true" hidden><input id="join-trap" name="website" tabindex="-1" type="text"/></div>
+    </form>
+    <p class="ax-status" id="join-status" role="status"></p>
+  </div>
 </div>
 
-<p class="ax-fine">Reflection, not prediction. Nothing you enter leaves this page — no account, no storage, no API. The Sun sign is one line of the chart; the <a href="https://buy.stripe.com/6oUcMYfNM21YasCcYe7N603">full three-part reading</a> works with the whole cast. Book: <a href="https://www.amazon.co.uk/dp/B0DMCTCMSV">Astro-Psychology</a> · <a href="https://www.amazon.co.uk/stores/Dana-Pan/author/B0DVPSVPFF">author page</a>.</p>
+<p class="ax-fine">Reflection, not prediction — and not medical, financial or legal advice. The compass reads the Sun sign only, which is one line of the chart; the <a href="https://buy.stripe.com/6oUcMYfNM21YasCcYe7N603">full three-part reading</a> works with the whole cast, computed from your exact moment and place. Archetype assignments follow the Astro-Psychology mapping in the book (Jung, with Rudhyar before him). Ephemeris maths for the generational layer: astronomy-engine, computed in your browser. No API keys, no tracking, no cookies.</p>
 </div>
 </main>
 <script>
-/* Deterministic Sun-sign archetype table — the Astro-Psychology framing:
-   figure, drive, shadow, question. No network, no model, no keys. */
-const SIGNS = {
-  Capricorn: {
-    sign: "Capricorn", glyph: "♑", arch: "The Builder",
-    element: "Earth · Cardinal",
-    drive: "To earn a real place in the world by making something that outlasts the effort — status is the shadow language of that need.",
-    shadow: "Worth gets confused with achievement, so rest feels like theft and the goalpost quietly moves.",
-    q: "What would you still build if nobody ever noticed?"
-  },
-  Aquarius: {
-    sign: "Aquarius", glyph: "♒", arch: "The Outsider",
-    element: "Air · Fixed",
-    drive: "To think the thought the room has not permitted yet, and to find the people who recognise it.",
-    shadow: "Detachment gets mistaken for freedom; the personal need is exiled as 'sentimental'.",
-    q: "Which belonging are you refusing to name because it isn't original enough?"
-  },
-  Pisces: {
-    sign: "Pisces", glyph: "♓", arch: "The Porous One",
-    element: "Water · Mutable",
-    drive: "To absorb what others filter out and translate it into image, music, mercy.",
-    shadow: "When everything registers, nothing gets a boundary — retreat becomes the only off switch.",
-    q: "What are you feeling that you have not yet confirmed is yours?"
-  },
-  Aries: {
-    sign: "Aries", glyph: "♈", arch: "The Initiator",
-    element: "Fire · Cardinal",
-    drive: "To begin — to be the first cause rather than the consequence of someone else's decision.",
-    shadow: "Impatience reads as courage, so the fight chosen is often the nearest one.",
-    q: "What would you start if you didn't have to win immediately?"
-  },
-  Taurus: {
-    sign: "Taurus", glyph: "♉", arch: "The Rooted",
-    element: "Earth · Fixed",
-    drive: "To make life actually good to inhabit: texture, pace, pleasure held steadily.",
-    shadow: "Persistence curdles into refusal, and changing one's mind costs more than being wrong.",
-    q: "What are you holding mainly because putting it down would admit the cost?"
-  },
-  Gemini: {
-    sign: "Gemini", glyph: "♊", arch: "The Translator",
-    element: "Air · Mutable",
-    drive: "To connect what doesn't yet speak to each other — and to stay curious enough to keep the channels open.",
-    shadow: "Naming a thing can replace feeling it; the second self watches instead of lives.",
-    q: "Which of your voices are you quoting rather than using?"
-  },
-  Cancer: {
-    sign: "Cancer", glyph: "♋", arch: "The Keeper",
-    element: "Water · Cardinal",
-    drive: "To protect the people and memories that made you, and to build a place where softness survives.",
-    shadow: "Anticipation hardens into control; the shell is mistaken for the self.",
-    q: "Who are you still preparing for a danger that has already passed?"
-  },
-  Leo: {
-    sign: "Leo", glyph: "♌", arch: "The Radiant",
-    element: "Fire · Fixed",
-    drive: "To be seen alive — and to give others permission to be seen too.",
-    shadow: "When the light is the proof, being ordinary feels like dying.",
-    q: "What would you enjoy if nobody could applaud it?"
-  },
-  Virgo: {
-    sign: "Virgo", glyph: "♍", arch: "The Refiner",
-    element: "Earth · Mutable",
-    drive: "To reduce error and increase usefulness; the world works better where this attention lands.",
-    shadow: "Discernment slips into self-attack, and the standard becomes unforgivable rather than high.",
-    q: "What would improve if you stopped correcting it and simply used it?"
-  },
-  Libra: {
-    sign: "Libra", glyph: "♎", arch: "The Balancer",
-    element: "Air · Cardinal",
-    drive: "To find the relation where both people stay real — fairness as an aesthetic and a moral instinct.",
-    shadow: "Peacekeeping can become self-erasure; the choice is deferred until someone else chooses.",
-    q: "What do you actually want, before you calculate what is acceptable?"
-  },
-  Scorpio: {
-    sign: "Scorpio", glyph: "♏", arch: "The Depth Diver",
-    element: "Water · Fixed",
-    drive: "To go under the surface on purpose — intensity, loyalty, and the willingness to look at what is hidden.",
-    shadow: "Vigilance outlives its usefulness; trust is tested so hard it breaks by design.",
-    q: "What would you do if you were certain it could not be used against you?"
-  },
-  Sagittarius: {
-    sign: "Sagittarius", glyph: "♐", arch: "The Seeker",
-    element: "Fire · Mutable",
-    drive: "To keep the horizon moving — meaning, travel, the next frame that makes sense of the last.",
-    shadow: "Freedom becomes flight; the promise is bigger than the presence.",
-    q: "What are you about to leave that you have not finished?"
-  },
-};
+/* The twelve figures. Classical Jungian archetypes (Pearson's set), mapped one-to-one
+   onto the zodiac in the Astro-Psychology frame: sign = the figure's costume, archetype
+   = the movement of psyche underneath it. Two choices are deliberate and documented:
+   Gemini carries the Sage (Mercury as messenger of the mind) and Capricorn carries the
+   Ruler (Saturn as authority and structure) - the common tables that put Sage on
+   Capricorn or Ruler on Taurus are the ones this book does not use. */
+const FIGURES = [
+  { sign: "Aries", glyph: "♈", arch: "The Warrior", element: "Fire · Cardinal",
+    cast: "The figure who says yes to the fight before anyone has checked whether it is worth having.",
+    desire: "To meet life head-on and know, by evidence, that you are capable.",
+    fear: "Being controlled, outflanked, or caught out in weakness.",
+    gift: "Courage that is contagious — the part of you that begins, that defends, that will not let a thing be decided by avoidance.",
+    shadow: "When every difficulty becomes an enemy, stamina replaces judgement and the nearest fight gets chosen because it is legible.",
+    q: "What would you stop, if winning were no longer the proof you needed?" },
+  { sign: "Taurus", glyph: "♉", arch: "The Innocent", element: "Earth · Fixed",
+    cast: "The figure that believes the world can be good to you, and builds the conditions for that belief to stay true.",
+    desire: "Safety, pleasure, and something solid enough to trust.",
+    fear: "Scarcity, disruption, being left exposed with nothing to hold.",
+    gift: "Presence. The capacity to enjoy what is actually here — food, body, quiet, the people who stayed.",
+    shadow: "Comfort defended so hard it becomes a cage: denial of what hurts, and a stubbornness that outlives its usefulness.",
+    q: "What are you protecting that has already stopped nourishing you?" },
+  { sign: "Gemini", glyph: "♊", arch: "The Sage", element: "Air · Mutable",
+    cast: "The messenger: the part of the psyche that wants to know, and to make knowing communicable.",
+    desire: "To understand, to connect, to keep the question open.",
+    fear: "Ignorance, and being locked into one frame with no way out.",
+    gift: "Mind in motion — curiosity that finds the bridge between two things nobody else thought to compare.",
+    shadow: "Knowledge used as distance. Naming a feeling instead of having it, and the second self that watches rather than lives.",
+    q: "Which of your ideas are you still quoting instead of using?" },
+  { sign: "Cancer", glyph: "♋", arch: "The Caregiver", element: "Water · Cardinal",
+    cast: "The keeper of memory and home — the figure who makes a place where softness can survive.",
+    desire: "To protect, to belong, to be needed by name.",
+    fear: "Abandonment, and being unnecessary to the people it holds.",
+    gift: "Fidelity to the small and the vulnerable: the instinct to shelter, remember, and mend.",
+    shadow: "Care that becomes leverage — anticipation mistaken for control, and the shell defended as if it were the self.",
+    q: "Who are you still preparing for, now that the danger has passed?" },
+  { sign: "Leo", glyph: "♌", arch: "The Creator", element: "Fire · Fixed",
+    cast: "The figure that makes the inner world visible, and asks others to look at it.",
+    desire: "To bring something alive into the open — and to be seen doing it.",
+    fear: "Being invisible, ordinary, unheard.",
+    gift: "Radiance and generosity: the willingness to express fully, which gives other people permission to do the same.",
+    shadow: "When the audience becomes the evidence, every quiet moment feels like dying and expression turns into performance.",
+    q: "What would you still make if nobody could applaud it?" },
+  { sign: "Virgo", glyph: "♍", arch: "The Everyman", element: "Earth · Mutable",
+    cast: "The one who does the work. Dignity located in competence and service rather than in spectacle.",
+    desire: "To be useful, accurate, and equal to the task in front of them.",
+    fear: "Being defective, or a burden to the people they depend on.",
+    gift: "Discernment in the details: the world works better, and more kindly, where this attention lands.",
+    shadow: "Standards turned inward as attack. Criticism arrives first, so nothing — including the self — is ever allowed to be finished.",
+    q: "What would improve if you stopped correcting it and simply used it?" },
+  { sign: "Libra", glyph: "♎", arch: "The Lover", element: "Air · Cardinal",
+    cast: "The figure for whom relationship is the medium of life — devotion, beauty, and the pull toward the other.",
+    desire: "Intimacy, harmony, and a beauty worth sharing.",
+    fear: "Conflict, loneliness, and being unwanted.",
+    gift: "The capacity to stay in relation without erasing either person — fairness felt as an aesthetic, not a rule.",
+    shadow: "Peace purchased with self-erasure: the choice deferred until someone else chooses, then regretted quietly.",
+    q: "What do you actually want, before you calculate what is acceptable?" },
+  { sign: "Scorpio", glyph: "♏", arch: "The Destroyer", element: "Water · Fixed",
+    cast: "The figure that ends things so something else can begin — depth, honesty, and the willingness to look at what is hidden.",
+    desire: "To know the truth underneath, and to be transformed by it.",
+    fear: "Superficiality, betrayal, and losing control of what is felt.",
+    gift: "Intensity with purpose: the ability to stay with grief, power, and ambiguity until they give up their meaning.",
+    shadow: "Vigilance that outlives its use; trust tested so repeatedly it breaks by design, and insight wielded as a weapon.",
+    q: "What would you do if you were certain it could not be used against you?" },
+  { sign: "Sagittarius", glyph: "♐", arch: "The Seeker", element: "Fire · Mutable",
+    cast: "The figure who cannot stop widening the frame — meaning, travel, the next horizon.",
+    desire: "To find out, to go further, to make life mean something larger.",
+    fear: "Being trapped, limited, or given a final answer too early.",
+    gift: "Optimism with range: the ability to re-frame a dead end as a detour, and to make enthusiasm believable.",
+    shadow: "Freedom that becomes flight. The promise is always bigger than the presence, and what is unfinished is left rather than closed.",
+    q: "What are you about to leave that you have not yet finished?" },
+  { sign: "Capricorn", glyph: "♑", arch: "The Ruler", element: "Earth · Cardinal",
+    cast: "The figure that accepts responsibility for the structure others live inside — authority, time, legacy.",
+    desire: "To build something that lasts, and to be competent enough to be trusted with it.",
+    fear: "Uselessness, chaos, and being governed by someone less careful.",
+    gift: "Stewardship: patience, realism, and the rare ability to carry weight without pretending it is light.",
+    shadow: "Worth confused with achievement — rest felt as theft, control felt as diligence, and the goalpost quietly moved.",
+    q: "What would you still build if nobody ever noticed?" },
+  { sign: "Aquarius", glyph: "♒", arch: "The Jester", element: "Air · Fixed",
+    cast: "The trickster of the cast: the one who breaks the frame by laughing at it, and makes the strange thinkable.",
+    desire: "To be free of the consensus — and to find the others who are too.",
+    fear: "Conformity, boredom, and being ordinary in a room full of ordinary people.",
+    gift: "The original thought, the irreverent reframe, the humour that says the true thing before anyone can object to it.",
+    shadow: "Contrarianism as identity: detachment sold as clarity, and provocation performed long after it stopped being interesting.",
+    q: "Which belonging are you refusing to name because it isn't unusual enough?" },
+  { sign: "Pisces", glyph: "♓", arch: "The Magician", element: "Water · Mutable",
+    cast: "The figure who dissolves boundaries — image, mercy, spirit, and the capacity to be in more than one world at once.",
+    desire: "To transcend the given, and to heal what is fractured.",
+    fear: "Being trapped in one hard, literal version of things.",
+    gift: "Imagination that actually touches other people: empathy, art, forgiveness, and the sense that nothing is finally closed.",
+    shadow: "When everything registers and nothing is bounded, retreat becomes the only off switch — and victimhood can pass for sensitivity.",
+    q: "What are you feeling that you have not yet confirmed is yours?" },
+];
 
-/* Inclusive end boundary of each Sun-sign window, in calendar order. Anything
-   after the last one wraps back to Capricorn (Dec 22 - Jan 19). */
-const CUTOFFS = [
+const SIGNS = FIGURES.map((f) => f.sign);
+/* Each Sun-sign window, ending on the inclusive date after which the next figure
+   takes over. Signs are named rather than numbered so the table cannot drift if the
+   order of FIGURES ever changes. */
+const WINDOWS = [
   [1, 19, "Capricorn"], [2, 18, "Aquarius"], [3, 20, "Pisces"], [4, 19, "Aries"],
   [5, 20, "Taurus"], [6, 20, "Gemini"], [7, 22, "Cancer"], [8, 22, "Leo"],
   [9, 22, "Virgo"], [10, 22, "Libra"], [11, 21, "Scorpio"], [12, 21, "Sagittarius"],
   [12, 31, "Capricorn"],
 ];
+const ZODIAC = ["Aries", "Taurus", "Gemini", "Cancer", "Leo", "Virgo", "Libra", "Scorpio", "Sagittarius", "Capricorn", "Aquarius", "Pisces"];
 
-function signFor(day, month) {
-  for (const [cm, cd, name] of CUTOFFS) {
-    if (month < cm || (month === cm && day <= cd)) return SIGNS[name];
-  }
-  return SIGNS.Capricorn;
+function figureBySign(name) { return FIGURES.find((f) => f.sign === name) || FIGURES[0]; }
+function figureFor(day, month) {
+  for (const [cm, cd, name] of WINDOWS) if (month < cm || (month === cm && day <= cd)) return figureBySign(name);
+  return figureBySign("Capricorn");
 }
 
 const $ = (id) => document.getElementById(id);
-let current = null;
+const RAD = Math.PI / 180;
+const norm = (x) => ((x % 360) + 360) % 360;
+let current = null, genCache = null;
 
-function render(s) {
-  current = s;
-  $("ax-glyph").textContent = s.glyph;
-  $("ax-name").textContent = s.sign;
-  $("ax-arch").textContent = s.arch;
-  $("ax-meta").textContent = s.element;
-  $("ax-drive").textContent = s.drive;
-  $("ax-shadow").textContent = s.shadow;
-  $("ax-q").textContent = s.q;
-  $("ax-out").hidden = false;
-  location.hash = `${s.sign.toLowerCase()}`;
+/* ---- build the compass: 12 nodes, Aries at the top, counter-clockwise as usual ---- */
+(function buildWheel() {
+  const wheel = $("ax-wheel"), spokes = $("ax-spokes");
+  FIGURES.forEach((f, i) => {
+    const ang = (270 - i * 30) * RAD;                 // i=0 at the top; the cast runs counter-clockwise
+    const x = 50 + 44 * Math.cos(ang), y = 50 + 44 * Math.sin(ang);
+    const b = document.createElement("button");
+    b.type = "button"; b.className = "ax-node"; b.textContent = f.glyph;
+    b.style.left = x + "%"; b.style.top = y + "%";
+    b.setAttribute("aria-label", `${f.sign} — ${f.arch}`);
+    b.setAttribute("aria-pressed", "false");
+    b.dataset.sign = f.sign;
+    b.addEventListener("click", () => show(f, { fromTap: true }));
+    wheel.appendChild(b);
+    const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+    line.setAttribute("x1", 100); line.setAttribute("y1", 100);
+    line.setAttribute("x2", 100 + 88 * Math.cos(ang)); line.setAttribute("y2", 100 + 88 * Math.sin(ang));
+    spokes.appendChild(line);
+  });
+})();
+
+function markPressed(f) {
+  document.querySelectorAll(".ax-node").forEach((n) => n.setAttribute("aria-pressed", String(n.dataset.sign === f.sign)));
 }
 
+function show(f, opts) {
+  current = f;
+  markPressed(f);
+  $("ax-hub-glyph").textContent = f.glyph;
+  $("ax-hub-name").textContent = f.sign;
+  $("ax-hub-arch").textContent = f.arch;
+  $("ax-meta").textContent = `${f.sign} · ${f.element} · archetype ${f.arch}`;
+  $("ax-cast").textContent = f.cast;
+  $("ax-desire").textContent = f.desire;
+  $("ax-fear").textContent = f.fear;
+  $("ax-gift").textContent = f.gift;
+  $("ax-shadow").textContent = f.shadow;
+  $("ax-q").textContent = f.q;
+  $("ax-out").hidden = false;
+  history.replaceState(null, "", "#" + f.sign.toLowerCase());
+  if (opts && opts.fromTap) $("ax-err").textContent = "";
+  renderGenerational();
+}
+
+/* ---- generational layer: real outer-planet signs from the birth year, plus the
+       Saturn-cycle stage. Date-only, so an ingress within a day or two can flip. ---- */
+async function loadAstro() { try { return await import("https://esm.sh/astronomy-engine@2.1.19"); } catch { return null; } }
+function obliq(A, t) { return 23.4393 - 3.563e-7 * (t.tt - 2451545.0); }
+function eclLon(A, body, t) {
+  const eq = A.Equator(body, t, new A.Observer(0, 0, 0), true, true);
+  const e = obliq(A, t) * RAD, a = eq.ra * 15 * RAD, d = eq.dec * RAD;
+  return norm(Math.atan2(Math.sin(a) * Math.cos(e) + Math.tan(d) * Math.sin(e), Math.cos(a)) / RAD);
+}
+const signFromLon = (lon) => ZODIAC[Math.floor(norm(lon) / 30)];
+
+async function renderGenerational() {
+  const yRaw = $("ax-year").value.trim();
+  const gen = $("ax-gen");
+  if (!/^\d{4}$/.test(yRaw)) { gen.hidden = true; genCache = null; return; }
+  const year = parseInt(yRaw, 10), nowY = new Date().getFullYear();
+  if (year < 1900 || year > nowY) { gen.hidden = true; return; }
+  const A = await loadAstro();
+  if (!A) { gen.hidden = true; return; }
+  const d = Math.max(1, parseInt($("ax-day").value, 10) || 1);
+  const m = Math.max(1, parseInt($("ax-month").value, 10) || 1);
+  const tBirth = A.MakeTime(new Date(Date.UTC(year, m - 1, d, 12)));
+  const tNow = A.MakeTime(new Date());
+  const age = nowY - year - (new Date() < new Date(year + (nowY - year), m - 1, d) ? 1 : 0);
+  const sat = signFromLon(eclLon(A, A.Body.Saturn, tBirth));
+  const satNow = signFromLon(eclLon(A, A.Body.Saturn, tNow));
+  const rows = [
+    ["Age this year", String(age)],
+    ["Saturn at birth", sat],
+    ["Saturn now, asking for structure", satNow],
+    ["Pluto generation", signFromLon(eclLon(A, A.Body.Pluto, tBirth))],
+    ["Neptune generation", signFromLon(eclLon(A, A.Body.Neptune, tBirth))],
+    ["Uranus generation", signFromLon(eclLon(A, A.Body.Uranus, tBirth))],
+  ];
+  genCache = rows;
+  $("ax-gen-dl").innerHTML = rows.map(([k, v]) => `<dt>${k}</dt><dd>${v}</dd>`).join("");
+  const cycles = Math.floor(age / 29.46);
+  const next = (cycles + 1) * 29.46 - age;
+  $("ax-gen-note").textContent =
+    `The Sun sign is yours alone; the outer three were shared by everyone born in the same few years, ` +
+    `which is why they describe a generation rather than a personality. Saturn comes around roughly every ` +
+    `29 and a half years — you have passed ${cycles} return${cycles === 1 ? "" : "s"}, and the next is about ` +
+    `${next.toFixed(1)} years away. Date-only maths: an ingress within a day or two of your birthday can shift a line.`;
+  gen.hidden = false;
+}
+
+/* ---- share card: drawn locally on a canvas, downloaded as a PNG ---- */
+function roundRect(c, x, y, w, h, r) {
+  c.beginPath(); c.moveTo(x + r, y); c.arcTo(x + w, y, x + w, y + h, r);
+  c.arcTo(x + w, y + h, x, y + h, r); c.arcTo(x, y + h, x, y, r); c.arcTo(x, y, x + w, y, r); c.closePath();
+}
+function wrap(c, text, max) {
+  const words = String(text).split(/\s+/), out = []; let line = "";
+  for (const w of words) {
+    const t = line ? line + " " + w : w;
+    if (c.measureText(t).width > max && line) { out.push(line); line = w; } else line = t;
+  }
+  if (line) out.push(line);
+  return out;
+}
+async function drawCard() {
+  if (!current) return;
+  try { await document.fonts.ready; } catch (e) {}
+  const f = current, S = 1080, cv = document.createElement("canvas");
+  cv.width = S; cv.height = S;
+  const c = cv.getContext("2d");
+  const g = c.createLinearGradient(0, 0, 0, S);
+  g.addColorStop(0, "#0a0f24"); g.addColorStop(0.62, "#0b0714"); g.addColorStop(1, "#070410");
+  c.fillStyle = g; c.fillRect(0, 0, S, S);
+  c.strokeStyle = "rgba(201,162,39,.32)"; c.lineWidth = 2;
+  c.beginPath(); c.arc(S / 2, 470, 250, 0, Math.PI * 2); c.stroke();
+  c.strokeStyle = "rgba(201,162,39,.16)";
+  c.beginPath(); c.arc(S / 2, 470, 190, 0, Math.PI * 2); c.stroke();
+  for (let i = 0; i < 12; i++) {
+    const a = (-Math.PI / 2) + i * Math.PI / 6;
+    c.strokeStyle = "rgba(201,162,39,.2)";
+    c.beginPath();
+    c.moveTo(S / 2 + 190 * Math.cos(a), 470 + 190 * Math.sin(a));
+    c.lineTo(S / 2 + 250 * Math.cos(a), 470 + 250 * Math.sin(a));
+    c.stroke();
+  }
+  c.textAlign = "center";
+  c.fillStyle = "#e6c96a"; c.font = "150px 'Cormorant Garamond', serif";
+  c.fillText(f.glyph, S / 2, 520);
+  c.fillStyle = "#efe9db"; c.font = "600 74px 'Cormorant Garamond', serif";
+  c.fillText(f.sign, S / 2, 700);
+  c.fillStyle = "#e6c96a"; c.font = "italic 46px 'Cormorant Garamond', serif";
+  c.fillText(f.arch, S / 2, 762);
+  c.fillStyle = "#7d7491"; c.font = "26px Inter, sans-serif";
+  c.fillText(f.element.toUpperCase(), S / 2, 818);
+  c.textAlign = "left"; c.fillStyle = "#b3aac4"; c.font = "30px 'Cormorant Garamond', serif";
+  let y = 890;
+  for (const line of wrap(c, f.q, S - 200).slice(0, 2)) { c.fillText(line, 100, y); y += 42; }
+  c.fillStyle = "#7d7491"; c.font = "22px Inter, sans-serif";
+  c.fillText("Astro-Psychology · Archetype Compass · reflection, not prediction", 100, S - 60);
+  const a = document.createElement("a");
+  a.download = `archetype-compass-${f.sign.toLowerCase()}.png`;
+  a.href = cv.toDataURL("image/png");
+  a.click();
+}
+
+/* ---- wiring ---- */
 $("ax-form").addEventListener("submit", (e) => {
   e.preventDefault();
-  const d = parseInt($("ax-day").value, 10);
-  const m = parseInt($("ax-month").value, 10);
-  const bad = !d || !m || m < 1 || m > 12 || d < 1 || d > 31;
-  if (bad) { $("ax-err").textContent = "Enter a day and a month — the year isn't needed."; return; }
+  const d = parseInt($("ax-day").value, 10), m = parseInt($("ax-month").value, 10);
+  const y = $("ax-year").value.trim();
+  if (!d || !m || m < 1 || m > 12 || d < 1 || d > 31) {
+    $("ax-err").textContent = "Enter at least a day and a month."; return;
+  }
+  if (y && !/^\d{4}$/.test(y)) { $("ax-err").textContent = "Year needs four digits (or leave it empty)."; return; }
   $("ax-err").textContent = "";
-  render(signFor(d, m));
+  show(figureFor(d, m));
 });
 
-$("ax-another").addEventListener("click", () => {
-  const pool = Object.values(SIGNS).filter((s) => s.sign !== (current && current.sign));
-  render(pool[Math.floor(Math.random() * pool.length)]);
-});
-
-$("ax-copy").addEventListener("click", async (ev) => {
+$("ax-copy").addEventListener("click", async (e) => {
   if (!current) return;
-  const txt = `Astro-Psychology — ${current.sign}, ${current.arch} (${current.element})\n` +
-    `Core drive: ${current.drive}\nShadow: ${current.shadow}\nQuestion: ${current.q}\n` +
+  const f = current;
+  const txt = `Astro-Psychology — Archetype Compass\n${f.sign} · ${f.arch} (${f.element})\n\n` +
+    `Desire: ${f.desire}\nFear: ${f.fear}\nGift: ${f.gift}\nShadow: ${f.shadow}\n\nQuestion: ${f.q}\n` +
     `https://indigos-cosmic.vercel.app/archetypes.html`;
-  try { await navigator.clipboard.writeText(txt); ev.target.textContent = "Copied ✓"; }
-  catch { ev.target.textContent = "Select and copy manually"; }
-  setTimeout(() => { ev.target.textContent = "Copy my result"; }, 2200);
+  try { await navigator.clipboard.writeText(txt); e.target.textContent = "Copied ✓"; }
+  catch { e.target.textContent = "Select the text and copy manually"; }
+  setTimeout(() => { e.target.textContent = "Copy my result"; }, 2200);
 });
 
-/* Deep links: /archetypes.html#leo opens straight to a figure. */
-const fromHash = decodeURIComponent(location.hash.replace("#", "")).toLowerCase();
-const seeded = Object.values(SIGNS).find((s) => s.sign.toLowerCase() === fromHash);
-if (seeded) render(seeded);
+$("ax-share").addEventListener("click", async (e) => {
+  const b = e.target, old = b.textContent;
+  b.textContent = "Drawing…";
+  try { await drawCard(); b.textContent = "Saved ✓"; }
+  catch { b.textContent = "Could not draw the card"; }
+  setTimeout(() => { b.textContent = old; }, 2200);
+});
+
+$("join-form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const email = $("join-email").value.trim().toLowerCase();
+  const st = $("join-status");
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email)) { st.textContent = "That address does not look complete."; return; }
+  if (!$("join-consent").checked) { st.textContent = "Tick the consent box so I know you meant it."; return; }
+  st.textContent = "Sending…";
+  try {
+    const r = await fetch("/api/join", {
+      method: "POST", headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ email, source: "archetype-compass", website: $("join-trap").value }),
+    });
+    const j = await r.json().catch(() => ({}));
+    st.textContent = r.ok && j.ok
+      ? "You’re on the list — a welcome is on its way."
+      : (j.error || "Something went wrong on my side. Nothing was saved.");
+    if (r.ok && j.ok) $("join-email").value = "";
+  } catch {
+    st.textContent = "Could not reach the server. Nothing was saved.";
+  }
+});
+
+/* Deep links: #leo opens that figure; a full date in the hash pre-fills the form. */
+(function boot() {
+  const h = decodeURIComponent(location.hash.replace("#", "")).toLowerCase();
+  const date = h.match(/^(\d{4})-(\d{1,2})-(\d{1,2})$/);
+  if (date) {
+    $("ax-year").value = date[1]; $("ax-month").value = date[2]; $("ax-day").value = date[3];
+    show(figureFor(parseInt(date[3], 10), parseInt(date[2], 10)));
+    return;
+  }
+  const s = ZODIAC.find((z) => z.toLowerCase() === h);
+  if (s) show(figureBySign(s));
+})();
 </script>
 </body>
 </html>

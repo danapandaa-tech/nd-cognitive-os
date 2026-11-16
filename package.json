@@ -9,6 +9,8 @@
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run",
+    "test:compass": "node scripts/compass-test.mjs",
+    "lint:portal": "node scripts/portal-lint.mjs",
     "lint": "eslint src/"
   },
   "dependencies": {

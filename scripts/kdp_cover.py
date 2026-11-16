@@ -28,6 +28,11 @@ Back-cover copy is typeset here rather than left to a cover builder that turns
 long text into noise: --back-text takes a .txt file (paragraphs split on blank
 lines) or literal text, is auto-fitted between --back-pt and 7.5pt, and stops
 above the barcode keep-out so nothing sits under KDP's barcode.
+
+--back-qr drops a QR image into the back panel flow. Its height is reserved
+before the body text is auto-fitted, so the copy shrinks to make room for it
+instead of colliding with it, and the placed rectangle is printed so the code
+can be cropped out of the finished file and verified with a real decoder.
 """
 
 import argparse
@@ -200,7 +205,7 @@ def grade_panels(canvas, x0, x1, top_rgb, bot_rgb):
 
 
 def render_back(canvas, a, ink, dpi_v, bleed_px, back_x0, back_x1, H, back_scrim):
-    """Typeset the back panel: heading, paragraphs, tag line.
+    """Typeset the back panel: heading, paragraphs, optional QR block, tag line.
 
     Body copy is auto-fitted: it starts at --back-pt-max and steps down until it
     fills --back-fill of the text zone, so a short blurb reads like a designed
@@ -225,7 +230,23 @@ def render_back(canvas, a, ink, dpi_v, bleed_px, back_x0, back_x1, H, back_scrim
         canvas = scrim(canvas, back_x0, back_x1, back_scrim).convert("RGB")
     meas = ImageDraw.Draw(canvas)
 
+    # The QR is a fixed physical size - a code printed smaller than about 1 inch
+    # stops being reliably readable by phone cameras, so it must not be scaled
+    # with the body text. Its square is prepared once, outside the fit loop.
+    qr_img, qr_box = None, None
+    qr_cap = (a.back_qr_caption or "").strip()
+    if a.back_qr:
+        qr_img = Image.open(a.back_qr).convert("RGB")
+        side = min(qr_img.size)
+        if qr_img.size != (side, side):
+            cx, cy = (s // 2 for s in qr_img.size)
+            qr_img = qr_img.crop((cx - side // 2, cy - side // 2,
+                                  cx - side // 2 + side, cy - side // 2 + side))
+        qr_px = int(round(max(0.5, float(a.back_qr_in)) * dpi_v))
+        qr_img = qr_img.resize((qr_px, qr_px), Image.LANCZOS)
+
     pt = float(a.back_pt_max)
+    cap_px = 1
     avail = y_bottom - y_top
     target = min(0.95, max(0.3, a.back_fill)) * avail
     blocks, tag_h, needed = [], 0, 0
@@ -242,6 +263,11 @@ def render_back(canvas, a, ink, dpi_v, bleed_px, back_x0, back_x1, H, back_scrim
             lines = wrap_lines(meas, p, font(body_px), x1 - x0)
             blocks.append(("body", p, body_px, lines))
             needed += len(lines) * int(body_px * 1.42) + int(body_px * 0.85)
+        if qr_img is not None:
+            cap_px = max(1, int(body_px * 0.86))
+            cap_lines = wrap_lines(meas, qr_cap, font(cap_px), x1 - x0) if qr_cap else []
+            blocks.append(("qr", qr_cap, qr_img.height, cap_lines))
+            needed += qr_img.height + len(cap_lines) * int(cap_px * 1.28) + int(body_px * 1.0)
         tag_h = 0
         if tag:
             lines = wrap_lines(meas, tag, font(tag_px), x1 - x0)
@@ -272,6 +298,18 @@ def render_back(canvas, a, ink, dpi_v, bleed_px, back_x0, back_x1, H, back_scrim
     for i, (kind, text, size, lines) in enumerate(blocks):
         if kind == "tag":
             y = y_bottom - tag_h
+        if kind == "qr":
+            qx = ((x0 + x1) // 2) - size // 2
+            canvas.paste(qr_img, (qx, y))
+            qr_box = (qx, y, qx + size, y + size)
+            y += size
+            if text:
+                y = draw_wrapped(d, text, font(cap_px), x0, x1, y, ink,
+                                 align="center", line_h=1.28)
+            y += int(body_px * 1.0)
+            if i != last_nt:
+                y += extra
+            continue
         align = "left" if kind == "body" else "center"
         lh = 1.42 if kind == "body" else (1.16 if kind == "head" else 1.3)
         y = draw_wrapped(d, text, font(size), x0, x1, y, ink, align=align, line_h=lh)
@@ -287,6 +325,10 @@ def render_back(canvas, a, ink, dpi_v, bleed_px, back_x0, back_x1, H, back_scrim
     print(f"back copy       : {pt:.2f}pt body, {len(paras)} paragraph(s), "
           f"{needed / float(dpi_v):.2f} in used of the {avail / float(dpi_v):.2f} in text zone "
           f"(barcode keep-out excluded)")
+    if qr_box:
+        print("qr placed       : x %.3f-%.3f in, y %.3f-%.3f in (from canvas edges)"
+              % (qr_box[0] / dpi_v, qr_box[2] / dpi_v, qr_box[1] / dpi_v, qr_box[3] / dpi_v))
+        print("qr px rect      : %d %d %d %d" % qr_box)
     return canvas
 
 
@@ -439,6 +481,11 @@ def main(argv=None):
     b.add_argument("--back-valign", default="spread", choices=("spread", "center", "top"),
                    help="how the back panel spends leftover vertical space")
     b.add_argument("--back-scrim", type=int, default=-1, help="-1 = auto, 0 = none")
+    b.add_argument("--back-qr", help="QR image to place in the back panel flow")
+    b.add_argument("--back-qr-in", type=float, default=0.95,
+                   help="printed width of the QR in inches (default 0.95)")
+    b.add_argument("--back-qr-caption", default="",
+                   help="line set under the QR; keep it short, it is also the type-in path")
     b.add_argument("--front-final", action="store_true",
                    help="art already carries title/author: place it on the front panel only "
                         "and grade the back and spine from its edge colours")
