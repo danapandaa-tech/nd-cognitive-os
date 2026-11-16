@@ -11,7 +11,8 @@
     "test": "vitest run",
     "test:compass": "node scripts/compass-test.mjs",
     "lint:portal": "node scripts/portal-lint.mjs",
-    "lint": "eslint src/"
+    "lint": "eslint src/",
+    "check:live": "node scripts/portal-live.mjs"
   },
   "dependencies": {
     "react": "^18.3.1",

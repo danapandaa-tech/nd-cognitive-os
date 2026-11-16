@@ -40,6 +40,8 @@ import os
 import re
 import sys
 
+from math import gcd
+
 from PIL import Image, ImageDraw, ImageFont
 
 # Pillow 12 loads codec plugins lazily, and its PDF writer reaches straight into
@@ -50,7 +52,11 @@ Image.init()
 KDP_TARGET_DPI = 300
 BLEED = 0.125          # inches, each side (KDP standard)
 WHITE_PAPER_IN_PER_PAGE = 0.00225148
-TEXT_SAFE = 0.25       # inches of keep-out from trim edges
+TEXT_SAFE = 0.25      # inches of keep-out from trim edges
+BACK_INSET = 0.6      # side margin of the back panel; wider than the trim minimum
+QR_MIN_IN = 0.75      # below this a printed code stops locking reliably on phones
+BACK_LINE_H = 1.5     # leading for back-panel body copy
+BACK_PARA_GAP = 1.8   # space between back-panel paragraphs, in body sizes
 BARCODE_H_IN = 1.2     # KDP's barcode is 1.2 x 2.0 in on the back panel
 BARCODE_W_IN = 2.0
 BARCODE_KEEP = 0.25    # quiet zone around it
@@ -155,6 +161,66 @@ def load_text(value):
     return value
 
 
+def qr_metrics(img):
+    """Return (module count, source module width) for a QR image, or (0, 0)."""
+    g = img.convert("L")
+    px = g.load()
+    y = g.height // 2
+    runs, cur, n = [], px[0, y] > 128, 1
+    for x in range(1, g.width):
+        light = px[x, y] > 128
+        if light == cur:
+            n += 1
+        else:
+            runs.append(n)
+            cur, n = light, 1
+    runs.append(n)
+    cell = 0
+    for r in runs:
+        cell = gcd(cell, r)
+    # A real code is 21 to 177 modules square. If the run GCD comes out at 1 px, or
+    # the implied count leaves that range, the image was already resampled to uneven
+    # modules and there is nothing to snap to - say so instead of trusting garbage.
+    if cell < 2:
+        return 0, 0
+    cells = g.width // cell
+    if not 21 <= cells <= 177 or g.width % cell:
+        return 0, 0
+    return cells, cell
+
+
+def qr_print_px(img, want_px, min_px):
+    """Printed width in pixels, chosen so modules stay even and the code stays scannable.
+
+    A printed code whose modules have uneven edges is a frequent reason a phone
+    camera will not lock on it, and rescaling to an arbitrary pixel count is
+    exactly what produces uneven edges. Prefer the source as-is when it is already
+    near the requested size; otherwise pick a whole-number scale that lands nearest
+    to want_px without dropping under min_px. Only if no such scale exists does the
+    image get resampled, and that is reported rather than hidden.
+    Returns (pixels, note).
+    """
+    cells, src_cell = qr_metrics(img)
+    if not cells:
+        return int(want_px), "module grid not detectable - resampled, check it scans"
+    native = cells * src_cell
+    if abs(native - want_px) <= 0.18 * want_px and native >= min_px:
+        return native, f"used as-is: {cells} modules x {src_cell} px"
+    best, best_err = None, None
+    for k in range(1, 64):
+        exact = (k <= src_cell and src_cell % k == 0) or (k >= src_cell and k % src_cell == 0)
+        size = cells * k
+        if not exact or size < min_px:
+            continue
+        err = abs(size - want_px)
+        if best_err is None or err < best_err:
+            best, best_err = k, err
+    if best is not None:
+        return cells * best, f"{cells} modules x {best} px (source module {src_cell} px)"
+    return int(want_px), ("no whole-number scale fits - resampled unevenly, "
+                          "re-generate the QR at this print size")
+
+
 def draw_wrapped(draw, text, fnt, x0, x1, y, fill, align="center", line_h=1.22):
     """Simple greedy word wrap inside [x0,x1]; returns the y after the last line."""
     for ln in wrap_lines(draw, text, fnt, x1 - x0):
@@ -222,7 +288,11 @@ def render_back(canvas, a, ink, dpi_v, bleed_px, back_x0, back_x1, H, back_scrim
     tag = (file_tag or a.back_tag or "").strip()
 
     pad = int(round(TEXT_SAFE * dpi_v))
-    x0, x1 = back_x0 + pad, back_x1 - pad
+    # The trim minimum is 0.25 in, but a 6 in panel set that wide gives a ~5.5 in
+    # measure and the lines look like they run off the edge. The back panel gets its
+    # own, wider inset so the copy sits as a column instead of edge to edge.
+    side = max(pad, int(round(BACK_INSET * dpi_v)))
+    x0, x1 = back_x0 + side, back_x1 - side
     y_top = int(round(H * 0.085))
     y_bottom = H - bleed_px - pad - int(round((BARCODE_H_IN + 2 * BARCODE_KEEP) * dpi_v))
 
@@ -234,6 +304,7 @@ def render_back(canvas, a, ink, dpi_v, bleed_px, back_x0, back_x1, H, back_scrim
     # stops being reliably readable by phone cameras, so it must not be scaled
     # with the body text. Its square is prepared once, outside the fit loop.
     qr_img, qr_box = None, None
+    qr_note = ""
     qr_cap = (a.back_qr_caption or "").strip()
     if a.back_qr:
         qr_img = Image.open(a.back_qr).convert("RGB")
@@ -243,7 +314,13 @@ def render_back(canvas, a, ink, dpi_v, bleed_px, back_x0, back_x1, H, back_scrim
             qr_img = qr_img.crop((cx - side // 2, cy - side // 2,
                                   cx - side // 2 + side, cy - side // 2 + side))
         qr_px = int(round(max(0.5, float(a.back_qr_in)) * dpi_v))
-        qr_img = qr_img.resize((qr_px, qr_px), Image.LANCZOS)
+        snapped, note = qr_print_px(qr_img, qr_px, int(round(QR_MIN_IN * dpi_v)))
+        if snapped != qr_img.width:
+            mode = Image.LANCZOS if "resampled" in note else Image.NEAREST
+            qr_img = qr_img.resize((snapped, snapped), mode)
+        else:
+            note = note + ", no resample"
+        qr_px, qr_note = snapped, note
 
     pt = float(a.back_pt_max)
     cap_px = 1
@@ -262,7 +339,7 @@ def render_back(canvas, a, ink, dpi_v, bleed_px, back_x0, back_x1, H, back_scrim
         for p in paras:
             lines = wrap_lines(meas, p, font(body_px), x1 - x0)
             blocks.append(("body", p, body_px, lines))
-            needed += len(lines) * int(body_px * 1.42) + int(body_px * 0.85)
+            needed += len(lines) * int(body_px * BACK_LINE_H) + int(body_px * BACK_PARA_GAP)
         if qr_img is not None:
             cap_px = max(1, int(body_px * 0.86))
             cap_lines = wrap_lines(meas, qr_cap, font(cap_px), x1 - x0) if qr_cap else []
@@ -311,10 +388,13 @@ def render_back(canvas, a, ink, dpi_v, bleed_px, back_x0, back_x1, H, back_scrim
                 y += extra
             continue
         align = "left" if kind == "body" else "center"
-        lh = 1.42 if kind == "body" else (1.16 if kind == "head" else 1.3)
+        # Same two constants the fit loop reserved against; if these ever disagreed,
+        # the autofit would size the page for gaps it never draws, which is what made
+        # the panel read as cramped.
+        lh = BACK_LINE_H if kind == "body" else (1.16 if kind == "head" else 1.3)
         y = draw_wrapped(d, text, font(size), x0, x1, y, ink, align=align, line_h=lh)
         if kind != "tag":
-            y += int(size * (1.15 if kind == "head" else 0.85))
+            y += int(size * (1.15 if kind == "head" else BACK_PARA_GAP))
             if i != last_nt:
                 y += extra
 
@@ -329,6 +409,8 @@ def render_back(canvas, a, ink, dpi_v, bleed_px, back_x0, back_x1, H, back_scrim
         print("qr placed       : x %.3f-%.3f in, y %.3f-%.3f in (from canvas edges)"
               % (qr_box[0] / dpi_v, qr_box[2] / dpi_v, qr_box[1] / dpi_v, qr_box[3] / dpi_v))
         print("qr px rect      : %d %d %d %d" % qr_box)
+        if qr_note:
+            print("qr grid         : %s" % qr_note)
     return canvas
 
 
@@ -361,7 +443,11 @@ def cmd_build(a):
     front_x0, front_x1 = spine_x1, spine_x1 + panel
     outdir = a.outdir or os.path.dirname(os.path.abspath(a.art)) or "."
     os.makedirs(outdir, exist_ok=True)
-    base = a.out or os.path.join(outdir, f"cover_{tw:g}x{th:g}_{a.pages}p")
+    # --out used to win outright, so a bare filename silently dropped --outdir and
+    # wrote the cover into whatever the current directory happened to be. A name
+    # with no path component is now resolved against outdir.
+    name = a.out or f"cover_{tw:g}x{th:g}_{a.pages}p"
+    base = name if os.path.dirname(name) else os.path.join(outdir, name)
 
     canvas = Image.new("RGB", (W, H), (18, 18, 22))
     if a.front_final and a.art:
