@@ -11,6 +11,7 @@ import { spawnSync } from 'node:child_process';
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const DIR = path.join(ROOT, 'indigos-cosmic');
 const problems = [];
+const modules = [];
 const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'ndlint-'));
 
 function scripts(html) {
@@ -39,6 +40,16 @@ for (const file of fs.readdirSync(DIR).filter((f) => f.endsWith('.html'))) {
       problems.push(`${file} script #${i}: ${(r.stderr || '').split('\n').slice(0, 4).join(' | ')}`);
     }
   });
+
+  // A relative import that 404s takes the whole page down, and the syntax check
+  // above cannot see it: the specifier has to resolve to a real file.
+  for (const body of scripts(html)) {
+    for (const m of body.matchAll(/\bimport\s[^'";]*from\s+['"](\.\/[^'"]+)['"]/g)) {
+      if (!fs.existsSync(path.join(DIR, m[1]))) {
+        problems.push(`${file}: imports ${m[1]}, which does not exist in ${path.basename(DIR)}/`);
+      }
+    }
+  }
 
   // every id a script reaches for must be in the markup
   const wanted = new Set();
@@ -98,6 +109,12 @@ for (const f of fs.readdirSync(DIR)) {
 }
 
 console.log(`pages checked : ${fs.readdirSync(DIR).filter((f) => f.endsWith('.html')).join(', ')}`);
+// Modules shipped beside the pages get the same syntax gate as inline scripts.
+for (const f of fs.readdirSync(DIR).filter((x) => x.endsWith('.js'))) {
+  const r = spawnSync(process.execPath, ['--check', path.join(DIR, f)], { encoding: 'utf8' });
+  if (r.status !== 0) problems.push(`${f}: ${(r.stderr || '').split('\n').slice(0, 4).join(' | ')}`);
+  else modules.push(f);
+}
 console.log(`manifest offers: ${man.offers.map((o) => o.id).join(', ')}`);
 if (problems.length) { console.log('\nFAIL:'); problems.forEach((p) => console.log('  - ' + p)); process.exit(1); }
 console.log('\nPASS — scripts parse, no dangling references');

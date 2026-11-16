@@ -10,6 +10,7 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:compass": "node scripts/compass-test.mjs",
+    "test:place": "node scripts/test-place.mjs",
     "lint:portal": "node scripts/portal-lint.mjs",
     "lint": "eslint src/",
     "check:live": "node scripts/portal-live.mjs"

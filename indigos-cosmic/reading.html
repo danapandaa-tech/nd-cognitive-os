@@ -80,6 +80,7 @@
     <input id="time" type="time" value="12:00" />
     <label for="place">Birth place</label>
     <input id="place" type="text" placeholder="Town, Country" autocomplete="off" />
+    <p class="muted" id="place-help" style="margin-top:6px">A town, not a country — “Cluj” or “Cluj, Romania”.</p>
     <label for="email">Email</label>
     <input id="email" type="email" placeholder="you@example.com" autocomplete="email" required />
     <p class="keep"><span>Email is needed to continue. The report is shown on this page rather than emailed, and the address goes onto Dana’s letter list — occasional writing, no funnel, reply “stop” to any letter to come off.</span></p>
@@ -94,6 +95,7 @@
     <div class="card">
       <h2 style="margin-top:0">The sky you were born under</h2>
       <p class="muted" id="chart-meta"></p>
+      <p class="keep" id="chart-note" style="display:none"></p>
       <table id="chart-table"><thead><tr><th>Body</th><th>Position</th><th>House</th></tr></thead><tbody></tbody></table>
 
       <h2>Your Sun</h2>
@@ -125,6 +127,7 @@
 </main>
 
 <script type="module">
+import { resolvePlace, PLACE_HELP } from './place.js'
 const SIGNS = ['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces']
 const el = (id) => document.getElementById(id)
 const RAD = Math.PI / 180
@@ -396,6 +399,7 @@ function zonedTimeToUtc(date, time, timeZone) {
 
 const saved = JSON.parse(localStorage.getItem('cc-form') || 'null')
 if (saved) { el('date').value = saved.date || ''; el('time').value = saved.time || ''; el('place').value = saved.place || ''; el('email').value = saved.email || '' }
+el('place-help').textContent = PLACE_HELP   // one source of truth with the error messages
 
 // There is deliberately no paid tier on this page. A Stripe payment link cannot
 // report back to a static page, so the only way to "verify" a payment client-side
@@ -416,28 +420,13 @@ el('go').addEventListener('click', async () => {
   el('go').disabled = true; el('go').textContent = 'Computing…'
   try {
     const A = await loadAstro()
-    const geo = async (q) => (await fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&name=' + encodeURIComponent(q)).then((r) => r.json())).results?.[0]
-    // Open-Meteo chokes on some "Town, Country" forms ("London, UK" returns nothing),
-    // so try the full string, then the part before the comma, then just the first word.
-    // Its gazetteer holds cities rather than villages, though, so a plain
-    // "52.21, 0.117" pair is accepted too - otherwise someone born somewhere small
-    // could not get an exact chart at all.
-    let hit = null
-    const LL = /^\s*(-?\d{1,2}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)\s*$/
-    const ll = LL.exec(place)
-    if (ll) {
-      const lat = parseFloat(ll[1]), lon = parseFloat(ll[2])
-      if (!(lat >= -90 && lat <= 90 && lon >= -180 && lon <= 180)) {
-        throw new Error('Those coordinates are off the map - latitude comes first, then longitude.')
-      }
-      hit = { latitude: lat, longitude: lon, name: 'Coordinates', country: place.trim() }
-    } else {
-      for (const p of [place, place.split(',')[0].trim(), place.split(/[\s,]+/)[0]]) { if (!p) continue; hit = await geo(p); if (hit) break }
-    }
-    if (!hit) throw new Error('Could not find that place - try just the town name, or its latitude and longitude separated by a comma.')
-    const tz = hit.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone
+    // Every rule about what counts as a place lives in place.js, so that it can be
+    // tested against the live gazetteer. That is where "UK" used to resolve to a
+    // village in Siberia and "Romania" to an empty stretch of hills.
+    const p = await resolvePlace(place)
+    const tz = p.tz || Intl.DateTimeFormat().resolvedOptions().timeZone
     const instant = zonedTimeToUtc(date, time, tz)
-    const observer = new A.Observer(hit.latitude, hit.longitude, 0)
+    const observer = new A.Observer(p.lat, p.lon, 0)
     const eps = obliq(A, instant)
     const pl = []
     const push = (key, label, lon) => pl.push({ key, label, lon, sign: signOf(lon) })
@@ -449,12 +438,15 @@ el('go').addEventListener('click', async () => {
       const eq = A.Equator(body, instant, observer, true, true)
       push(key, label, eclLon(eq.ra, eq.dec, eps))
     }
-    const asc = ascendant(A, instant, hit.latitude, hit.longitude)
-    const mc = midheaven(A, instant, hit.longitude)
+    const asc = ascendant(A, instant, p.lat, p.lon)
+    const mc = midheaven(A, instant, p.lon)
     const sun = pl.find((p) => p.key === 'sun'), moonP = pl.find((p) => p.key === 'moon')
     const byKey = Object.fromEntries(pl.map((p) => [p.key, p]))
 
-    el('chart-meta').textContent = `${hit.name}, ${hit.country ?? place} · ${date} ${time} local (${tz.replace(/_/g, ' ')}) · ${instant.toISOString().slice(0, 16).replace('T', ' ')} UTC · ephemeris to ~1 arc-minute`
+    el('chart-meta').textContent = `${p.name}${p.country ? ', ' + p.country : ''} · ${date} ${time} local (${tz.replace(/_/g, ' ')}) · ${instant.toISOString().slice(0, 16).replace('T', ' ')} UTC · ephemeris to ~1 arc-minute`
+    const note = el('chart-note')
+    note.textContent = p.note
+    note.style.display = p.note ? 'block' : 'none'
     renderChart(pl, asc, { mc })
     el('sun-sign').textContent = signOf(sun.lon)
     el('sun-pos').textContent = '  ·  ' + posOf(sun.lon) + '  ·  house ' + houseOf(sun.lon, asc)
@@ -465,7 +457,13 @@ el('go').addEventListener('click', async () => {
     window.__redraw = () => renderFullReading(pl, asc, mc)
     window.__redraw()
     el('full').scrollIntoView({ behavior: 'smooth' })
-  } catch (e) { show(e.message || 'Something went wrong computing the chart.') }
+  } catch (e) {
+    // Hide any chart already on screen. Without this, a failed lookup left the
+    // previous reading sitting under a red error, so the page appeared to show two
+    // answers at once and it was not clear which one the visitor was looking at.
+    el('result').style.display = 'none'
+    show(e.message || 'Something went wrong computing the chart.')
+  }
   finally { el('go').disabled = false; el('go').textContent = 'Compute my chart' }
 })
 
