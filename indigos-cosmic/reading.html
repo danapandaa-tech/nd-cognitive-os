@@ -96,10 +96,10 @@
       <p class="muted" id="chart-meta"></p>
       <table id="chart-table"><thead><tr><th>Body</th><th>Position</th><th>House</th></tr></thead><tbody></tbody></table>
 
-      <h2>Your Sun — free</h2>
+      <h2>Your Sun</h2>
       <p class="sign">☉ Sun in <b id="sun-sign"></b><span class="muted" id="sun-pos" style="font-size:0.85rem"></span></p>
       <p id="sun-text"></p>
-      <p class="free-note"><b>What comes next in the full reading</b></p>
+      <p class="free-note"><b>What the full reading below covers</b></p>
       <ul class="parts">
         <li><b>The Moon</b> — the private system: what you need, what drains you, how you actually process.</li>
         <li><b>The Rising and the MC</b> — the vertical axis: the mask you hand the world, and the direction you are growing in.</li>
@@ -113,19 +113,7 @@
 
     <div id="full"></div>
 
-    <div class="card lock" id="locked-card">
-      <div class="skeleton" aria-hidden="true">
-        <div class="bar w1"></div><div class="bar w2"></div><div class="bar w3"></div>
-        <div class="bar w4"></div><div class="bar w5"></div><div class="bar w2" style="width:62%"></div>
-      </div>
-      <div class="veil">
-        <b>The rest of the reading is £5.99</b>
-        <small>Moon · Rising &amp; MC · planets in houses · aspects · lunar phase · element balance · integration practice.<br>Computed on this page and written out in full — 1,400 to 1,800 words.</small>
-        <a class="btn" id="buy" href="#" target="_blank" rel="noopener">Unlock the full reading — £5.99</a>
-        <small style="margin-top:12px">Stripe checkout, one-time, no subscription.<br>Paid already? <a href="#" id="restore">I just paid — show my reading</a></small>
-      </div>
-    </div>
-    <p class="muted">Keep this page open while you pay — the reading is already computed here and unlocks the moment you come back.</p>
+    <p class="muted" id="after-full">The full reading above is written out on this page as soon as the chart is cast — nothing to buy and nothing to wait for.</p>
   </div>
 
   <footer>
@@ -137,7 +125,6 @@
 </main>
 
 <script type="module">
-const CHECKOUT_URL = 'https://buy.stripe.com/6oUcMYfNM21YasCcYe7N603' // the live one-time product ("Astro-Psychology report")
 const SIGNS = ['Aries','Taurus','Gemini','Cancer','Leo','Virgo','Libra','Scorpio','Sagittarius','Capricorn','Aquarius','Pisces']
 const el = (id) => document.getElementById(id)
 const RAD = Math.PI / 180
@@ -304,7 +291,7 @@ function renderChart(rows, asc, meta) {
   }
 }
 
-function renderPaid(pl, asc, mc) {
+function renderFullReading(pl, asc, mc) {
   const byKey = Object.fromEntries(pl.map((p) => [p.key, p]))
   const sun = byKey.sun, moon = byKey.moon
   const H = []
@@ -409,15 +396,11 @@ function zonedTimeToUtc(date, time, timeZone) {
 
 const saved = JSON.parse(localStorage.getItem('cc-form') || 'null')
 if (saved) { el('date').value = saved.date || ''; el('time').value = saved.time || ''; el('place').value = saved.place || ''; el('email').value = saved.email || '' }
-if (localStorage.getItem('cc-paid') === '1') showPaid()
-el('buy').href = CHECKOUT_URL
 
-el('restore').addEventListener('click', (e) => { e.preventDefault(); localStorage.setItem('cc-paid', '1'); showPaid() })
-function showPaid() {
-  el('locked-card').style.display = 'none'
-  el('full').dataset.paid = '1'
-  if (window.__redraw) window.__redraw()
-}
+// There is deliberately no paid tier on this page. A Stripe payment link cannot
+// report back to a static page, so the only way to "verify" a payment client-side
+// is to trust the visitor's word - which is not a paywall, it is a suggestion.
+// Until a webhook and an entitlement store exist, the honest price is free.
 
 el('go').addEventListener('click', async () => {
   el('err').style.display = 'none'
@@ -436,9 +419,22 @@ el('go').addEventListener('click', async () => {
     const geo = async (q) => (await fetch('https://geocoding-api.open-meteo.com/v1/search?count=1&name=' + encodeURIComponent(q)).then((r) => r.json())).results?.[0]
     // Open-Meteo chokes on some "Town, Country" forms ("London, UK" returns nothing),
     // so try the full string, then the part before the comma, then just the first word.
+    // Its gazetteer holds cities rather than villages, though, so a plain
+    // "52.21, 0.117" pair is accepted too - otherwise someone born somewhere small
+    // could not get an exact chart at all.
     let hit = null
-    for (const p of [place, place.split(',')[0].trim(), place.split(/[\s,]+/)[0]]) { if (!p) continue; hit = await geo(p); if (hit) break }
-    if (!hit) throw new Error('Could not find that place — try just the town name.')
+    const LL = /^\s*(-?\d{1,2}(?:\.\d+)?)\s*,\s*(-?\d{1,3}(?:\.\d+)?)\s*$/
+    const ll = LL.exec(place)
+    if (ll) {
+      const lat = parseFloat(ll[1]), lon = parseFloat(ll[2])
+      if (!(lat >= -90 && lat <= 90 && lon >= -180 && lon <= 180)) {
+        throw new Error('Those coordinates are off the map - latitude comes first, then longitude.')
+      }
+      hit = { latitude: lat, longitude: lon, name: 'Coordinates', country: place.trim() }
+    } else {
+      for (const p of [place, place.split(',')[0].trim(), place.split(/[\s,]+/)[0]]) { if (!p) continue; hit = await geo(p); if (hit) break }
+    }
+    if (!hit) throw new Error('Could not find that place - try just the town name, or its latitude and longitude separated by a comma.')
     const tz = hit.timezone || Intl.DateTimeFormat().resolvedOptions().timeZone
     const instant = zonedTimeToUtc(date, time, tz)
     const observer = new A.Observer(hit.latitude, hit.longitude, 0)
@@ -466,10 +462,9 @@ el('go').addEventListener('click', async () => {
     el('result').style.display = 'block'
     localStorage.setItem('cc-form', JSON.stringify({ date, time, place, email: el('email').value }))
     maybeJoin()   // the address is already validated; cannot affect the chart
-    // paid prose is never written to the DOM until the page knows it has been paid for
-    window.__redraw = () => { if (el('full').dataset.paid === '1') renderPaid(pl, asc, mc) }
+    window.__redraw = () => renderFullReading(pl, asc, mc)
     window.__redraw()
-    document.getElementById('locked-card').scrollIntoView({ behavior: 'smooth' })
+    el('full').scrollIntoView({ behavior: 'smooth' })
   } catch (e) { show(e.message || 'Something went wrong computing the chart.') }
   finally { el('go').disabled = false; el('go').textContent = 'Compute my chart' }
 })

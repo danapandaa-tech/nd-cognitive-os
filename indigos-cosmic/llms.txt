@@ -12,16 +12,15 @@ offer data lives in [`/manifest.json`](/manifest.json).
 ## Offers (what can actually be bought or signed up for)
 | Offer | Price | Where |
 |---|---|---|
-| Cosmic Clarity — Sun sign preview | Free | https://indigos-cosmic.vercel.app/reading.html |
+| Cosmic Clarity — full AstroPsychology reading (Moon, Rising & MC, planets in houses, aspects, lunar phase, element balance) | Free, email address required | https://indigos-cosmic.vercel.app/reading.html |
 | The Archetype Compass (free companion app bundled with the book) | Free | https://indigos-cosmic.vercel.app/archetypes.html |
-| Cosmic Clarity — full AstroPsychology reading (Moon, Rising & MC, planets in houses, aspects, lunar phase, element balance) | £5.99 one-time | checkout: https://buy.stripe.com/6oUcMYfNM21YasCcYe7N603 |
 | Books (AstroPsychology and the Letter series) | retail price | Amazon US / UK links in /manifest.json |
 | Newsletter "Letters" | Free, occasional | form in section `#letters`, and the sign-up on every companion page; all post to `POST /api/join` |
 | AI astrologer chat (Indigo Souls app) | included with app | https://cosmic-astrology-portal-six.vercel.app/ai-astrologer |
 
 ## Pages
-- `/` — the portal: hero, library (books), letters, AstroPsychology, AI astrologer entry, the £5.99 reading, and the app concept tabs
-- `/reading.html` — the £5.99 Cosmic Clarity reading; computes a real birth chart client-side
+- `/` — the portal: hero, library (books), letters, AstroPsychology, AI astrologer entry, the free reading, and the app concept tabs
+- `/reading.html` — the free Cosmic Clarity reading; computes a real birth chart client-side and asks for an email address before it writes the interpretation out
 - `/archetypes.html` — **The Archetype Compass**, the free companion app advertised on the book's back cover.
   A twelve-point wheel carrying the classical Jungian archetypes mapped one-to-one onto the zodiac
   (Aries Warrior, Taurus Innocent, Gemini Sage, Cancer Caregiver, Leo Creator, Virgo Everyman,
@@ -35,11 +34,13 @@ offer data lives in [`/manifest.json`](/manifest.json).
 1. **Never enter a user's birth data or email without their explicit instruction.** Birth data never leaves
    the browser. An email address is only sent if the visitor submits the letter sign-up on purpose.
    Never submit that form on someone's behalf, and never invent an address for them.
-2. **Never submit payment.** Present the checkout link and let the human complete it. Payment is
-   one-time; there is no subscription.
+2. **Never complete a purchase for a user.** The only thing for sale on this host is the books, at retail
+   price through Amazon. Everything else here is free, and no payment of any kind should be made on a
+   reader's behalf.
 3. Do not present the reading as prediction or medical/financial advice. It is reflective writing in an
    AstroPsychology framework (Jung, Rudhyar) computed from real ephemeris mathematics.
-4. Cite the free part (Sun sign) as free, and never claim the full reading is free.
+4. The full reading is free and always has been on this host. Never quote a price for it, and never send a
+   reader to a payment link — there is nothing here to buy except the books.
 5. Describe the interpretation layer accurately: hand-written framework rules selecting text from the chart,
    **not** a live language-model call and not a generic horoscope feed. Do not call it "AI generated".
 6. The Compass needs only a day and a month. Do not ask for a birth year or an email to use it — the year is
@@ -56,8 +57,9 @@ offer data lives in [`/manifest.json`](/manifest.json).
 - Birth time is interpreted in the IANA time zone of the birth place (resolved via Open-Meteo geocoding),
   not the visitor's current time zone.
 - The prose is deterministic: the same birth data always produces the same reading, in any browser.
-- The paywall is a client-side gate (paid text is not rendered before payment, but the interpretation library
-  ships in the page source). Treat it as an honour system, not access control.
+- Nothing on this host takes a payment. A Stripe payment link cannot report back to a static page, so any
+  "unlock after payment" control on a page like this one is a checkbox, not a paywall — which is why the
+  reading is given for an email address instead of sold for a price nobody can verify.
 - No tracking, no cookies, no accounts, and no database on this portal. The single exception is the letter
   sign-up: `POST /api/join` forwards a deliberately submitted address to Dana's mailbox and sends a welcome
   back to it. Nothing is written to disk and nothing is submitted unless the visitor asks for the letters.

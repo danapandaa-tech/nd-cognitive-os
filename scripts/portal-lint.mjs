@@ -79,12 +79,22 @@ for (const o of man.offers || []) {
   }
 }
 
-// no stale product name left anywhere in the shipped surface
+// No stale product name left anywhere in the shipped surface. The second guard is
+// the one that matters: nothing on this host takes a payment, so a checkout link or
+// a reading price surviving in any file means a human is being pointed at a product
+// that cannot be delivered. That is exactly the defect this scan now refuses.
 const STALE = /archetype explorer/i;
+const UNSELLABLE = [
+  [/buy\.stripe\.com/, 'a Stripe checkout link - nothing here takes payment'],
+  [/£\s?5\.99/, 'the old reading price - the full reading is free'],
+];
 for (const f of fs.readdirSync(DIR)) {
   if (!/\.(html|js|json|txt|css)$/.test(f)) continue;
   const body = fs.readFileSync(path.join(DIR, f), 'utf8');
   if (STALE.test(body)) problems.push(`${f}: stale name "archetype explorer"`);
+  for (const [re, why] of UNSELLABLE) {
+    if (re.test(body)) problems.push(`${f}: ${why}`);
+  }
 }
 
 console.log(`pages checked : ${fs.readdirSync(DIR).filter((f) => f.endsWith('.html')).join(', ')}`);

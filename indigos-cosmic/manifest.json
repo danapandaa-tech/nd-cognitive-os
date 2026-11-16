@@ -43,14 +43,13 @@
       "type": "digital_product",
       "name": "Cosmic Clarity — a full AstroPsychology reading",
       "description": "The computed chart read as a psychological map in the Jung/Rudhyar lineage: Moon, Rising and midheaven axis, six planets placed in whole-sign houses, the aspects between nine chart points, the Rudhyar lunar phase, element and modality balance, and an integration practice. 1,400-1,800 words, deterministic for the birth data given.",
-      "price": { "amount": 5.99, "currency": "GBP", "recurring": false },
+      "price": { "amount": 0, "currency": "GBP", "recurring": false },
       "entry": "/reading.html",
-      "checkout": "https://buy.stripe.com/6oUcMYfNM21YasCcYe7N603",
-      "delivery": "unlocked on the same page after payment",
-      "requires": ["birth_date", "birth_time", "birth_place"],
+      "delivery": "written out in full on the same page as soon as the chart is cast",
+      "requires": ["birth_date", "birth_time", "birth_place", "email"],
       "sections": ["moon", "rising_and_axis", "planets_in_houses", "aspects", "lunar_phase", "element_and_modality_balance", "integration_practice"],
       "wordCount": { "min": 1400, "max": 1800 },
-      "disclosures": ["hand-written rule-based interpretation, not an LLM call", "reflection, not prediction", "client-side payment gate, honour system"]
+      "disclosures": ["hand-written rule-based interpretation, not an LLM call", "reflection, not prediction", "free in exchange for an email address on Dana's letter list", "no payment is taken on this surface: a static page cannot verify a Stripe payment link, so the reading is given rather than sold"]
     },
     {
       "id": "book-astropsychology",
@@ -95,7 +94,7 @@
     { "id": "letters", "label": "Newsletter" },
     { "id": "astropsychology", "label": "AstroPsychology" },
     { "id": "astro-seer", "label": "AI astrologer" },
-    { "id": "reading", "label": "The £5.99 reading" },
+    { "id": "reading", "label": "The free full reading" },
     { "id": "cosmic", "label": "The app" }
   ],
   "trust": {
