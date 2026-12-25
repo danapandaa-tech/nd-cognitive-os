@@ -6,6 +6,18 @@
 
 import { STATES } from './stateMachine.js';
 
+const OVERWHELM_WARNING = 'Recurring overwhelm pattern';
+const BURNOUT = {
+  depleted: { risk: 'high', reason: 'Frequent depleted energy' },
+  noRecovery: { risk: 'medium', reason: 'Overwhelm without recovery' },
+  lowEnergy: { risk: 'medium', reason: 'Trending low energy' },
+};
+const burnoutWarning = ({ risk, reason }) => `Burnout risk: ${risk} — ${reason}`;
+
+// Everything detectPatterns can report. The insight server refuses any other value.
+export const PATTERN_TYPES = ['overwhelm_loop', 'flow_trigger', 'chronic_scatter', 'missing_states'];
+export const WARNINGS = [OVERWHELM_WARNING, ...Object.values(BURNOUT).map(burnoutWarning)];
+
 export function detectPatterns(history = []) {
   if (!history.length) return { patterns: [], warnings: [], isEmpty: true };
 
@@ -21,7 +33,7 @@ export function detectPatterns(history = []) {
       frequency: overwhelmLoop.count,
       suggestion: 'Try grounding before task switching. Consider environmental changes.',
     });
-    warnings.push('Recurring overwhelm pattern');
+    warnings.push(OVERWHELM_WARNING);
   }
 
   // Check for flow chains
@@ -38,7 +50,7 @@ export function detectPatterns(history = []) {
   // Check for burnout precursors
   const burnoutCheck = detectBurnoutPrecursors(history);
   if (burnoutCheck.risk !== 'low') {
-    warnings.push(`Burnout risk: ${burnoutCheck.risk} — ${burnoutCheck.reason}`);
+    warnings.push(burnoutWarning(burnoutCheck));
   }
 
   // Check for chronic scattered state
@@ -101,9 +113,9 @@ function detectBurnoutPrecursors(history) {
   const overwhelmCount = recent.filter(e => e.to === STATES.OVERWHELMED).length;
   const recoveryCount = recent.filter(e => e.to === STATES.RECOVERING).length;
 
-  if (depletedCount > recent.length * 0.5) return { risk: 'high', reason: 'Frequent depleted energy' };
-  if (overwhelmCount > 3 && recoveryCount === 0) return { risk: 'medium', reason: 'Overwhelm without recovery' };
-  if (depletedCount > recent.length * 0.3) return { risk: 'medium', reason: 'Trending low energy' };
+  if (depletedCount > recent.length * 0.5) return BURNOUT.depleted;
+  if (overwhelmCount > 3 && recoveryCount === 0) return BURNOUT.noRecovery;
+  if (depletedCount > recent.length * 0.3) return BURNOUT.lowEnergy;
   return { risk: 'low', reason: '' };
 }
 

@@ -1,39 +1,32 @@
 import { defineConfig } from 'vitest/config'
 import react from '@vitejs/plugin-react'
 import { loadEnv } from 'vite'
+import fs from 'node:fs'
+import path from 'node:path'
+import { handleInsight } from './server/insight.js'
 
-// Vite plugin to proxy Token Factory requests with API key
-function tokenFactoryProxy(env) {
+// Serves the Insight endpoint in development with the same code as the Vercel function.
+function insightApi(env) {
   return {
-    name: 'tokenfactory-proxy',
+    name: 'insight-api',
     configureServer(server) {
-      server.middlewares.use('/api/tokenfactory', async (req, res) => {
-        if (req.method !== 'POST') {
-          res.statusCode = 405
-          res.end(JSON.stringify({ error: 'Method not allowed' }))
-          return
+      server.middlewares.use('/api/tokenfactory/chat/completions', async (req, res) => {
+        const send = (status, body) => {
+          res.statusCode = status
+          res.setHeader('Content-Type', 'application/json')
+          res.end(JSON.stringify(body))
         }
-        let body = ''
-        req.on('data', chunk => body += chunk)
-        req.on('end', async () => {
-          try {
-            const response = await fetch(`https://api.tokenfactory.nebius.com/v1${req.url}`, {
-              method: 'POST',
-              headers: {
-                'Content-Type': 'application/json',
-                'Authorization': `Bearer ${env.TOKEN_FACTORY_KEY}`
-              },
-              body
-            })
-            const data = await response.text()
-            res.statusCode = response.status
-            res.setHeader('Content-Type', 'application/json')
-            res.end(data)
-          } catch (err) {
-            res.statusCode = 500
-            res.end(JSON.stringify({ error: err.message }))
-          }
-        })
+        if (req.method !== 'POST') return send(405, { error: 'Method not allowed' })
+        let raw = ''
+        for await (const chunk of req) raw += chunk
+        let body = null
+        try {
+          body = JSON.parse(raw)
+        } catch {
+          // Left null, which is refused as invalid.
+        }
+        const result = await handleInsight({ body, ip: req.socket.remoteAddress ?? '', env })
+        send(result.status, result.body)
       })
     }
   }
@@ -42,7 +35,7 @@ function tokenFactoryProxy(env) {
 export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), '')
   return {
-    plugins: [react(), tokenFactoryProxy(env)],
+    plugins: [react(), insightApi(env)],
     server: {
       port: 3001,
       strictPort: true,
@@ -51,7 +44,21 @@ export default defineConfig(({ mode }) => {
     test: {
       environment: 'node',
       setupFiles: ['src/test/setup.js'],
-      exclude: ['**/node_modules/**', 'creator-os-pilot/**', '.scratch/**'],
+      // Any immediate subfolder carrying its own package.json is a separate project
+      // (creator-os-pilot, archetype-astro-compass, cosmic-astrology-portal...) whose
+      // tests import aliases and dependencies that only resolve inside it. Listing them
+      // by hand is how `npm test` broke again the moment a repo was cloned in, so the
+      // exclusion is derived from the tree instead.
+      exclude: ['**/node_modules/**', '.scratch/**', ...nestedProjects()],
     }
   }
 })
+
+function nestedProjects() {
+  const root = process.cwd()
+  return fs
+    .readdirSync(root, { withFileTypes: true })
+    .filter((d) => d.isDirectory() && !d.name.startsWith('.') && d.name !== 'node_modules' && d.name !== 'src')
+    .filter((d) => fs.existsSync(path.join(root, d.name, 'package.json')))
+    .map((d) => `${d.name}/**`)
+}

@@ -4,7 +4,7 @@
 
 ## What it does
 
-ND Cognitive OS tracks your cognitive state (flow, overwhelmed, scattered, hyperfocus, etc.), detects patterns over time, and generates **personalized insights** using NVIDIA Nemotron via Nebius Token Factory.
+ND Cognitive OS tracks your cognitive state (flow, overwhelmed, scattered, hyperfocus, etc.), detects patterns over time, and generates **personalized insights** using a Gemma 31B fine-tune (Adaption Labs; Nebius Token Factory is an optional alternate backend).
 
 Core philosophy: **the logic is rule-based, local, and private.** AI is an optional enhancement layer that interprets anonymized pattern summaries — never raw personal data.
 
@@ -20,18 +20,19 @@ Core philosophy: **the logic is rule-based, local, and private.** AI is an optio
 
 | Component | Role |
 |-----------|------|
-| **NVIDIA Nemotron-3.5-Lightning** | Generates personalized cognitive insights from anonymized state data |
-| **Nebius Token Factory** | Hosts and serves the Nemotron model via OpenAI-compatible API |
+| **Gemma 31B fine-tune (Adaption Labs)** | Generates personalized cognitive insights from anonymized state data — the default |
+| **Nebius Token Factory** | Alternative backend, used only when `INSIGHT_PROVIDER=nebius` is set deliberately |
 | **Persistent local memory** | State + patterns stored locally (Zustand + localStorage), never leaving the device |
-| **On-demand AI calls** | Only calls Nemotron when user clicks "Generate Insight" — no background API usage |
+| **On-demand AI calls** | Only calls the model when user clicks "Generate Insight" — no background API usage |
 
 ### API Call Flow
 
 ```
 User clicks "Generate Insight"
   → buildInsightContext() creates anonymized summary (state, patterns, energy)
-  → POST /api/tokenfactory/chat/completions (Vite plugin or Vercel serverless)
-  → Nebius Token Factory runs Nemotron-3.5-Lightning
+  → POST /api/tokenfactory/chat/completions (Vite plugin or Vercel serverless, both run server/insight.js)
+  → Server refuses anything but known state values, counts the call, and writes the prompt itself
+  → Adaption Labs serves the Gemma fine-tune (Token Factory only if INSIGHT_PROVIDER=nebius)
   → Insight returned and displayed (thinking preamble stripped)
 ```
 
@@ -62,7 +63,9 @@ npm test
 
 | Variable | Purpose | Required |
 |----------|---------|----------|
-| `TOKEN_FACTORY_KEY` | Nebius Token Factory API key | Yes (for Insight feature) |
+| `ADAPTION_API_KEY` | Adaption Labs key for the Gemma fine-tune | Yes (for Insight feature) |
+| `TOKEN_FACTORY_KEY` | Nebius Token Factory API key | Only with `INSIGHT_PROVIDER=nebius` |
+| `DATABASE_URL` | Postgres that counts Insight calls (30 per visitor and 500 in total per day). Without it the counts are kept in memory and reset with each server instance | Recommended in production |
 
 Without the key, all rule-based features work fine — only the AI Insight button is disabled.
 
