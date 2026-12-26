@@ -1,4 +1,5 @@
 import { useStore } from '../../logic/useStore';
+import CreatorHint from '../CreatorHint/CreatorHint';
 import { STATES, ENERGY_LEVELS, SENSORY_LEVELS } from '../../logic/stateMachine';
 
 const STATE_COLORS = {
@@ -101,7 +102,7 @@ export default function Dashboard() {
       </section>
 
       {/* Energy & Sensory */}
-      <section className="grid grid-cols-2 gap-4">
+      <section className="grid grid-cols-1 md:grid-cols-2 gap-4">
         <div className="card">
           <h3 className="label mb-2">Energy</h3>
           <div className="flex gap-2">
@@ -139,6 +140,8 @@ export default function Dashboard() {
           </div>
         </div>
       </section>
+
+      <CreatorHint />
 
       {/* Cognitive Map Summary */}
       {!map.isEmpty && (
