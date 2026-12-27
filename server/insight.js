@@ -16,9 +16,11 @@ const MAX_OUTPUT_TOKENS = 300
 const TEMPERATURE = 0.8
 const TIMEOUT_MS = 30_000
 
-// The plain model id is deliberate, not the `stack:gemma-4-31b-it-1` bundle: a stack
-// carries its own instructions and MCP tools, which cost ~13k prompt tokens per call.
-const ADAPTION_MODEL = 'gemma-4-31b-it'
+// Default is the plain model id. Set ADAPTION_MODEL to serve an Adaption stack
+// instead (e.g. `stack:gemma-4-31b-it-2`): with this call shape — tool_choice
+// 'none', retention flags off, /responses — a stack returns one clean message
+// item with no MCP scaffolding.
+const ADAPTION_MODEL_DEFAULT = 'gemma-4-31b-it'
 const NEBIUS_MODEL = 'nvidia/Nemotron-3_5-Lightning'
 
 const SYSTEM_PROMPT = `You are a warm, concise cognitive insight generator for neurodivergent individuals.
@@ -84,7 +86,7 @@ function buildRequest(provider, env, summary) {
       // Only /responses accepts the retention flags; /chat/completions rejects them.
       url: `${env.ADAPTION_BASE_URL || 'https://api.prod.adaptionlabs.ai/api/v1'}/responses`,
       body: {
-        model: ADAPTION_MODEL,
+        model: env.ADAPTION_MODEL || ADAPTION_MODEL_DEFAULT,
         instructions: SYSTEM_PROMPT,
         input: [{ role: 'user', content: input }],
         max_output_tokens: MAX_OUTPUT_TOKENS,

@@ -81,6 +81,12 @@ describe('what reaches the model', () => {
     expect(init.body).not.toContain('203.0.113.7')
   })
 
+  it('serves the model named by ADAPTION_MODEL when it is set', async () => {
+    const { result, fetchImpl } = call({ env: { ...env, ADAPTION_MODEL: 'stack:gemma-4-31b-it-2' } })
+    expect((await result).status).toBe(200)
+    expect(JSON.parse(fetchImpl.mock.calls[0][1].body).model).toBe('stack:gemma-4-31b-it-2')
+  })
+
   it('uses Nebius only when chosen or when the Adaption key is missing', async () => {
     const fetchImpl = vi.fn(async () => new Response(JSON.stringify({ choices: [{ message: { content: 'Hi' } }] })))
     for (const e of [{ ...env, INSIGHT_PROVIDER: 'nebius' }, { TOKEN_FACTORY_KEY: 'k' }]) {
